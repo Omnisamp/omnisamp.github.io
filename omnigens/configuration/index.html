@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration Reference - OmniGens | OmniSMP Docs</title>
+  <meta name="description" content="Detailed YAML reference for config.yml, generators.yml with 26.1-26.3 optional tiers, rebirth.yml, menus/*.yml, dialogs/*.yml, and languages/en.yml.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../" class="">Catalog</a><a href="../../omnishop/" class="">OmniShop</a><a href="../../omniorders/" class="">OmniOrders</a><a href="../../omniauctions/" class="">OmniAuctions</a><a href="../../omnigens/" class="active">OmniGens</a><a href="../../omniafk/" class="">OmniAFK</a><a href="../../omnibounty/" class="">OmniBounty</a><a href="../../omnirtp/" class="">OmniRTP</a><a href="../../omniplatform/" class="">OmniPlatform</a><a href="../../omniboxpvp/" class="">OmniBoxPvP Bundle</a><a href="../../horizon/" class="">OmniSMP - Horizon</a><a href="../../obsidian/" class="">OmniSMP - Obsidian</a><a href="../../galaxy/" class="">OmniSMP - Galaxy</a><a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a></nav></div><div class="header-right"><button type="button" id="search-trigger" class="search-trigger" aria-label="Search documentation"><span class="search-trigger-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search docs...</span></span><span class="kbd-hint">Ctrl K</span></button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button></div></div></header><div class="docs-shell"><aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation"><div class="sidebar-product-box"><div class="sidebar-product-title"><span>OmniGens</span><span class="badge badge-plugin">v1.0.0</span></div><div class="sidebar-product-meta">1.20.4 - 26.3+ | Java 21 / Java 25 (26.1+)</div></div><div class="sidebar-group"><div class="sidebar-group-label">Documentation</div><ul class="sidebar-nav"><li><a class="" href="../../omnigens/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnigens/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnigens/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnigens/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnigens/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="active" href="../../omnigens/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnigens/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnigens/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul></div><div class="sidebar-group"><div class="sidebar-group-label">Other Products</div><ul class="sidebar-nav"><li><a href="../../omnishop/">OmniShop</a></li><li><a href="../../omniorders/">OmniOrders</a></li><li><a href="../../omniauctions/">OmniAuctions</a></li><li><a href="../../omniafk/">OmniAFK</a></li><li><a href="../../omnibounty/">OmniBounty</a></li><li><a href="../../omnirtp/">OmniRTP</a></li><li><a href="../../omniplatform/">OmniPlatform</a></li><li><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a></li><li><a href="../../horizon/">OmniSMP - Horizon</a></li><li><a href="../../obsidian/">OmniSMP - Obsidian</a></li><li><a href="../../galaxy/">OmniSMP - Galaxy</a></li></ul></div></aside><main class="docs-content-wrap"><article class="docs-article"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnigens/">OmniGens</a><span>/</span><span>Configuration</span></nav><header class="article-header"><h1>Configuration Reference</h1><p class="article-lead">Detailed YAML reference for config.yml, generators.yml with 26.1-26.3 optional tiers, rebirth.yml, menus/*.yml, dialogs/*.yml, and languages/en.yml.</p></header><div class="prose"><p><code>OmniGens</code> externalizes all generator tiers, rebirth formulas, slot caps, economy bridges, Chest menus, Native Dialog schemas, and localization strings into YAML files inside <code>plugins/OmniGens/</code>. Run <code>/omnigens reload</code> to apply manual edits live.</p>
+<h2 id="1-main-configuration-configyml">1. Main Configuration (<code>config.yml</code>)<a class="heading-anchor" href="#1-main-configuration-configyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">storage</span>:
+  <span class="syn-key">type</span>: SQLITE
+  <span class="syn-key">file</span>: <span class="syn-str">&quot;omnigens.db&quot;</span>
+  <span class="syn-key">table-prefix</span>: <span class="syn-str">&quot;omnigens_&quot;</span>
+
+<span class="syn-key">language</span>: <span class="syn-str">&quot;en&quot;</span>
+
+<span class="syn-key">ui</span>:
+  <span class="syn-key">mode</span>: AUTO                  <span class="syn-comment"># AUTO | CHEST | DIALOG</span>
+  <span class="syn-key">allow-player-override</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bedrock-force-chest</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">click-rate-limit-ms</span>: <span class="syn-num">140</span>
+
+<span class="syn-key">economy</span>:
+  <span class="syn-key">provider</span>: VAULT             <span class="syn-comment"># VAULT | PLAYERPOINTS | SHARDS</span>
+  <span class="syn-key">default-currency</span>: <span class="syn-str">&quot;vault&quot;</span>
+  <span class="syn-key">local-fallback</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">starting-balance</span>: <span class="syn-num">5000.0</span>
+    <span class="syn-key">format-pattern</span>: <span class="syn-str">&quot;${amount}&quot;</span>
+  <span class="syn-key">currencies</span>:
+    <span class="syn-key">vault</span>:
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot;$&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+      <span class="syn-key">format-pattern</span>: <span class="syn-str">&quot;${amount}&quot;</span>
+    <span class="syn-key">playerpoints</span>:
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Pts&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">0</span>
+      <span class="syn-key">format-pattern</span>: <span class="syn-str">&quot;{amount} Pts&quot;</span>
+    <span class="syn-key">shards</span>:
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Shards&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">0</span>
+      <span class="syn-key">starting-balance</span>: <span class="syn-num">100.0</span>
+      <span class="syn-key">format-pattern</span>: <span class="syn-str">&quot;{amount} Shards&quot;</span>
+
+<span class="syn-key">generators</span>:
+  <span class="syn-key">base-slots</span>: <span class="syn-num">12</span>
+  <span class="syn-key">max-slots-cap</span>: <span class="syn-num">120</span>
+  <span class="syn-key">global-drop-interval-seconds</span>: <span class="syn-num">10.0</span>
+  <span class="syn-key">upgrade-cost-multiplier</span>: <span class="syn-num">1.00</span>
+  <span class="syn-key">max-drops-per-chunk-tick</span>: <span class="syn-num">24</span>
+  <span class="syn-key">shift-right-click-upgrade</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">require-owner-to-break</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">require-owner-to-upgrade</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">drop-stacking</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">drop-stack-radius</span>: <span class="syn-num">1.75</span>
+  <span class="syn-key">drop-spawn-y-offset</span>: <span class="syn-num">1.15</span>
+  <span class="syn-key">particles-enabled</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">stats-flush-interval-seconds</span>: <span class="syn-num">30</span>
+  <span class="syn-key">rank-slot-bonuses</span>:
+    <span class="syn-key">default</span>: <span class="syn-num">0</span>
+    <span class="syn-key">vip</span>: <span class="syn-num">6</span>
+    <span class="syn-key">mvp</span>: <span class="syn-num">14</span>
+    <span class="syn-key">elite</span>: <span class="syn-num">24</span>
+    <span class="syn-key">omni</span>: <span class="syn-num">40</span>
+
+<span class="syn-key">rebirth</span>:
+  <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bonus-percent-per-level</span>: <span class="syn-num">15.0</span>
+
+<span class="syn-key">sounds</span>:
+  <span class="syn-key">place</span>: <span class="syn-str">&quot;block.anvil.place,0.5,1.35&quot;</span>
+  <span class="syn-key">break</span>: <span class="syn-str">&quot;entity.item.pickup,0.7,0.9&quot;</span>
+  <span class="syn-key">upgrade</span>: <span class="syn-str">&quot;entity.player.levelup,0.7,1.4&quot;</span>
+  <span class="syn-key">rebirth</span>: <span class="syn-str">&quot;ui.toast.challenge_complete,0.8,1.1&quot;</span>
+  <span class="syn-key">error</span>: <span class="syn-str">&quot;entity.villager.no,0.7,1.0&quot;</span>
+  <span class="syn-key">admin-save</span>: <span class="syn-str">&quot;block.anvil.use,0.5,1.4&quot;</span></code></pre></div>
+<p><code>config.yml</code> also defines <code>ui.admin-editor-style</code> and <code>ui.dialog-fallback-style</code> to customize widget materials, chat prompt strings, and fallback menu layouts.</p>
+<div class="callout callout-note"><div class="callout-title">Note</div><p><code>generators.global-drop-interval-seconds</code> scales every tier's individual <code>drop-interval-seconds</code> relative to <code>10.0s</code>: <code>effective_interval = max(0.5, tier_interval * (global_drop_interval / 10.0))</code>. Setting <code>global-drop-interval-seconds: 5.0</code> doubles generator speed globally without editing individual tiers.</p></div>
+<h2 id="2-generator-tiers-261-263-optional-material-guards-generatorsyml">2. Generator Tiers &amp; <code>26.1 - 26.3+</code> Optional Material Guards (<code>generators.yml</code>)<a class="heading-anchor" href="#2-generator-tiers-261-263-optional-material-guards-generatorsyml" aria-label="Link to section">#</a></h2>
+<p><code>generators.yml</code> ships with 20 universal tiers (<code>coal</code> through <code>dragon_egg</code>) plus 3 <code>optional: true</code> tiers (<code>sulfur</code>, <code>cinnabar</code>, <code>potent_sulfur</code>) using Minecraft <code>26.1 - 26.3+</code> materials. Any tier marked <code>optional: true</code> is skipped automatically without warnings if its <code>block-material</code> or <code>drop-material</code> does not exist on the running Minecraft version:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">tiers</span>:
+  <span class="syn-key">coal</span>:
+    <span class="syn-key">tier</span>: <span class="syn-num">1</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;gray&gt;Coal Generator&quot;</span>
+    <span class="syn-key">block-material</span>: COAL_ORE
+    <span class="syn-key">drop-material</span>: COAL
+    <span class="syn-key">drop-name</span>: <span class="syn-str">&quot;&lt;gray&gt;Refined Coal&quot;</span>
+    <span class="syn-key">drop-interval-seconds</span>: <span class="syn-num">12.0</span>
+    <span class="syn-key">drop-amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">sell-value</span>: <span class="syn-num">8.0</span>
+    <span class="syn-key">upgrade-cost</span>: <span class="syn-num">250.0</span>
+    <span class="syn-key">next-tier</span>: <span class="syn-str">&quot;copper&quot;</span>
+    <span class="syn-key">custom-model-data</span>: <span class="syn-num">2001</span>
+
+  <span class="syn-key">dragon_egg</span>:
+    <span class="syn-key">tier</span>: <span class="syn-num">20</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;light_purple&gt;Dragon Egg Generator&quot;</span>
+    <span class="syn-key">block-material</span>: DRAGON_EGG
+    <span class="syn-key">drop-material</span>: DRAGON_BREATH
+    <span class="syn-key">drop-name</span>: <span class="syn-str">&quot;&lt;light_purple&gt;Dragon Essence&quot;</span>
+    <span class="syn-key">drop-interval-seconds</span>: <span class="syn-num">6.0</span>
+    <span class="syn-key">drop-amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">sell-value</span>: <span class="syn-num">72000.0</span>
+    <span class="syn-key">upgrade-cost</span>: <span class="syn-num">32000000.0</span>
+    <span class="syn-key">next-tier</span>: <span class="syn-str">&quot;sulfur&quot;</span>
+    <span class="syn-key">custom-model-data</span>: <span class="syn-num">2020</span>
+
+<span class="syn-comment">  # Automatically enabled on 26.1 - 26.3+, skipped cleanly on 1.20.4 - 1.21.11</span>
+  <span class="syn-key">sulfur</span>:
+    <span class="syn-key">tier</span>: <span class="syn-num">21</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;yellow&gt;Sulfur Generator&quot;</span>
+    <span class="syn-key">block-material</span>: POLISHED_SULFUR
+    <span class="syn-key">drop-material</span>: SULFUR
+    <span class="syn-key">drop-name</span>: <span class="syn-str">&quot;&lt;yellow&gt;Refined Sulfur&quot;</span>
+    <span class="syn-key">drop-interval-seconds</span>: <span class="syn-num">5.8</span>
+    <span class="syn-key">drop-amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">sell-value</span>: <span class="syn-num">115000.0</span>
+    <span class="syn-key">upgrade-cost</span>: <span class="syn-num">55000000.0</span>
+    <span class="syn-key">next-tier</span>: <span class="syn-str">&quot;cinnabar&quot;</span>
+    <span class="syn-key">custom-model-data</span>: <span class="syn-num">2021</span>
+  <span class="syn-key">cinnabar</span>:
+    <span class="syn-key">tier</span>: <span class="syn-num">22</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;red&gt;Cinnabar Generator&quot;</span>
+    <span class="syn-key">block-material</span>: POLISHED_CINNABAR
+    <span class="syn-key">drop-material</span>: CINNABAR
+    <span class="syn-key">drop-name</span>: <span class="syn-str">&quot;&lt;red&gt;Cinnabar Crystal&quot;</span>
+    <span class="syn-key">drop-interval-seconds</span>: <span class="syn-num">5.5</span>
+    <span class="syn-key">drop-amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">sell-value</span>: <span class="syn-num">185000.0</span>
+    <span class="syn-key">upgrade-cost</span>: <span class="syn-num">95000000.0</span>
+    <span class="syn-key">next-tier</span>: <span class="syn-str">&quot;potent_sulfur&quot;</span>
+    <span class="syn-key">custom-model-data</span>: <span class="syn-num">2022</span>
+  <span class="syn-key">potent_sulfur</span>:
+    <span class="syn-key">tier</span>: <span class="syn-num">23</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;gold&gt;Potent Sulfur Generator&quot;</span>
+    <span class="syn-key">block-material</span>: SULFUR_BRICKS
+    <span class="syn-key">drop-material</span>: POTENT_SULFUR
+    <span class="syn-key">drop-name</span>: <span class="syn-str">&quot;&lt;gold&gt;Volatile Sulfur Core&quot;</span>
+    <span class="syn-key">drop-interval-seconds</span>: <span class="syn-num">5.0</span>
+    <span class="syn-key">drop-amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">sell-value</span>: <span class="syn-num">300000.0</span>
+    <span class="syn-key">upgrade-cost</span>: <span class="syn-num">0.0</span>
+    <span class="syn-key">next-tier</span>: <span class="syn-str">&quot;&quot;</span>
+    <span class="syn-key">custom-model-data</span>: <span class="syn-num">2023</span></code></pre></div>
+<h2 id="3-rebirth-progression-rebirthyml">3. Rebirth Progression (<code>rebirth.yml</code>)<a class="heading-anchor" href="#3-rebirth-progression-rebirthyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">rebirth</span>:
+  <span class="syn-key">max-level</span>: <span class="syn-num">50</span>
+  <span class="syn-key">base-cost</span>: <span class="syn-num">250000.0</span>
+  <span class="syn-key">cost-growth-multiplier</span>: <span class="syn-num">1.85</span>
+  <span class="syn-key">required-placed-generators</span>: <span class="syn-num">4</span>
+  <span class="syn-key">required-min-tier</span>: <span class="syn-num">5</span>
+  <span class="syn-key">bonus-slots-per-level</span>: <span class="syn-num">2</span>
+  <span class="syn-key">reset-placed-generators</span>: <span class="syn-kw">false</span>
+  <span class="syn-key">starter-tier-on-reset</span>: <span class="syn-str">&quot;coal&quot;</span>
+  <span class="syn-key">starter-grant-amount</span>: <span class="syn-num">2</span>
+  <span class="syn-key">milestones</span>:
+    <span class="syn-key">1</span>:
+      <span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;yellow&gt;Initiate Forger&quot;</span>
+      <span class="syn-key">extra-slots</span>: <span class="syn-num">1</span>
+      <span class="syn-key">bonus-currency</span>: <span class="syn-num">15000.0</span>
+    <span class="syn-key">5</span>:
+      <span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;aqua&gt;Industrial Architect&quot;</span>
+      <span class="syn-key">extra-slots</span>: <span class="syn-num">3</span>
+      <span class="syn-key">bonus-currency</span>: <span class="syn-num">100000.0</span>
+    <span class="syn-key">10</span>:
+      <span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;gold&gt;Overclocked Sovereign&quot;</span>
+      <span class="syn-key">extra-slots</span>: <span class="syn-num">5</span>
+      <span class="syn-key">bonus-currency</span>: <span class="syn-num">500000.0</span>
+    <span class="syn-key">25</span>:
+      <span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;light_purple&gt;Apex Fabricator&quot;</span>
+      <span class="syn-key">extra-slots</span>: <span class="syn-num">8</span>
+      <span class="syn-key">bonus-currency</span>: <span class="syn-num">2500000.0</span></code></pre></div>
+<p>When <code>reset-placed-generators: true</code>, rebirthing clears the player's placed generators and grants <code>starter-grant-amount</code> blocks of <code>starter-tier-on-reset</code>. When <code>false</code> (default), players keep their placed network while gaining permanent multipliers and extra slots.</p>
+<h2 id="4-chest-menus-menusyml">4. Chest Menus (<code>menus/*.yml</code>)<a class="heading-anchor" href="#4-chest-menus-menusyml" aria-label="Link to section">#</a></h2>
+<p>All 9 menus inside <code>plugins/OmniGens/menus/</code> use 9-column ASCII matrices (<code>pattern</code>) with MiniMessage titles and per-item sounds:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniGens/menus/gen-hub.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;gen-hub&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;dark_gray&gt;OmniGens Hub&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">140</span>
+<span class="syn-key">content-char</span>: <span class="syn-str">&quot;.&quot;</span>
+
+<span class="syn-key">pattern</span>:
+  - &quot;####I####&quot;
+  - &quot;#C#M#R#B#&quot;
+  - &quot;#########&quot;
+  - &quot;##T#S#Q##&quot;
+  - &quot;####X####&quot;</code></pre></div>
+<p>Available menu files: <code>gen-hub.yml</code>, <code>tier-codex.yml</code>, <code>my-generators.yml</code>, <code>upgrade-confirm.yml</code>, <code>rebirth.yml</code>, <code>leaderboard.yml</code>, <code>settings.yml</code>, <code>admin-main.yml</code>, and <code>admin-tiers.yml</code>.</p>
+<h2 id="5-native-dialog-schemas-dialogsyml">5. Native Dialog Schemas (<code>dialogs/*.yml</code>)<a class="heading-anchor" href="#5-native-dialog-schemas-dialogsyml" aria-label="Link to section">#</a></h2>
+<p>All 4 Native Dialog files (<code>upgrade-confirm.yml</code>, <code>rebirth-confirm.yml</code>, <code>quick-actions.yml</code>, <code>player-settings.yml</code>) reside in <code>plugins/OmniGens/dialogs/</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniGens/dialogs/upgrade-confirm.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;upgrade-confirm&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;gold&gt;Upgrade Generator&quot;</span>
+<span class="syn-key">body</span>:
+  - &quot;&lt;gray&gt;Upgrade {from_name} &lt;gray&gt;to {to_name}&lt;gray&gt;.&quot;
+  - &quot;&lt;gray&gt;Location: &lt;white&gt;{world} ({x}, {y}, {z})&quot;
+  - &quot;&lt;gray&gt;Cost: &lt;gold&gt;{upgrade_cost} &lt;dark_gray&gt;| &lt;gray&gt;Balance: &lt;green&gt;{balance}&quot;
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">250</span>
+<span class="syn-key">timeout-seconds</span>: <span class="syn-num">60</span>
+<span class="syn-key">cancel-keyword</span>: <span class="syn-str">&quot;cancel&quot;</span>
+<span class="syn-key">can-close-with-escape</span>: <span class="syn-kw">true</span></code></pre></div>
+<h2 id="6-localization-languagesenyml">6. Localization (<code>languages/en.yml</code>)<a class="heading-anchor" href="#6-localization-languagesenyml" aria-label="Link to section">#</a></h2>
+<p><code>plugins/OmniGens/languages/en.yml</code> controls every player message, admin report (<code>messages.admin-inspect</code>, <code>messages.boosters-summary</code>), generator item lore (<code>formats.generator-item-lore</code>), generated drop item lore (<code>formats.drop-item-lore</code>), codex lore (<code>formats.codex-tier-lore</code>), placed generator lore (<code>formats.my-generator-lore</code>), leaderboard lore, and admin tier lore using MiniMessage syntax.</p></div><nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnigens/admin-gui/"><span class="pager-label">Previous</span><span class="pager-title">In-Game Admin Editor GUI</span></a><a class="pager-card next" href="../../omnigens/placeholders-api/"><span class="pager-label">Next</span><span class="pager-title">Placeholders &amp; Developer API</span></a></nav></article></main><aside class="docs-toc" aria-label="Table of contents"><div class="toc-heading">On this page</div><ul class="toc-list"><li class="toc-h2"><a href="#1-main-configuration-configyml">1. Main Configuration (config.yml)</a></li><li class="toc-h2"><a href="#2-generator-tiers-261-263-optional-material-guards-generatorsyml">2. Generator Tiers &amp; 26.1 - 26.3+ Optional Material Guards (generators.yml)</a></li><li class="toc-h2"><a href="#3-rebirth-progression-rebirthyml">3. Rebirth Progression (rebirth.yml)</a></li><li class="toc-h2"><a href="#4-chest-menus-menusyml">4. Chest Menus (menus/*.yml)</a></li><li class="toc-h2"><a href="#5-native-dialog-schemas-dialogsyml">5. Native Dialog Schemas (dialogs/*.yml)</a></li><li class="toc-h2"><a href="#6-localization-languagesenyml">6. Localization (languages/en.yml)</a></li></ul></aside></div><footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub | <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord Support</a></span><span>Minecraft 1.20.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25 (26.1+)</span></div></footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search documentation"><div class="search-dialog"><div class="search-input-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" id="search-input" class="search-input" placeholder="Search commands (/shop, /orders), permissions, YAML keys..." autocomplete="off"><button type="button" id="search-close-btn" class="search-close-btn">ESC</button></div><div id="search-results" class="search-results"></div><div class="search-footer"><span>Navigate with Up / Down arrows, Enter to open</span><span>OmniSMP Operator Index</span></div></div></div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

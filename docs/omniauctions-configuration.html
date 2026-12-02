@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration Reference - OmniAuctions | OmniSMP Docs</title>
+  <meta name="description" content="Detailed YAML reference for config.yml, categories.yml, worth.yml with 26.1-26.3 optional material guards, blacklist.yml, menus/*.yml, dialogs/*.yml, and languages/en.yml.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="brand-link" href="../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../" class="">Catalog</a><a href="../omnishop/" class="">OmniShop</a><a href="../omniorders/" class="">OmniOrders</a><a href="../omniauctions/" class="active">OmniAuctions</a><a href="../omnigens/" class="">OmniGens</a><a href="../omniafk/" class="">OmniAFK</a><a href="../omnibounty/" class="">OmniBounty</a><a href="../omnirtp/" class="">OmniRTP</a><a href="../omniplatform/" class="">OmniPlatform</a><a href="../omniboxpvp/" class="">OmniBoxPvP Bundle</a><a href="../horizon/" class="">OmniSMP - Horizon</a><a href="../obsidian/" class="">OmniSMP - Obsidian</a><a href="../galaxy/" class="">OmniSMP - Galaxy</a><a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a></nav></div><div class="header-right"><button type="button" id="search-trigger" class="search-trigger" aria-label="Search documentation"><span class="search-trigger-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search docs...</span></span><span class="kbd-hint">Ctrl K</span></button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button></div></div></header><div class="docs-shell"><aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation"><div class="sidebar-product-box"><div class="sidebar-product-title"><span>OmniAuctions</span><span class="badge badge-plugin">v1.0.0</span></div><div class="sidebar-product-meta">1.20.4 - 26.3+ | Java 21 / Java 25 (26.1+)</div></div><div class="sidebar-group"><div class="sidebar-group-label">Documentation</div><ul class="sidebar-nav"><li><a class="" href="../omniauctions/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../omniauctions/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../omniauctions/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../omniauctions/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../omniauctions/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="active" href="../omniauctions/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../omniauctions/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../omniauctions/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul></div><div class="sidebar-group"><div class="sidebar-group-label">Other Products</div><ul class="sidebar-nav"><li><a href="../omnishop/">OmniShop</a></li><li><a href="../omniorders/">OmniOrders</a></li><li><a href="../omnigens/">OmniGens</a></li><li><a href="../omniafk/">OmniAFK</a></li><li><a href="../omnibounty/">OmniBounty</a></li><li><a href="../omnirtp/">OmniRTP</a></li><li><a href="../omniplatform/">OmniPlatform</a></li><li><a href="../omniboxpvp/">OmniBoxPvP Bundle</a></li><li><a href="../horizon/">OmniSMP - Horizon</a></li><li><a href="../obsidian/">OmniSMP - Obsidian</a></li><li><a href="../galaxy/">OmniSMP - Galaxy</a></li></ul></div></aside><main class="docs-content-wrap"><article class="docs-article"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">OmniSMP Docs</a><span>/</span><a href="../omniauctions/">OmniAuctions</a><span>/</span><span>Configuration</span></nav><header class="article-header"><h1>Configuration Reference</h1><p class="article-lead">Detailed YAML reference for config.yml, categories.yml, worth.yml with 26.1-26.3 optional material guards, blacklist.yml, menus/*.yml, dialogs/*.yml, and languages/en.yml.</p></header><div class="prose"><p><code>OmniAuctions</code> loads every rule, tax rate, category filter, valuation bound, blacklist entry, Chest menu layout, Native Dialog schema, and message string from YAML files inside <code>plugins/OmniAuctions/</code>. Run <code>/omniauctions reload</code> to apply manual file edits live.</p>
+<h2 id="1-main-configuration-configyml">1. Main Configuration (<code>config.yml</code>)<a class="heading-anchor" href="#1-main-configuration-configyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">language</span>: <span class="syn-str">&quot;en&quot;</span>
+
+<span class="syn-key">ui</span>:
+  <span class="syn-key">mode</span>: AUTO                  <span class="syn-comment"># AUTO | CHEST | DIALOG</span>
+  <span class="syn-key">allow-player-override</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bedrock-force-chest</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bedrock-prefix</span>: <span class="syn-str">&quot;.&quot;</span>
+  <span class="syn-key">click-cooldown-ms</span>: <span class="syn-num">150</span>
+  <span class="syn-key">default-sort</span>: NEWEST        <span class="syn-comment"># NEWEST | ENDING_SOON | LOWEST_PRICE | HIGHEST_PRICE | MOST_BIDS</span>
+  <span class="syn-key">default-type-filter</span>: ALL    <span class="syn-comment"># ALL | BIN_ONLY | BID_ONLY</span>
+
+<span class="syn-key">storage</span>:
+  <span class="syn-key">type</span>: SQLITE
+  <span class="syn-key">sqlite-file</span>: <span class="syn-str">&quot;omniauctions.db&quot;</span>
+  <span class="syn-key">table-prefix</span>: <span class="syn-str">&quot;omniauctions_&quot;</span>
+
+<span class="syn-key">economy</span>:
+  <span class="syn-key">default-currency</span>: <span class="syn-str">&quot;vault&quot;</span>
+  <span class="syn-key">fallback-currency</span>: <span class="syn-str">&quot;shards&quot;</span>
+  <span class="syn-key">fallback-storage</span>: <span class="syn-str">&quot;SQLITE&quot;</span>  <span class="syn-comment"># SQLITE | YAML</span>
+  <span class="syn-key">fallback-when-vault-missing</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">allow-multi-currency-auctions</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">starting-shards</span>: <span class="syn-num">2500.0</span>
+  <span class="syn-key">coinsengine-currency-id</span>: <span class="syn-str">&quot;coins&quot;</span>
+  <span class="syn-key">currencies</span>:
+    <span class="syn-key">vault</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Coins&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot;$&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;${amount}&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+    <span class="syn-key">shards</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Shards&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Shards&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Shards&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+    <span class="syn-key">playerpoints</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Points&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Points&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Points&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">0</span>
+    <span class="syn-key">coinsengine</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;CoinsEngine&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; CE&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} CE&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+
+<span class="syn-key">listing-fee-percent</span>: <span class="syn-num">2.0</span>
+<span class="syn-key">sales-tax-percent</span>: <span class="syn-num">5.0</span>
+<span class="syn-key">default-duration-hours</span>: <span class="syn-num">48</span>
+<span class="syn-key">min-duration-hours</span>: <span class="syn-num">1</span>
+<span class="syn-key">max-duration-hours</span>: <span class="syn-num">168</span>
+<span class="syn-key">default-max-listings</span>: <span class="syn-num">8</span>
+<span class="syn-key">min-price</span>: <span class="syn-num">1.00</span>
+<span class="syn-key">max-price</span>: <span class="syn-num">100000000.00</span>
+<span class="syn-key">min-bid-increment-percent</span>: <span class="syn-num">5.0</span>
+<span class="syn-key">min-bid-increment-flat</span>: <span class="syn-num">1.00</span>
+<span class="syn-key">anti-snipe-enabled</span>: <span class="syn-kw">true</span>
+<span class="syn-key">anti-snipe-window-seconds</span>: <span class="syn-num">30</span>
+<span class="syn-key">anti-snipe-extension-seconds</span>: <span class="syn-num">30</span>
+<span class="syn-key">shulker-preview-enabled</span>: <span class="syn-kw">true</span>
+<span class="syn-key">allow-bidding</span>: <span class="syn-kw">true</span>
+<span class="syn-key">allow-self-buy</span>: <span class="syn-kw">false</span>
+<span class="syn-key">broadcast-new-listings</span>: <span class="syn-kw">false</span>
+<span class="syn-key">refund-fee-on-cancel</span>: <span class="syn-kw">false</span>
+<span class="syn-key">outbid-refund-to-wallet</span>: <span class="syn-kw">true</span>
+<span class="syn-key">expire-sweep-interval-seconds</span>: <span class="syn-num">30</span>
+
+<span class="syn-key">rank-tiers</span>:
+  <span class="syn-key">limits</span>:
+    <span class="syn-key">default</span>: <span class="syn-num">8</span>
+    <span class="syn-key">vip</span>: <span class="syn-num">16</span>
+    <span class="syn-key">mvp</span>: <span class="syn-num">32</span>
+    <span class="syn-key">omni</span>: <span class="syn-num">64</span>
+  <span class="syn-key">duration-hours</span>:
+    <span class="syn-key">vip</span>: <span class="syn-num">96</span>
+    <span class="syn-key">mvp</span>: <span class="syn-num">144</span>
+    <span class="syn-key">omni</span>: <span class="syn-num">168</span>
+  <span class="syn-key">sales-tax-percent</span>:
+    <span class="syn-key">vip</span>: <span class="syn-num">3.5</span>
+    <span class="syn-key">mvp</span>: <span class="syn-num">2.0</span>
+    <span class="syn-key">omni</span>: <span class="syn-num">1.0</span>
+
+<span class="syn-key">price-bounds</span>:
+  <span class="syn-key">enabled</span>: <span class="syn-kw">false</span>
+  <span class="syn-key">use-omnishop-worth-if-present</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">min-worth-multiplier</span>: <span class="syn-num">0.25</span>
+  <span class="syn-key">max-worth-multiplier</span>: <span class="syn-num">25.00</span>
+  <span class="syn-key">allow-unlisted-materials</span>: <span class="syn-kw">true</span>
+
+<span class="syn-key">create-defaults</span>:
+  <span class="syn-key">default-price</span>: <span class="syn-num">100.0</span>
+  <span class="syn-key">default-type</span>: <span class="syn-str">&quot;BIN&quot;</span>
+  <span class="syn-key">price-step</span>: <span class="syn-num">25.0</span>
+
+<span class="syn-key">bid-presets</span>:
+  <span class="syn-key">small-percent</span>: <span class="syn-num">5.0</span>
+  <span class="syn-key">medium-percent</span>: <span class="syn-num">10.0</span>
+  <span class="syn-key">large-percent</span>: <span class="syn-num">25.0</span></code></pre></div>
+<p><code>config.yml</code> also includes <code>sounds</code>, <code>dialog-fallback-style</code>, and <code>admin-editor-style</code> sections for customizing audio cues, fallback Chest form slots, and Admin Editor widget styling.</p>
+<h2 id="2-categories-categoriesyml">2. Categories (<code>categories.yml</code>)<a class="heading-anchor" href="#2-categories-categoriesyml" aria-label="Link to section">#</a></h2>
+<p><code>categories.yml</code> defines the 8 default filter tabs cycled via slot <code>F</code> in the Auction House browser (<code>all</code>, <code>combat</code>, <code>tools</code>, <code>ores</code>, <code>building</code>, <code>farming</code>, <code>redstone</code>, <code>enchanting</code>, and fallback <code>misc</code>). Each category supports exact <code>materials</code> and material name <code>suffixes</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">categories</span>:
+  <span class="syn-key">combat</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Combat &amp; Armor&quot;</span>
+    <span class="syn-key">icon</span>: <span class="syn-str">&quot;DIAMOND_SWORD&quot;</span>
+    <span class="syn-key">match-all</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">materials</span>:
+      - &quot;BOW&quot;
+      - &quot;CROSSBOW&quot;
+      - &quot;TRIDENT&quot;
+      - &quot;MACE&quot;
+      - &quot;ELYTRA&quot;
+      - &quot;DIAMOND_SPEAR&quot;
+      - &quot;NETHERITE_SPEAR&quot;
+    <span class="syn-key">suffixes</span>:
+      - &quot;_SWORD&quot;
+      - &quot;_SPEAR&quot;
+      - &quot;_HELMET&quot;
+      - &quot;_CHESTPLATE&quot;
+      - &quot;_LEGGINGS&quot;
+      - &quot;_BOOTS&quot;</code></pre></div>
+<h2 id="3-worth-261-263-optional-material-guards-worthyml">3. Worth &amp; <code>26.1 - 26.3+</code> Optional Material Guards (<code>worth.yml</code>)<a class="heading-anchor" href="#3-worth-261-263-optional-material-guards-worthyml" aria-label="Link to section">#</a></h2>
+<p>When <code>price-bounds.enabled: true</code>, <code>OmniAuctions</code> restricts listing prices between <code>worth * min-worth-multiplier</code> and <code>worth * max-worth-multiplier</code>. Entries for Minecraft <code>26.1 - 26.3+</code> materials use <code>optional: true</code> so <code>Material.matchMaterial</code> silently skips unavailable materials on <code>1.20.4 - 1.21.11</code> servers with zero startup warnings:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">worth</span>:
+  <span class="syn-key">DIAMOND</span>: <span class="syn-num">85.00</span>
+  <span class="syn-key">NETHERITE_INGOT</span>: <span class="syn-num">420.00</span>
+  <span class="syn-key">ELYTRA</span>: <span class="syn-num">12500.00</span>
+  <span class="syn-key">MACE</span>: <span class="syn-num">18000.00</span>
+
+<span class="syn-comment">  # Version-guarded entries for Minecraft 26.1 - 26.3+ materials</span>
+  <span class="syn-key">COPPER_NUGGET</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">1.20</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">SULFUR</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">6.50</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">POTENT_SULFUR</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">16.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">CINNABAR</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">11.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">POPLAR_LOG</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">4.50</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">DRIED_GHAST</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">75.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">DIAMOND_SPEAR</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">95.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">NETHERITE_SPEAR</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">520.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">COPPER_CHEST</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">48.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">COPPER_LANTERN</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">18.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">SHELF_MUSHROOM</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">5.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">GOLDEN_DANDELION</span>:
+    <span class="syn-key">value</span>: <span class="syn-num">35.00</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span></code></pre></div>
+<h2 id="4-blacklist-blacklistyml">4. Blacklist (<code>blacklist.yml</code>)<a class="heading-anchor" href="#4-blacklist-blacklistyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">blocked-materials</span>:
+  - &quot;BEDROCK&quot;
+  - &quot;BARRIER&quot;
+  - &quot;COMMAND_BLOCK&quot;
+  - &quot;SPAWNER&quot;
+  - &quot;TRIAL_SPAWNER&quot;
+  - &quot;VAULT&quot;
+  - &quot;REINFORCED_DEEPSLATE&quot;
+  - &quot;DEBUG_STICK&quot;
+
+<span class="syn-key">blocked-material-suffixes</span>:
+  - &quot;_SPAWN_EGG&quot;
+
+<span class="syn-key">blocked-lore-contains</span>:
+  - &quot;Soulbound&quot;
+  - &quot;Untradeable&quot;
+  - &quot;Crate Key&quot;
+
+<span class="syn-key">blocked-pdc-namespaces</span>:
+  - &quot;omnishop:sell_wand&quot;</code></pre></div>
+<h2 id="5-chest-menus-menusyml">5. Chest Menus (<code>menus/*.yml</code>)<a class="heading-anchor" href="#5-chest-menus-menusyml" aria-label="Link to section">#</a></h2>
+<p>All 11 menus inside <code>plugins/OmniAuctions/menus/</code> use 9-column ASCII matrices (<code>pattern</code>) with <code>content-char: &quot;.&quot;</code> for paginated slots:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniAuctions/menus/auction-house.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;auction-house&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;dark_gray&gt;Auction House ({page}/{max_pages})&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">150</span>
+<span class="syn-key">content-char</span>: <span class="syn-str">&quot;.&quot;</span>
+
+<span class="syn-key">pattern</span>:
+  - &quot;F#S#T#G#O&quot;
+  - &quot;#.......#&quot;
+  - &quot;#.......#&quot;
+  - &quot;#.......#&quot;
+  - &quot;#.......#&quot;
+  - &quot;N#P#M#B#X&quot;</code></pre></div>
+<p>Available menu files: <code>auction-house.yml</code>, <code>confirm-buy.yml</code>, <code>place-bid.yml</code>, <code>create-listing.yml</code>, <code>my-listings.yml</code>, <code>claim-box.yml</code>, <code>shulker-preview.yml</code>, <code>settings.yml</code>, <code>admin-main.yml</code>, <code>admin-blacklist.yml</code>, and <code>admin-moderation.yml</code>.</p>
+<h2 id="6-native-dialog-schemas-dialogsyml">6. Native Dialog Schemas (<code>dialogs/*.yml</code>)<a class="heading-anchor" href="#6-native-dialog-schemas-dialogsyml" aria-label="Link to section">#</a></h2>
+<p>All 4 Native Dialog files (<code>create-listing.yml</code>, <code>place-bid.yml</code>, <code>search-filter.yml</code>, <code>player-settings.yml</code>) define MiniMessage titles, body blocks, validated inputs (<code>TEXT</code>, <code>NUMBER_RANGE</code>, <code>SINGLE_OPTION</code>, <code>BOOLEAN</code>), and submit/cancel actions:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniAuctions/dialogs/place-bid.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;place-bid&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;gold&gt;Place Bid on Listing #{listing_id}&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">250</span>
+<span class="syn-key">timeout-seconds</span>: <span class="syn-num">90</span>
+<span class="syn-key">cancel-keyword</span>: <span class="syn-str">&quot;cancel&quot;</span>
+<span class="syn-key">can-close-with-escape</span>: <span class="syn-kw">true</span>
+
+<span class="syn-key">inputs</span>:
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;bid_amount&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;TEXT&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Your Bid Amount&quot;</span>
+    <span class="syn-key">width</span>: <span class="syn-num">240</span>
+    <span class="syn-key">min-length</span>: <span class="syn-num">1</span>
+    <span class="syn-key">max-length</span>: <span class="syn-num">18</span>
+    <span class="syn-key">regex</span>: <span class="syn-str">&quot;^[0-9]+(\\.[0-9]{1,4})?$&quot;</span>
+    <span class="syn-key">default</span>: <span class="syn-str">&quot;100.0&quot;</span></code></pre></div>
+<h2 id="7-localization-languagesenyml">7. Localization (<code>languages/en.yml</code>)<a class="heading-anchor" href="#7-localization-languagesenyml" aria-label="Link to section">#</a></h2>
+<p>All chat alerts, time formats, sort labels, item lore templates (<code>templates.listing-bin</code>, <code>templates.listing-bid</code>, <code>templates.my-listing</code>, <code>templates.claim-item</code>, <code>templates.claim-currency</code>, <code>templates.blacklist-entry</code>, <code>templates.moderation-entry</code>), and Admin Editor widget labels (<code>admin-widgets.*</code>) live in <code>plugins/OmniAuctions/languages/en.yml</code> using Adventure MiniMessage formatting.</p></div><nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../omniauctions/admin-gui/"><span class="pager-label">Previous</span><span class="pager-title">In-Game Admin Editor GUI</span></a><a class="pager-card next" href="../omniauctions/placeholders-api/"><span class="pager-label">Next</span><span class="pager-title">Placeholders &amp; Developer API</span></a></nav></article></main><aside class="docs-toc" aria-label="Table of contents"><div class="toc-heading">On this page</div><ul class="toc-list"><li class="toc-h2"><a href="#1-main-configuration-configyml">1. Main Configuration (config.yml)</a></li><li class="toc-h2"><a href="#2-categories-categoriesyml">2. Categories (categories.yml)</a></li><li class="toc-h2"><a href="#3-worth-261-263-optional-material-guards-worthyml">3. Worth &amp; 26.1 - 26.3+ Optional Material Guards (worth.yml)</a></li><li class="toc-h2"><a href="#4-blacklist-blacklistyml">4. Blacklist (blacklist.yml)</a></li><li class="toc-h2"><a href="#5-chest-menus-menusyml">5. Chest Menus (menus/*.yml)</a></li><li class="toc-h2"><a href="#6-native-dialog-schemas-dialogsyml">6. Native Dialog Schemas (dialogs/*.yml)</a></li><li class="toc-h2"><a href="#7-localization-languagesenyml">7. Localization (languages/en.yml)</a></li></ul></aside></div><footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub | <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord Support</a></span><span>Minecraft 1.20.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25 (26.1+)</span></div></footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search documentation"><div class="search-dialog"><div class="search-input-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" id="search-input" class="search-input" placeholder="Search commands (/shop, /orders), permissions, YAML keys..." autocomplete="off"><button type="button" id="search-close-btn" class="search-close-btn">ESC</button></div><div id="search-results" class="search-results"></div><div class="search-footer"><span>Navigate with Up / Down arrows, Enter to open</span><span>OmniSMP Operator Index</span></div></div></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

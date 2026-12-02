@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation &amp; Database Setup - OmniOrders | OmniSMP Docs</title>
+  <meta name="description" content="Installation steps, generated directory structure, and SQLite or MySQL setup for OmniOrders.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../" class="">Catalog</a><a href="../../omnishop/" class="">OmniShop</a><a href="../../omniorders/" class="active">OmniOrders</a><a href="../../omniauctions/" class="">OmniAuctions</a><a href="../../omnigens/" class="">OmniGens</a><a href="../../omniafk/" class="">OmniAFK</a><a href="../../omnibounty/" class="">OmniBounty</a><a href="../../omnirtp/" class="">OmniRTP</a><a href="../../omniplatform/" class="">OmniPlatform</a><a href="../../omniboxpvp/" class="">OmniBoxPvP Bundle</a><a href="../../horizon/" class="">OmniSMP - Horizon</a><a href="../../obsidian/" class="">OmniSMP - Obsidian</a><a href="../../galaxy/" class="">OmniSMP - Galaxy</a><a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a></nav></div><div class="header-right"><button type="button" id="search-trigger" class="search-trigger" aria-label="Search documentation"><span class="search-trigger-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search docs...</span></span><span class="kbd-hint">Ctrl K</span></button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button></div></div></header><div class="docs-shell"><aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation"><div class="sidebar-product-box"><div class="sidebar-product-title"><span>OmniOrders</span><span class="badge badge-plugin">v1.0.0</span></div><div class="sidebar-product-meta">1.20.4 - 26.3+ | Java 21 / Java 25 (26.1+)</div></div><div class="sidebar-group"><div class="sidebar-group-label">Documentation</div><ul class="sidebar-nav"><li><a class="" href="../../omniorders/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="active" href="../../omniorders/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omniorders/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omniorders/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omniorders/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="" href="../../omniorders/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omniorders/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omniorders/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul></div><div class="sidebar-group"><div class="sidebar-group-label">Other Products</div><ul class="sidebar-nav"><li><a href="../../omnishop/">OmniShop</a></li><li><a href="../../omniauctions/">OmniAuctions</a></li><li><a href="../../omnigens/">OmniGens</a></li><li><a href="../../omniafk/">OmniAFK</a></li><li><a href="../../omnibounty/">OmniBounty</a></li><li><a href="../../omnirtp/">OmniRTP</a></li><li><a href="../../omniplatform/">OmniPlatform</a></li><li><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a></li><li><a href="../../horizon/">OmniSMP - Horizon</a></li><li><a href="../../obsidian/">OmniSMP - Obsidian</a></li><li><a href="../../galaxy/">OmniSMP - Galaxy</a></li></ul></div></aside><main class="docs-content-wrap"><article class="docs-article"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omniorders/">OmniOrders</a><span>/</span><span>Installation</span></nav><header class="article-header"><h1>Installation &amp; Database Setup</h1><p class="article-lead">Installation steps, generated directory structure, and SQLite or MySQL setup for OmniOrders.</p></header><div class="prose"><p>Follow these steps to install <code>OmniOrders</code> on a standalone Paper, Purpur, or Folia server or connect multiple SMP servers to a shared MySQL order book.</p>
+<h2 id="prerequisites">Prerequisites<a class="heading-anchor" href="#prerequisites" aria-label="Link to section">#</a></h2>
+<ol><li>Verify <strong>Java 21</strong> (<code>1.20.4 - 1.21.11</code>) or <strong>Java 25</strong> (<code>26.1+</code>) is active (<code>java -version</code>).</li><li>Run <strong>Paper</strong>, <strong>Purpur</strong>, or <strong>Folia</strong> on Minecraft <code>1.20.4 - 26.3+</code>.</li><li>Install <strong>Vault</strong> and an active economy provider plugin.</li><li>Optional: Install <code>PlaceholderAPI</code>, <code>PlayerPoints</code>, <code>CoinsEngine</code>, <code>OmniShop</code>, and <code>Floodgate</code>.</li></ol>
+<h2 id="first-boot-installation">First Boot Installation<a class="heading-anchor" href="#first-boot-installation" aria-label="Link to section">#</a></h2>
+<ol><li>Stop the server cleanly (<code>/stop</code>).</li><li>Place <code>OmniOrders-1.0.0.jar</code> into <code>plugins/</code>.</li><li>Start the server to generate default configurations and initialize database tables.</li><li>Verify clean startup in the console log:</li></ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code>[OmniOrders] Loading OmniOrders v1.0.0 (Paper/Folia runtime detected)
+[OmniOrders] Hooked economy provider: Vault (Essentials Economy)
+[OmniOrders] Loaded 7 filter categories, 38 blacklist rules, and 412 worth bounds.
+[OmniOrders] Storage initialized (SQLite WAL mode, 0 expired orders swept) in 21 ms.</code></pre></div>
+<h2 id="generated-directory-layout">Generated Directory Layout<a class="heading-anchor" href="#generated-directory-layout" aria-label="Link to section">#</a></h2>
+<p>On first boot, <code>OmniOrders</code> creates the following files inside <code>plugins/OmniOrders/</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code>plugins/OmniOrders/
+|-- config.yml
+|-- worth.yml
+|-- categories.yml
+|-- blacklist.yml
+|-- menus/
+|   |-- order_browser.yml
+|   |-- create_order.yml
+|   |-- item_picker.yml
+|   |-- fill_order.yml
+|   |-- my_orders.yml
+|   |-- claim_box.yml
+|   |-- player_settings.yml
+|   `-- admin_editor.yml
+|-- dialogs/
+|   |-- order_browser.yml
+|   |-- create_order.yml
+|   |-- fill_order.yml
+|   |-- search_prompt.yml
+|   `-- player_settings.yml
+|-- languages/
+|   `-- en.yml
+`-- data/
+    `-- omniorders.db</code></pre></div>
+<h2 id="database-configuration">Database Configuration<a class="heading-anchor" href="#database-configuration" aria-label="Link to section">#</a></h2>
+<p><code>OmniOrders</code> stores all active buy orders, escrow ledger entries, unclaimed item stacks, and trade history inside SQL tables prefixed with <code>omniorders_</code>:</p>
+<ul><li><code>omniorders_orders</code>: Active and historical order rows with optimistic version counters.</li><li><code>omniorders_deliveries</code>: Per-fill seller audit log.</li><li><code>omniorders_claim_box</code>: Serialized <code>ItemStack</code> byte blobs (<code>ItemStack#serializeAsBytes</code>) awaiting buyer withdrawal.</li><li><code>omniorders_player_prefs</code>: Per-player UI mode (<code>AUTO</code>, <code>CHEST</code>, <code>DIALOG</code>) and notification toggles.</li></ul>
+<h3 id="option-a-sqlite-default-single-server">Option A: SQLite (Default, Single Server)<a class="heading-anchor" href="#option-a-sqlite-default-single-server" aria-label="Link to section">#</a></h3>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">storage</span>:
+  <span class="syn-key">type</span>: SQLITE
+  <span class="syn-key">sqlite-file</span>: <span class="syn-str">&quot;data/omniorders.db&quot;</span>
+  <span class="syn-key">table-prefix</span>: <span class="syn-str">&quot;omniorders_&quot;</span></code></pre></div>
+<h3 id="option-b-mysql-mariadb-cross-server-order-book">Option B: MySQL / MariaDB (Cross-Server Order Book)<a class="heading-anchor" href="#option-b-mysql-mariadb-cross-server-order-book" aria-label="Link to section">#</a></h3>
+<p>When running multiple survival or skyblock nodes behind Velocity, point every node at a shared MySQL 8.0+ or MariaDB 10.6+ schema. <code>OmniOrders</code> uses <code>UPDATE omniorders_orders SET remaining = remaining - ? WHERE id = ? AND remaining &gt;= ?</code> so two sellers on different servers can never overfill the same order.</p>
+<ol><li>Create the database and credentials:</li></ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-kw">CREATE</span> <span class="syn-kw">DATABASE</span> <span class="syn-kw">IF</span> <span class="syn-kw">NOT</span> <span class="syn-kw">EXISTS</span> omnisamp_orders
+  <span class="syn-kw">CHARACTER</span> <span class="syn-kw">SET</span> utf8mb4
+  <span class="syn-kw">COLLATE</span> utf8mb4_unicode_ci;
+
+<span class="syn-kw">CREATE</span> USER <span class="syn-kw">IF</span> <span class="syn-kw">NOT</span> <span class="syn-kw">EXISTS</span> <span class="syn-str">&#x27;omniorders&#x27;</span>@<span class="syn-str">&#x27;127.0.0.1&#x27;</span> <span class="syn-kw">IDENTIFIED</span> <span class="syn-kw">BY</span> <span class="syn-str">&#x27;replace-with-strong-password&#x27;</span>;
+<span class="syn-kw">GRANT</span> <span class="syn-kw">ALL</span> <span class="syn-kw">PRIVILEGES</span> <span class="syn-kw">ON</span> omnisamp_orders.* <span class="syn-kw">TO</span> <span class="syn-str">&#x27;omniorders&#x27;</span>@<span class="syn-str">&#x27;127.0.0.1&#x27;</span>;
+<span class="syn-kw">FLUSH</span> <span class="syn-kw">PRIVILEGES</span>;</code></pre></div>
+<ol><li>Configure <code>plugins/OmniOrders/config.yml</code>:</li></ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">storage</span>:
+  <span class="syn-key">type</span>: MYSQL
+  <span class="syn-key">host</span>: <span class="syn-str">&quot;127.0.0.1&quot;</span>
+  <span class="syn-key">port</span>: <span class="syn-num">3306</span>
+  <span class="syn-key">database</span>: <span class="syn-str">&quot;omnisamp_orders&quot;</span>
+  <span class="syn-key">username</span>: <span class="syn-str">&quot;omniorders&quot;</span>
+  <span class="syn-key">password</span>: <span class="syn-str">&quot;replace-with-strong-password&quot;</span>
+  <span class="syn-key">table-prefix</span>: <span class="syn-str">&quot;omniorders_&quot;</span>
+  <span class="syn-key">ssl</span>: <span class="syn-kw">false</span>
+  <span class="syn-key">pool</span>:
+    <span class="syn-key">maximum-pool-size</span>: <span class="syn-num">12</span>
+    <span class="syn-key">minimum-idle</span>: <span class="syn-num">3</span>
+    <span class="syn-key">connection-timeout-ms</span>: <span class="syn-num">5000</span>
+    <span class="syn-key">max-lifetime-ms</span>: <span class="syn-num">1800000</span>
+  <span class="syn-key">network-sync</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">cache-refresh-seconds</span>: <span class="syn-num">5</span></code></pre></div>
+<div class="callout callout-warning"><div class="callout-title">Warning</div><p>When sharing a MySQL order book across multiple servers, ensure all participating servers run the exact same Minecraft version so Paper <code>ItemStack#serializeAsBytes</code> data versions match across nodes.</p></div></div><nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omniorders/overview/"><span class="pager-label">Previous</span><span class="pager-title">Overview &amp; Requirements</span></a><a class="pager-card next" href="../../omniorders/commands-permissions/"><span class="pager-label">Next</span><span class="pager-title">Commands &amp; Permissions</span></a></nav></article></main><aside class="docs-toc" aria-label="Table of contents"><div class="toc-heading">On this page</div><ul class="toc-list"><li class="toc-h2"><a href="#prerequisites">Prerequisites</a></li><li class="toc-h2"><a href="#first-boot-installation">First Boot Installation</a></li><li class="toc-h2"><a href="#generated-directory-layout">Generated Directory Layout</a></li><li class="toc-h2"><a href="#database-configuration">Database Configuration</a></li><li class="toc-h3"><a href="#option-a-sqlite-default-single-server">Option A: SQLite (Default, Single Server)</a></li><li class="toc-h3"><a href="#option-b-mysql-mariadb-cross-server-order-book">Option B: MySQL / MariaDB (Cross-Server Order Book)</a></li></ul></aside></div><footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub | <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord Support</a></span><span>Minecraft 1.20.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25 (26.1+)</span></div></footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search documentation"><div class="search-dialog"><div class="search-input-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" id="search-input" class="search-input" placeholder="Search commands (/shop, /orders), permissions, YAML keys..." autocomplete="off"><button type="button" id="search-close-btn" class="search-close-btn">ESC</button></div><div id="search-results" class="search-results"></div><div class="search-footer"><span>Navigate with Up / Down arrows, Enter to open</span><span>OmniSMP Operator Index</span></div></div></div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

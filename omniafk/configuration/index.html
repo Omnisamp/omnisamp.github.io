@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration Reference - OmniAFK | OmniSMP Docs</title>
+  <meta name="description" content="Detailed YAML reference for config.yml, zones.yml, shard-shop.yml with 26.1-26.3 optional material guards, menus/*.yml, dialogs/*.yml, and languages/en.yml.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../" class="">Catalog</a><a href="../../omnishop/" class="">OmniShop</a><a href="../../omniorders/" class="">OmniOrders</a><a href="../../omniauctions/" class="">OmniAuctions</a><a href="../../omnigens/" class="">OmniGens</a><a href="../../omniafk/" class="active">OmniAFK</a><a href="../../omnibounty/" class="">OmniBounty</a><a href="../../omnirtp/" class="">OmniRTP</a><a href="../../omniplatform/" class="">OmniPlatform</a><a href="../../omniboxpvp/" class="">OmniBoxPvP Bundle</a><a href="../../horizon/" class="">OmniSMP - Horizon</a><a href="../../obsidian/" class="">OmniSMP - Obsidian</a><a href="../../galaxy/" class="">OmniSMP - Galaxy</a><a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a></nav></div><div class="header-right"><button type="button" id="search-trigger" class="search-trigger" aria-label="Search documentation"><span class="search-trigger-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search docs...</span></span><span class="kbd-hint">Ctrl K</span></button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button></div></div></header><div class="docs-shell"><aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation"><div class="sidebar-product-box"><div class="sidebar-product-title"><span>OmniAFK</span><span class="badge badge-plugin">v1.0.0</span></div><div class="sidebar-product-meta">1.20.4 - 26.3+ | Java 21 / Java 25 (26.1+)</div></div><div class="sidebar-group"><div class="sidebar-group-label">Documentation</div><ul class="sidebar-nav"><li><a class="" href="../../omniafk/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omniafk/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omniafk/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omniafk/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omniafk/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="active" href="../../omniafk/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omniafk/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omniafk/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul></div><div class="sidebar-group"><div class="sidebar-group-label">Other Products</div><ul class="sidebar-nav"><li><a href="../../omnishop/">OmniShop</a></li><li><a href="../../omniorders/">OmniOrders</a></li><li><a href="../../omniauctions/">OmniAuctions</a></li><li><a href="../../omnigens/">OmniGens</a></li><li><a href="../../omnibounty/">OmniBounty</a></li><li><a href="../../omnirtp/">OmniRTP</a></li><li><a href="../../omniplatform/">OmniPlatform</a></li><li><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a></li><li><a href="../../horizon/">OmniSMP - Horizon</a></li><li><a href="../../obsidian/">OmniSMP - Obsidian</a></li><li><a href="../../galaxy/">OmniSMP - Galaxy</a></li></ul></div></aside><main class="docs-content-wrap"><article class="docs-article"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omniafk/">OmniAFK</a><span>/</span><span>Configuration</span></nav><header class="article-header"><h1>Configuration Reference</h1><p class="article-lead">Detailed YAML reference for config.yml, zones.yml, shard-shop.yml with 26.1-26.3 optional material guards, menus/*.yml, dialogs/*.yml, and languages/en.yml.</p></header><div class="prose"><p><code>OmniAFK</code> externalizes all AFK tick intervals, multipliers, anti-macro caps, cuboid zones, Shard Shop catalogs, Chest menu matrices, Native Dialog schemas, and localization strings into YAML files inside <code>plugins/OmniAFK/</code>. Run <code>/omniafk reload</code> to apply manual edits live.</p>
+<h2 id="1-main-configuration-configyml">1. Main Configuration (<code>config.yml</code>)<a class="heading-anchor" href="#1-main-configuration-configyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">language</span>: <span class="syn-str">&quot;en&quot;</span>
+
+<span class="syn-key">ui</span>:
+  <span class="syn-key">mode</span>: <span class="syn-str">&quot;AUTO&quot;</span>                <span class="syn-comment"># AUTO | CHEST | DIALOG</span>
+
+<span class="syn-key">storage</span>:
+  <span class="syn-key">sqlite-file</span>: <span class="syn-str">&quot;omniafk.db&quot;</span>
+  <span class="syn-key">table-prefix</span>: <span class="syn-str">&quot;omniafk_&quot;</span>
+
+<span class="syn-key">afk</span>:
+  <span class="syn-key">base-interval-seconds</span>: <span class="syn-num">60</span>
+  <span class="syn-key">shards-per-tick</span>: <span class="syn-num">5.0</span>
+  <span class="syn-key">global-multiplier</span>: <span class="syn-num">1.0</span>
+  <span class="syn-key">anti-macro-enabled</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">anti-macro-session-cap-seconds</span>: <span class="syn-num">14400</span>
+  <span class="syn-key">hud-actionbar-enabled</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">hud-progress-bar-segments</span>: <span class="syn-num">16</span>
+  <span class="syn-key">hud-filled-char</span>: <span class="syn-str">&quot;|&quot;</span>
+  <span class="syn-key">hud-empty-char</span>: <span class="syn-str">&quot;.&quot;</span>
+  <span class="syn-key">reward-particles-enabled</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">leaderboard-limit</span>: <span class="syn-num">45</span>
+  <span class="syn-key">sounds</span>:
+    <span class="syn-key">reward</span>: <span class="syn-str">&quot;entity.experience_orb.pickup,0.8,1.2&quot;</span>
+    <span class="syn-key">purchase</span>: <span class="syn-str">&quot;entity.player.levelup,0.8,1.1&quot;</span>
+    <span class="syn-key">error</span>: <span class="syn-str">&quot;entity.villager.no,0.8,1.0&quot;</span>
+    <span class="syn-key">warp</span>: <span class="syn-str">&quot;entity.enderman.teleport,0.7,1.1&quot;</span>
+    <span class="syn-key">boost</span>: <span class="syn-str">&quot;ui.toast.challenge_complete,0.8,1.0&quot;</span>
+    <span class="syn-key">zone-enter</span>: <span class="syn-str">&quot;block.amethyst_block.chime,0.7,1.2&quot;</span>
+    <span class="syn-key">zone-leave</span>: <span class="syn-str">&quot;block.note_block.bass,0.6,0.9&quot;</span>
+
+<span class="syn-key">economy</span>:
+  <span class="syn-key">primary-currency</span>: <span class="syn-str">&quot;shards&quot;</span>
+  <span class="syn-key">shards-format</span>: <span class="syn-str">&quot;{amount} Shards&quot;</span>
+  <span class="syn-key">sync-vault-enabled</span>: <span class="syn-kw">false</span>
+  <span class="syn-key">vault-exchange-rate</span>: <span class="syn-num">1.0</span>
+  <span class="syn-key">sync-playerpoints-enabled</span>: <span class="syn-kw">false</span>
+  <span class="syn-key">playerpoints-exchange-rate</span>: <span class="syn-num">1.0</span>
+
+<span class="syn-key">multiplier-tiers</span>:
+  <span class="syn-key">vip</span>: <span class="syn-num">1.5</span>
+  <span class="syn-key">mvp</span>: <span class="syn-num">2.0</span>
+  <span class="syn-key">elite</span>: <span class="syn-num">2.5</span>
+  <span class="syn-key">legend</span>: <span class="syn-num">3.0</span></code></pre></div>
+<p><code>config.yml</code> also includes <code>admin-editor-style</code> and <code>dialog-fallback-style</code> sections for customizing Admin Editor widgets, fallback Chest dialog layouts, and chat prompt text.</p>
+<h2 id="2-cuboid-afk-zones-zonesyml">2. Cuboid AFK Zones (<code>zones.yml</code>)<a class="heading-anchor" href="#2-cuboid-afk-zones-zonesyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">zones</span>:
+  <span class="syn-key">spawn_pool</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;aqua&gt;Spawn AFK Pool&quot;</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">priority</span>: <span class="syn-num">10</span>
+    <span class="syn-key">world</span>: <span class="syn-str">&quot;world&quot;</span>
+    <span class="syn-key">min</span>: { x: -20, y: 50, z: -20 }
+    <span class="syn-key">max</span>: { x: 20, y: 120, z: 20 }
+    <span class="syn-key">multiplier</span>: <span class="syn-num">1.0</span>
+    <span class="syn-key">permission</span>: <span class="syn-str">&quot;&quot;</span>
+    <span class="syn-key">icon</span>: <span class="syn-str">&quot;WATER_BUCKET&quot;</span>
+    <span class="syn-key">spawn</span>:
+      <span class="syn-key">world</span>: <span class="syn-str">&quot;world&quot;</span>
+      <span class="syn-key">x</span>: <span class="syn-num">0.5</span>
+      <span class="syn-key">y</span>: <span class="syn-num">65.0</span>
+      <span class="syn-key">z</span>: <span class="syn-num">0.5</span>
+      <span class="syn-key">yaw</span>: <span class="syn-num">0.0</span>
+      <span class="syn-key">pitch</span>: <span class="syn-num">0.0</span>
+    <span class="syn-key">description</span>:
+      - &quot;&lt;gray&gt;Public AFK zone centered around spawn.&quot;
+      - &quot;&lt;gray&gt;Earn Shards automatically while standing inside.&quot;
+
+  <span class="syn-key">vip_sanctuary</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;gold&gt;VIP Sanctuary&quot;</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">priority</span>: <span class="syn-num">20</span>
+    <span class="syn-key">world</span>: <span class="syn-str">&quot;world&quot;</span>
+    <span class="syn-key">min</span>: { x: 50, y: 50, z: 50 }
+    <span class="syn-key">max</span>: { x: 90, y: 120, z: 90 }
+    <span class="syn-key">multiplier</span>: <span class="syn-num">2.0</span>
+    <span class="syn-key">permission</span>: <span class="syn-str">&quot;omniafk.zone.vip_sanctuary&quot;</span>
+    <span class="syn-key">icon</span>: <span class="syn-str">&quot;NETHER_STAR&quot;</span>
+    <span class="syn-key">spawn</span>:
+      <span class="syn-key">world</span>: <span class="syn-str">&quot;world&quot;</span>
+      <span class="syn-key">x</span>: <span class="syn-num">70.5</span>
+      <span class="syn-key">y</span>: <span class="syn-num">65.0</span>
+      <span class="syn-key">z</span>: <span class="syn-num">70.5</span>
+      <span class="syn-key">yaw</span>: <span class="syn-num">0.0</span>
+      <span class="syn-key">pitch</span>: <span class="syn-num">0.0</span>
+    <span class="syn-key">description</span>:
+      - &quot;&lt;gray&gt;High-yield sanctuary for ranked members.&quot;
+      - &quot;&lt;gray&gt;Grants 2.0x base zone multiplier on every tick.&quot;</code></pre></div>
+<p>When two enabled zones overlap, the zone with the higher <code>priority</code> value (that the player has permission to access) takes precedence.</p>
+<h2 id="3-shard-shop-261-263-optional-material-guards-shard-shopyml">3. Shard Shop &amp; <code>26.1 - 26.3+</code> Optional Material Guards (<code>shard-shop.yml</code>)<a class="heading-anchor" href="#3-shard-shop-261-263-optional-material-guards-shard-shopyml" aria-label="Link to section">#</a></h2>
+<p><code>shard-shop.yml</code> supports <code>type: &quot;ITEM&quot;</code>, <code>type: &quot;COMMAND&quot;</code>, and <code>type: &quot;HYBRID&quot;</code> rewards. Entries marked <code>optional: true</code> check material availability at runtime via <code>Material.matchMaterial</code>, hiding future-version rewards cleanly on <code>1.20.4 - 1.21.11</code> servers with zero console warnings and activating them automatically on <code>26.1 - 26.3+</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">rewards</span>:
+  <span class="syn-key">mending_book</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;yellow&gt;Mending Enchanted Book&quot;</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;ENCHANTED_BOOK&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">350.0</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;ITEM&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">sort-order</span>: <span class="syn-num">80</span>
+    <span class="syn-key">category</span>: <span class="syn-str">&quot;enchantments&quot;</span>
+    <span class="syn-key">enchantments</span>:
+      - &quot;mending:1&quot;
+    <span class="syn-key">description</span>:
+      - &quot;&lt;gray&gt;Repairs equipped gear using collected experience orbs.&quot;
+
+  <span class="syn-key">rank_voucher</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;gold&gt;VIP Rank Voucher (7 Days)&quot;</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;PAPER&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">1500.0</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;COMMAND&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">sort-order</span>: <span class="syn-num">90</span>
+    <span class="syn-key">category</span>: <span class="syn-str">&quot;vouchers&quot;</span>
+    <span class="syn-key">commands</span>:
+      - &quot;lp user {player} parent addtemp vip 7d&quot;
+    <span class="syn-key">description</span>:
+      - &quot;&lt;gray&gt;Applies a 7-day temporary VIP rank via LuckPerms.&quot;
+
+<span class="syn-comment">  # Version-guarded modern and 26.1 - 26.3+ rewards</span>
+  <span class="syn-key">pale_oak_sapling_bundle</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;white&gt;Pale Oak Sapling Bundle&quot;</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;PALE_OAK_SAPLING&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">8</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">95.0</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;ITEM&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">sort-order</span>: <span class="syn-num">130</span>
+    <span class="syn-key">category</span>: <span class="syn-str">&quot;seasonal&quot;</span>
+    <span class="syn-key">description</span>:
+      - &quot;&lt;gray&gt;Optional modern-version timber bundle.&quot;
+
+  <span class="syn-key">copper_nautilus_charm</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;gold&gt;Copper Nautilus Relic&quot;</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;COPPER_NAUTILUS_ARMOR&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">600.0</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;ITEM&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">sort-order</span>: <span class="syn-num">140</span>
+    <span class="syn-key">category</span>: <span class="syn-str">&quot;seasonal&quot;</span>
+    <span class="syn-key">description</span>:
+      - &quot;&lt;gray&gt;Optional 26.1-26.3 reward enabled when server material exists.&quot;
+
+  <span class="syn-key">golden_dandelion_bundle</span>:
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;yellow&gt;Golden Dandelion Bundle&quot;</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;GOLDEN_DANDELION&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">4</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">220.0</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;ITEM&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">sort-order</span>: <span class="syn-num">150</span>
+    <span class="syn-key">category</span>: <span class="syn-str">&quot;seasonal&quot;</span>
+    <span class="syn-key">description</span>:
+      - &quot;&lt;gray&gt;Optional 26.1-26.3 botanical reward guarded at runtime.&quot;</code></pre></div>
+<p>Command placeholders supported in <code>commands</code>: <code>{player}</code> (online player name).</p>
+<h2 id="4-chest-menus-menusyml">4. Chest Menus (<code>menus/*.yml</code>)<a class="heading-anchor" href="#4-chest-menus-menusyml" aria-label="Link to section">#</a></h2>
+<p>All 8 menus inside <code>plugins/OmniAFK/menus/</code> use 9-column ASCII matrices (<code>pattern</code>) with MiniMessage titles and per-item sounds:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniAFK/menus/afk-hub.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;afk-hub&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;dark_gray&gt;OmniAFK Hub&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">150</span>
+<span class="syn-key">content-char</span>: <span class="syn-str">&quot;.&quot;</span>
+
+<span class="syn-key">pattern</span>:
+  - &quot;#########&quot;
+  - &quot;#I##S##Z#&quot;
+  - &quot;#########&quot;
+  - &quot;#L##G##B#&quot;
+  - &quot;####X####&quot;</code></pre></div>
+<p>Available menu files: <code>afk-hub.yml</code>, <code>shard-shop.yml</code>, <code>zone-selector.yml</code>, <code>leaderboard.yml</code>, <code>settings.yml</code>, <code>admin-main.yml</code>, <code>admin-zones.yml</code>, and <code>admin-rewards.yml</code>.</p>
+<h2 id="5-native-dialog-schemas-dialogsyml">5. Native Dialog Schemas (<code>dialogs/*.yml</code>)<a class="heading-anchor" href="#5-native-dialog-schemas-dialogsyml" aria-label="Link to section">#</a></h2>
+<p>All 3 Native Dialog files (<code>shard-redeem.yml</code>, <code>player-settings.yml</code>, <code>zone-editor.yml</code>) reside in <code>plugins/OmniAFK/dialogs/</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniAFK/dialogs/shard-redeem.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;shard-redeem&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;gold&gt;Redeem {reward_name}&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">250</span>
+<span class="syn-key">timeout-seconds</span>: <span class="syn-num">60</span>
+<span class="syn-key">cancel-keyword</span>: <span class="syn-str">&quot;cancel&quot;</span>
+<span class="syn-key">can-close-with-escape</span>: <span class="syn-kw">true</span>
+
+<span class="syn-key">inputs</span>:
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;quantity&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;NUMBER_RANGE&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Quantity to Redeem&quot;</span>
+    <span class="syn-key">min</span>: <span class="syn-num">1.0</span>
+    <span class="syn-key">max</span>: <span class="syn-num">64.0</span>
+    <span class="syn-key">step</span>: <span class="syn-num">1.0</span>
+    <span class="syn-key">default</span>: <span class="syn-num">1.0</span>
+    <span class="syn-key">width</span>: <span class="syn-num">240</span></code></pre></div>
+<h2 id="6-localization-languagesenyml">6. Localization (<code>languages/en.yml</code>)<a class="heading-anchor" href="#6-localization-languagesenyml" aria-label="Link to section">#</a></h2>
+<p><code>plugins/OmniAFK/languages/en.yml</code> controls the ActionBar HUD format (<code>hud.actionbar</code>, <code>hud.actionbar-capped</code>), all chat messages, Shard Shop and Zone Selector templates (<code>templates.shard-shop-entry</code>, <code>templates.zone-entry</code>, <code>templates.leaderboard-entry</code>, <code>templates.admin-reward-entry</code>, <code>templates.admin-zone-entry</code>), and Admin Editor widget descriptions (<code>admin-widgets.*</code>) using Adventure MiniMessage formatting.</p></div><nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omniafk/admin-gui/"><span class="pager-label">Previous</span><span class="pager-title">In-Game Admin Editor GUI</span></a><a class="pager-card next" href="../../omniafk/placeholders-api/"><span class="pager-label">Next</span><span class="pager-title">Placeholders &amp; Developer API</span></a></nav></article></main><aside class="docs-toc" aria-label="Table of contents"><div class="toc-heading">On this page</div><ul class="toc-list"><li class="toc-h2"><a href="#1-main-configuration-configyml">1. Main Configuration (config.yml)</a></li><li class="toc-h2"><a href="#2-cuboid-afk-zones-zonesyml">2. Cuboid AFK Zones (zones.yml)</a></li><li class="toc-h2"><a href="#3-shard-shop-261-263-optional-material-guards-shard-shopyml">3. Shard Shop &amp; 26.1 - 26.3+ Optional Material Guards (shard-shop.yml)</a></li><li class="toc-h2"><a href="#4-chest-menus-menusyml">4. Chest Menus (menus/*.yml)</a></li><li class="toc-h2"><a href="#5-native-dialog-schemas-dialogsyml">5. Native Dialog Schemas (dialogs/*.yml)</a></li><li class="toc-h2"><a href="#6-localization-languagesenyml">6. Localization (languages/en.yml)</a></li></ul></aside></div><footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub | <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord Support</a></span><span>Minecraft 1.20.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25 (26.1+)</span></div></footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search documentation"><div class="search-dialog"><div class="search-input-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" id="search-input" class="search-input" placeholder="Search commands (/shop, /orders), permissions, YAML keys..." autocomplete="off"><button type="button" id="search-close-btn" class="search-close-btn">ESC</button></div><div id="search-results" class="search-results"></div><div class="search-footer"><span>Navigate with Up / Down arrows, Enter to open</span><span>OmniSMP Operator Index</span></div></div></div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

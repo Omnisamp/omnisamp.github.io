@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration Reference - OmniBounty | OmniSMP Docs</title>
+  <meta name="description" content="Complete YAML configuration reference for config.yml, rewards.yml optional 26.1-26.3 material guards, menus/*.yml, dialogs/*.yml, and languages/en.yml in OmniBounty.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../" class="">Catalog</a><a href="../../omnishop/" class="">OmniShop</a><a href="../../omniorders/" class="">OmniOrders</a><a href="../../omniauctions/" class="">OmniAuctions</a><a href="../../omnigens/" class="">OmniGens</a><a href="../../omniafk/" class="">OmniAFK</a><a href="../../omnibounty/" class="active">OmniBounty</a><a href="../../omnirtp/" class="">OmniRTP</a><a href="../../omniplatform/" class="">OmniPlatform</a><a href="../../omniboxpvp/" class="">OmniBoxPvP Bundle</a><a href="../../horizon/" class="">OmniSMP - Horizon</a><a href="../../obsidian/" class="">OmniSMP - Obsidian</a><a href="../../galaxy/" class="">OmniSMP - Galaxy</a><a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a></nav></div><div class="header-right"><button type="button" id="search-trigger" class="search-trigger" aria-label="Search documentation"><span class="search-trigger-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search docs...</span></span><span class="kbd-hint">Ctrl K</span></button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button></div></div></header><div class="docs-shell"><aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation"><div class="sidebar-product-box"><div class="sidebar-product-title"><span>OmniBounty</span><span class="badge badge-plugin">v1.0.0</span></div><div class="sidebar-product-meta">1.20.4 - 26.3+ | Java 21 / Java 25 (26.1+)</div></div><div class="sidebar-group"><div class="sidebar-group-label">Documentation</div><ul class="sidebar-nav"><li><a class="" href="../../omnibounty/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnibounty/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnibounty/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnibounty/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnibounty/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="active" href="../../omnibounty/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnibounty/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnibounty/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul></div><div class="sidebar-group"><div class="sidebar-group-label">Other Products</div><ul class="sidebar-nav"><li><a href="../../omnishop/">OmniShop</a></li><li><a href="../../omniorders/">OmniOrders</a></li><li><a href="../../omniauctions/">OmniAuctions</a></li><li><a href="../../omnigens/">OmniGens</a></li><li><a href="../../omniafk/">OmniAFK</a></li><li><a href="../../omnirtp/">OmniRTP</a></li><li><a href="../../omniplatform/">OmniPlatform</a></li><li><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a></li><li><a href="../../horizon/">OmniSMP - Horizon</a></li><li><a href="../../obsidian/">OmniSMP - Obsidian</a></li><li><a href="../../galaxy/">OmniSMP - Galaxy</a></li></ul></div></aside><main class="docs-content-wrap"><article class="docs-article"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnibounty/">OmniBounty</a><span>/</span><span>Configuration</span></nav><header class="article-header"><h1>Configuration Reference</h1><p class="article-lead">Complete YAML configuration reference for config.yml, rewards.yml optional 26.1-26.3 material guards, menus/*.yml, dialogs/*.yml, and languages/en.yml in OmniBounty.</p></header><div class="prose"><p><code>OmniBounty</code> loads all gameplay rules, economy currencies, trophy skull and compass templates, bonus rewards, Chest layouts, Native Dialog schemas, and messages from YAML files inside <code>plugins/OmniBounty/</code>. Apply manual file edits live with <code>/omnibounty reload</code>.</p>
+<h2 id="1-main-configuration-configyml">1. Main Configuration (<code>config.yml</code>)<a class="heading-anchor" href="#1-main-configuration-configyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">language</span>: <span class="syn-str">&quot;en&quot;</span>
+
+<span class="syn-key">ui</span>:
+<span class="syn-comment">  # Supported modes: AUTO, CHEST, DIALOG</span>
+  <span class="syn-key">mode</span>: AUTO
+  <span class="syn-key">allow-player-override</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bedrock-force-chest</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bedrock-prefix</span>: <span class="syn-str">&quot;.&quot;</span>
+  <span class="syn-key">click-cooldown-ms</span>: <span class="syn-num">150</span>
+  <span class="syn-key">default-sort</span>: HIGHEST_POOL
+
+<span class="syn-key">storage</span>:
+  <span class="syn-key">type</span>: SQLITE
+  <span class="syn-key">sqlite-file</span>: <span class="syn-str">&quot;omnibounty.db&quot;</span>
+  <span class="syn-key">table-prefix</span>: <span class="syn-str">&quot;omnibounty_&quot;</span>
+
+<span class="syn-key">economy</span>:
+  <span class="syn-key">default-currency</span>: <span class="syn-str">&quot;vault&quot;</span>
+  <span class="syn-key">fallback-currency</span>: <span class="syn-str">&quot;shards&quot;</span>
+<span class="syn-comment">  # Supported fallback backends when Vault economy is absent: SQLITE, YAML</span>
+  <span class="syn-key">fallback-storage</span>: <span class="syn-str">&quot;SQLITE&quot;</span>
+  <span class="syn-key">fallback-when-vault-missing</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">allow-multi-currency</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">starting-shards</span>: <span class="syn-num">5000.0</span>
+  <span class="syn-key">coinsengine-currency</span>: <span class="syn-str">&quot;coins&quot;</span>
+  <span class="syn-key">currencies</span>:
+    <span class="syn-key">vault</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Coins&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot;$&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;${amount}&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+    <span class="syn-key">shards</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Shards&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Shards&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Shards&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+    <span class="syn-key">playerpoints</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Points&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Points&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Points&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">0</span>
+    <span class="syn-key">coinsengine</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Coins&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Coins&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Coins&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+
+<span class="syn-comment"># Core bounty rules (editable live via /omnibounty admin)</span>
+<span class="syn-key">min-bounty-amount</span>: <span class="syn-num">100.0</span>
+<span class="syn-key">max-bounty-amount</span>: <span class="syn-num">10000000.0</span>
+<span class="syn-key">placement-tax-percent</span>: <span class="syn-num">5.0</span>
+<span class="syn-key">repeat-kill-cooldown-seconds</span>: <span class="syn-num">1800</span>
+<span class="syn-key">block-same-ip</span>: <span class="syn-kw">true</span>
+<span class="syn-key">drop-trophy-skull</span>: <span class="syn-kw">true</span>
+<span class="syn-key">broadcast-bounty-placed</span>: <span class="syn-kw">true</span>
+<span class="syn-key">broadcast-bounty-claimed</span>: <span class="syn-kw">true</span>
+<span class="syn-key">allow-self-bounty</span>: <span class="syn-kw">false</span>
+<span class="syn-key">respect-immunity-permission</span>: <span class="syn-kw">true</span>
+<span class="syn-key">max-contributors-per-target</span>: <span class="syn-num">25</span>
+<span class="syn-key">bounty-expiry-hours</span>: <span class="syn-num">168</span>
+<span class="syn-key">expire-sweep-interval-seconds</span>: <span class="syn-num">120</span>
+<span class="syn-key">compass-tracking-enabled</span>: <span class="syn-kw">true</span>
+<span class="syn-key">compass-refresh-seconds</span>: <span class="syn-num">5</span>
+
+<span class="syn-key">bounty-presets</span>:
+  <span class="syn-key">small</span>: <span class="syn-num">250.0</span>
+  <span class="syn-key">medium</span>: <span class="syn-num">1000.0</span>
+  <span class="syn-key">large</span>: <span class="syn-num">5000.0</span>
+  <span class="syn-key">step</span>: <span class="syn-num">100.0</span>
+
+<span class="syn-key">trophy-skull</span>:
+  <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;gold&gt;&lt;bold&gt;Bounty Trophy: &lt;white&gt;{target_name}&quot;</span>
+  <span class="syn-key">glow</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">lore</span>:
+    - &quot;&lt;dark_gray&gt;Claimed Bounty Head&quot;
+    - &quot;&quot;
+    - &quot;&lt;gray&gt;Target: &lt;red&gt;{target_name}&quot;
+    - &quot;&lt;gray&gt;Claimed By: &lt;green&gt;{killer_name}&quot;
+    - &quot;&lt;gray&gt;Payout: &lt;gold&gt;{payout}&quot;
+    - &quot;&lt;gray&gt;Contributors: &lt;yellow&gt;{contributors}&quot;
+    - &quot;&lt;gray&gt;Claimed On: &lt;white&gt;{date}&quot;
+
+<span class="syn-key">compass</span>:
+  <span class="syn-key">material</span>: <span class="syn-str">&quot;COMPASS&quot;</span>
+  <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;gold&gt;&lt;bold&gt;Hunter Compass&quot;</span>
+  <span class="syn-key">glow</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">give-if-missing</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">lore</span>:
+    - &quot;&lt;gray&gt;Tracking Target: &lt;red&gt;{target_name}&quot;
+    - &quot;&lt;gray&gt;Active Pool: &lt;gold&gt;{pool}&quot;
+    - &quot;&quot;
+    - &quot;&lt;yellow&gt;Follow the needle to hunt your target.&quot;
+
+<span class="syn-key">sounds</span>:
+  <span class="syn-key">click</span>: <span class="syn-str">&quot;ui.button.click,0.8,1.0&quot;</span>
+  <span class="syn-key">bounty-placed</span>: <span class="syn-str">&quot;entity.experience_orb.pickup,0.9,1.2&quot;</span>
+  <span class="syn-key">bounty-claimed</span>: <span class="syn-str">&quot;ui.toast.challenge_complete,0.85,1.0&quot;</span>
+  <span class="syn-key">bounty-cleared</span>: <span class="syn-str">&quot;block.note_block.bass,0.8,0.8&quot;</span>
+  <span class="syn-key">track-started</span>: <span class="syn-str">&quot;item.lodestone_compass.lock,0.9,1.1&quot;</span>
+  <span class="syn-key">error</span>: <span class="syn-str">&quot;entity.villager.no,0.8,1.0&quot;</span></code></pre></div>
+<div class="callout callout-tip"><div class="callout-title">Tip</div><p><code>config.yml</code> also exposes <code>dialog-fallback-style</code> and <code>admin-editor-style</code> sections so operators can customize every border glass pane, button icon, chat prompt format, and control hint without touching plugin code.</p></div>
+<h2 id="2-bonus-rewards-261-263-material-guards-rewardsyml">2. Bonus Rewards &amp; <code>26.1 - 26.3+</code> Material Guards (<code>rewards.yml</code>)<a class="heading-anchor" href="#2-bonus-rewards-261-263-material-guards-rewardsyml" aria-label="Link to section">#</a></h2>
+<p><code>rewards.yml</code> defines optional bonus items granted when a hunter claims a bounty whose total pool meets or exceeds <code>min-pool</code>.</p>
+<p>Entries marked with <code>optional: true</code> are resolved via <code>Material.matchMaterial()</code> at runtime. On <code>1.20.4 - 1.21.11</code> servers where <code>26.1 - 26.3+</code> materials do not exist, those entries skip cleanly with zero console warnings. On <code>26.1 - 26.3+</code> servers that include those materials, the bonus rewards activate automatically.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+
+<span class="syn-key">bonus-rewards</span>:
+  <span class="syn-key">high-value-apple</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">min-pool</span>: <span class="syn-num">2500.0</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;GOLDEN_APPLE&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;gold&gt;&lt;bold&gt;Hunter&#x27;s Spoils&quot;</span>
+    <span class="syn-key">lore</span>:
+      - &quot;&lt;gray&gt;Awarded for claiming a bounty of &lt;gold&gt;{payout}&lt;/gold&gt;.&quot;
+      - &quot;&lt;gray&gt;Target eliminated: &lt;red&gt;{target_name}&lt;/red&gt;&quot;
+
+  <span class="syn-key">mythic-bounty-crest</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">min-pool</span>: <span class="syn-num">10000.0</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;GOLDEN_NAUTILUS_ARMOR&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;gold&gt;&lt;bold&gt;Gilded Hunter Relic&quot;</span>
+    <span class="syn-key">lore</span>:
+      - &quot;&lt;gray&gt;Bonus trophy reserved for high-tier bounties.&quot;
+      - &quot;&lt;gray&gt;Claimed from &lt;red&gt;{target_name}&lt;/red&gt; for &lt;gold&gt;{payout}&lt;/gold&gt;.&quot;
+
+  <span class="syn-key">netherite-bounty-crest</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">min-pool</span>: <span class="syn-num">25000.0</span>
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;NETHERITE_NAUTILUS_ARMOR&quot;</span>
+    <span class="syn-key">amount</span>: <span class="syn-num">1</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;dark_purple&gt;&lt;bold&gt;Apex Headhunter Crest&quot;</span>
+    <span class="syn-key">lore</span>:
+      - &quot;&lt;gray&gt;Elite trophy granted for top-tier bounty claims.&quot;
+      - &quot;&lt;gray&gt;Target: &lt;red&gt;{target_name}&lt;/red&gt; | Payout: &lt;gold&gt;{payout}&lt;/gold&gt;&quot;</code></pre></div>
+<h2 id="3-chest-menu-layouts-menusyml">3. Chest Menu Layouts (<code>menus/*.yml</code>)<a class="heading-anchor" href="#3-chest-menu-layouts-menusyml" aria-label="Link to section">#</a></h2>
+<p>All 7 Chest menus (<code>bounty-board.yml</code>, <code>place-bounty.yml</code>, <code>my-bounties.yml</code>, <code>hunter-top.yml</code>, <code>settings.yml</code>, <code>admin-main.yml</code>, <code>admin-moderation.yml</code>) use 9-column ASCII <code>pattern</code> grids with <code>content-char: &quot;.&quot;</code> for paginated slots:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniBounty/menus/bounty-board.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;bounty-board&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;dark_gray&gt;Wanted Bounties ({page}/{max_pages})&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">150</span>
+<span class="syn-key">content-char</span>: <span class="syn-str">&quot;.&quot;</span>
+
+<span class="syn-key">pattern</span>:
+  - &quot;O#S#R#T#G&quot;
+  - &quot;#.......#&quot;
+  - &quot;#.......#&quot;
+  - &quot;#.......#&quot;
+  - &quot;#.......#&quot;
+  - &quot;N#P#M#C#X&quot;
+
+<span class="syn-key">items</span>:
+  &quot;#&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;BLACK_STAINED_GLASS_PANE&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot; &quot;</span>
+    <span class="syn-key">hide-tooltip</span>: <span class="syn-kw">true</span>
+  &quot;O&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;COMPARATOR&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;aqua&gt;&lt;bold&gt;Sort: &lt;white&gt;{sort_name}&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;CYCLE_SORT&quot;</span>
+  &quot;S&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;COMPASS&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;aqua&gt;&lt;bold&gt;Search Targets&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;OPEN_SEARCH&quot;</span>
+  &quot;N&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;EMERALD&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;green&gt;&lt;bold&gt;Place New Bounty&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;OPEN_PLACE&quot;</span>
+  &quot;P&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;ARROW&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;yellow&gt;Previous Page&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;PREVIOUS_PAGE&quot;</span>
+  &quot;X&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;ARROW&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;yellow&gt;Next Page&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;NEXT_PAGE&quot;</span></code></pre></div>
+<h2 id="4-native-dialog-schemas-dialogsyml">4. Native Dialog Schemas (<code>dialogs/*.yml</code>)<a class="heading-anchor" href="#4-native-dialog-schemas-dialogsyml" aria-label="Link to section">#</a></h2>
+<p>All 3 Native Dialog files (<code>place-bounty.yml</code>, <code>search-bounty.yml</code>, <code>player-settings.yml</code>) define <code>body</code>, typed <code>inputs</code> (<code>TEXT</code>, <code>SINGLE_OPTION</code>, <code>BOOLEAN</code>), validation constraints, and <code>actions</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniBounty/dialogs/place-bounty.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;place-bounty&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;gold&gt;Place Bounty Contract&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">250</span>
+<span class="syn-key">timeout-seconds</span>: <span class="syn-num">90</span>
+<span class="syn-key">cancel-keyword</span>: <span class="syn-str">&quot;cancel&quot;</span>
+<span class="syn-key">can-close-with-escape</span>: <span class="syn-kw">true</span>
+
+<span class="syn-key">body</span>:
+  - &quot;&lt;gray&gt;Minimum: &lt;gold&gt;{min_bounty}&lt;/gold&gt; | Maximum: &lt;gold&gt;{max_bounty}&lt;/gold&gt; | Tax: &lt;yellow&gt;{placement_tax}%&lt;/yellow&gt;&quot;
+  - &quot;&lt;gray&gt;Funds are locked in escrow and paid to the player who eliminates the target.&quot;
+
+<span class="syn-key">inputs</span>:
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;target&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;TEXT&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Target Player Name&quot;</span>
+    <span class="syn-key">width</span>: <span class="syn-num">240</span>
+    <span class="syn-key">min-length</span>: <span class="syn-num">1</span>
+    <span class="syn-key">max-length</span>: <span class="syn-num">32</span>
+    <span class="syn-key">default</span>: <span class="syn-str">&quot;&quot;</span>
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;amount&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;TEXT&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Bounty Amount&quot;</span>
+    <span class="syn-key">width</span>: <span class="syn-num">240</span>
+    <span class="syn-key">min-length</span>: <span class="syn-num">1</span>
+    <span class="syn-key">max-length</span>: <span class="syn-num">18</span>
+    <span class="syn-key">regex</span>: <span class="syn-str">&quot;^[0-9]+(\\.[0-9]{1,2})?$&quot;</span>
+    <span class="syn-key">default</span>: <span class="syn-str">&quot;1000&quot;</span>
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;currency&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;SINGLE_OPTION&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Settlement Currency&quot;</span>
+    <span class="syn-key">width</span>: <span class="syn-num">240</span>
+    <span class="syn-key">default</span>: <span class="syn-str">&quot;vault&quot;</span>
+    <span class="syn-key">options</span>:
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;vault&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;Coins (Vault / Default)&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">true</span>
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;shards&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;Shards&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">false</span>
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;playerpoints&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;PlayerPoints&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">false</span>
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;coinsengine&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;CoinsEngine&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">false</span>
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;anonymous&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;BOOLEAN&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Anonymous Sponsor&quot;</span>
+    <span class="syn-key">on-true</span>: <span class="syn-str">&quot;Hidden&quot;</span>
+    <span class="syn-key">on-false</span>: <span class="syn-str">&quot;Public&quot;</span>
+    <span class="syn-key">default</span>: <span class="syn-kw">false</span></code></pre></div>
+<h2 id="5-localization-entry-templates-languagesenyml">5. Localization &amp; Entry Templates (<code>languages/en.yml</code>)<a class="heading-anchor" href="#5-localization-entry-templates-languagesenyml" aria-label="Link to section">#</a></h2>
+<p><code>languages/en.yml</code> controls all chat messages, sort labels, duration formats, entry lore templates (<code>bounty-board-entry</code>, <code>my-bounty-entry</code>, <code>hunter-top-entry</code>, <code>admin-moderation-entry</code>), and Admin Editor widget descriptions using MiniMessage tags:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">prefix</span>: <span class="syn-str">&quot;&lt;dark_gray&gt;[&lt;gold&gt;OmniBounty&lt;dark_gray&gt;] &quot;</span>
+
+<span class="syn-key">messages</span>:
+  <span class="syn-key">no-permission</span>: <span class="syn-str">&quot;{prefix}&lt;red&gt;You do not have permission (&lt;white&gt;{permission}&lt;/white&gt;).&quot;</span>
+  <span class="syn-key">reloaded</span>: <span class="syn-str">&quot;{prefix}&lt;green&gt;Reloaded OmniBounty configs, rewards, menus, dialogs, and languages in &lt;white&gt;{ms}ms&lt;/white&gt;.&quot;</span>
+  <span class="syn-key">bounty-placed</span>: <span class="syn-str">&quot;{prefix}&lt;green&gt;Placed &lt;gold&gt;{amount}&lt;/gold&gt; on &lt;red&gt;{target}&lt;/red&gt; &lt;gray&gt;(Tax: &lt;yellow&gt;{tax}&lt;/yellow&gt;, Pool: &lt;gold&gt;{pool}&lt;/gold&gt;).&quot;</span>
+  <span class="syn-key">bounty-claimed-killer</span>: <span class="syn-str">&quot;{prefix}&lt;green&gt;You claimed the bounty on &lt;red&gt;{target}&lt;/red&gt; for &lt;gold&gt;{payout}&lt;/gold&gt;!&quot;</span>
+  <span class="syn-key">bounty-blocked-same-ip</span>: <span class="syn-str">&quot;{prefix}&lt;yellow&gt;Bounty on &lt;red&gt;{target}&lt;/red&gt; &lt;yellow&gt;was not paid out: killer and target share the same IP address.&quot;</span>
+  <span class="syn-key">bounty-blocked-cooldown</span>: <span class="syn-str">&quot;{prefix}&lt;yellow&gt;Bounty on &lt;red&gt;{target}&lt;/red&gt; &lt;yellow&gt;was skipped due to repeat-kill cooldown (&lt;white&gt;{remaining}&lt;/white&gt; remaining).&quot;</span>
+  <span class="syn-key">track-started</span>: <span class="syn-str">&quot;{prefix}&lt;green&gt;Hunter Compass locked onto &lt;red&gt;{target}&lt;/red&gt; &lt;gray&gt;(Pool: &lt;gold&gt;{pool}&lt;/gold&gt;).&quot;</span></code></pre></div></div><nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnibounty/admin-gui/"><span class="pager-label">Previous</span><span class="pager-title">In-Game Admin Editor GUI</span></a><a class="pager-card next" href="../../omnibounty/placeholders-api/"><span class="pager-label">Next</span><span class="pager-title">Placeholders &amp; Developer API</span></a></nav></article></main><aside class="docs-toc" aria-label="Table of contents"><div class="toc-heading">On this page</div><ul class="toc-list"><li class="toc-h2"><a href="#1-main-configuration-configyml">1. Main Configuration (config.yml)</a></li><li class="toc-h2"><a href="#2-bonus-rewards-261-263-material-guards-rewardsyml">2. Bonus Rewards &amp; 26.1 - 26.3+ Material Guards (rewards.yml)</a></li><li class="toc-h2"><a href="#3-chest-menu-layouts-menusyml">3. Chest Menu Layouts (menus/*.yml)</a></li><li class="toc-h2"><a href="#4-native-dialog-schemas-dialogsyml">4. Native Dialog Schemas (dialogs/*.yml)</a></li><li class="toc-h2"><a href="#5-localization-entry-templates-languagesenyml">5. Localization &amp; Entry Templates (languages/en.yml)</a></li></ul></aside></div><footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub | <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord Support</a></span><span>Minecraft 1.20.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25 (26.1+)</span></div></footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search documentation"><div class="search-dialog"><div class="search-input-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" id="search-input" class="search-input" placeholder="Search commands (/shop, /orders), permissions, YAML keys..." autocomplete="off"><button type="button" id="search-close-btn" class="search-close-btn">ESC</button></div><div id="search-results" class="search-results"></div><div class="search-footer"><span>Navigate with Up / Down arrows, Enter to open</span><span>OmniSMP Operator Index</span></div></div></div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

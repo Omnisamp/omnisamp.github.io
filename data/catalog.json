@@ -1,0 +1,309 @@
+{
+  "brand": "OmniSMP",
+  "title": "OmniSMP Documentation",
+  "subtitle": "Technical operator guides, configuration schemas, command references, and developer APIs for OmniSMP plugins and clean-room server setups.",
+  "supportUrl": "https://discord.gg/Pk2ahrtgAG",
+  "defaults": {
+    "supportedVersions": "1.20.4 - 26.3+",
+    "platforms": [
+      "Paper",
+      "Purpur",
+      "Folia"
+    ],
+    "javaRequirement": "Java 21 / Java 25 (26.1+)"
+  },
+  "products": [
+    {
+      "id": "omnishop",
+      "name": "OmniShop",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omnishop",
+      "summary": "Server shop and item valuation plugin with supply-and-demand pricing, sell wands, Chest and 1.21.6+ Native Dialog UI modes, and an in-game Admin Editor GUI.",
+      "highlights": [
+        "Dual UI engine: Chest GUI and 1.21.6+ Mojang Native Dialogs",
+        "In-game Admin GUI (/omnishop admin) with YAML persistence",
+        "Supply-and-demand elasticity with timed mean-reversion decay",
+        "Vault, PlayerPoints, and CoinsEngine multi-currency support"
+      ]
+    },
+    {
+      "id": "omniorders",
+      "name": "OmniOrders",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omniorders",
+      "summary": "Asynchronous player buy-order marketplace with upfront escrow locking, partial order fulfillment, offline claim storage, Dual UI modes, and an in-game Admin Editor GUI.",
+      "highlights": [
+        "Escrow-backed buy orders with atomic partial fulfillment",
+        "Offline item delivery box (/orders claim) backed by SQLite or MySQL",
+        "Dual UI engine: Chest GUI and 1.21.6+ Mojang Native Dialogs",
+        "In-game Admin GUI (/omniorders admin) for taxes, caps, and blacklists"
+      ]
+    },
+    {
+      "id": "omniauctions",
+      "name": "OmniAuctions",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omniauctions",
+      "summary": "Player auction house supporting fixed-price BIN listings, timed anti-snipe bidding, Shulker content preview, outbid escrow refunds, and an offline Claim Box.",
+      "highlights": [
+        "Fixed-price BIN and timed auctions with anti-snipe timer extensions",
+        "Atomic SQLite WAL escrow refunds and persistent offline Claim Box",
+        "Shulker Box read-only content preview and worth.yml price bounds",
+        "In-game Admin Control Panel (/omniauctions admin) with drag-and-drop blacklist"
+      ]
+    },
+    {
+      "id": "omnigens",
+      "name": "OmniGens",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omnigens",
+      "summary": "Folia-safe chunk-ticked tiered item generators with 20+ balanced tiers, slot progression, Shift + Right-Click upgrades, personal and global boosters, and Rebirth multipliers.",
+      "highlights": [
+        "20+ pre-balanced generator tiers plus optional 26.1 - 26.3 high-tier blocks",
+        "Region-threaded chunk-loaded drop spawning engineered for Folia 20.0 TPS",
+        "Dual UI engine with 1.21.6+ Native Upgrade and Rebirth confirmation dialogs",
+        "In-game Admin Editor (/omnigens admin) for slots, intervals, and tier costs"
+      ]
+    },
+    {
+      "id": "omniafk",
+      "name": "OmniAFK",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omniafk",
+      "summary": "Cuboid AFK Shard zones with Folia entity-threaded payout timers, rank multiplier tiers, live ActionBar progress HUD, and a built-in SQLite Shard Shop.",
+      "highlights": [
+        "Unlimited cuboid AFK pool zones with per-zone multipliers and permissions",
+        "Built-in Shard Shop with 15 rewards including optional 26.1 - 26.3 items",
+        "Anti-macro session caps, live ActionBar HUD, and /afktop leaderboards",
+        "In-game Admin Panel (/omniafk admin) for intervals, zones, and rewards"
+      ]
+    },
+    {
+      "id": "omnibounty",
+      "name": "OmniBounty",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omnibounty",
+      "summary": "Multi-contributor escrowed PvP headhunter bounty board with same-IP and repeat-kill anti-farming guards, Hunter Compass tracking, and custom trophy skulls.",
+      "highlights": [
+        "Stacked multi-sponsor escrow pools backed by atomic SQLite WAL settlements",
+        "Built-in same-IP block, repeat-kill cooldowns, self-bounty guard, and tax bounds",
+        "Killer-signed Player Head trophy drops and Folia-safe Hunter Compass tracking",
+        "In-game Admin Center (/omnibounty admin) for bounds, toggles, and refunds"
+      ]
+    },
+    {
+      "id": "omnirtp",
+      "name": "OmniRTP",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omnirtp",
+      "summary": "Folia-native async multi-world wilderness random teleport channels paired with a Donut-style synchronized 1v1 PvP RTP matchmaking queue.",
+      "highlights": [
+        "Non-blocking getChunkAtAsync and teleportAsync safe surface and cave scanning",
+        "Synchronized /rtpqueue PvP matchmaking deploying fighters within combat spacing",
+        "WorldBorder clamping, hazard block blacklist, warmups, and rank cooldowns",
+        "In-game Admin Panel (/omnirtp admin) for channels, radii, and queue tuning"
+      ]
+    },
+    {
+      "id": "omniplatform",
+      "name": "OmniPlatform",
+      "category": "plugin",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omniplatform",
+      "summary": "Core Folia-safe SMP platform providing a Vault Economy provider, bilingual EN/ES switching, native 3D TextDisplay holograms, hub Villager NPCs, homes, warps, TPA, kits, Sanctuary/Warzone protection, and Dual UI.",
+      "highlights": [
+        "Built-in Vault Economy provider (ServicePriority.High) with /bal, /pay, /baltop, and SQLite WAL storage",
+        "Native 3D HexColor TextDisplay holograms, PDC-tagged Villager NPCs, and Sanctuary/Warzone protection",
+        "Instant per-player EN/ES switcher (/lang) across Scoreboard, Tablist, Navigator, Kits, and Dual UI",
+        "In-game Admin Panel (/omniplatform admin) and live YAML Config Editor"
+      ]
+    },
+    {
+      "id": "omniboxpvp",
+      "name": "OmniBoxPvP Bundle",
+      "category": "plugin",
+      "categoryLabel": "5-in-1 Plugin Bundle",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.omnimines / omniupgrader / omnicrates / omnicombat / omnikoth",
+      "summary": "Standalone 5-in-1 BoxPvP plugin suite bundling OmniMines, OmniUpgrader, OmniCrates, OmniCombat, and OmniKoTH in one clean-room folder with Dual UI (Chest + 1.21.6+ Native Dialogs), in-game Admin GUIs, SQLite WAL persistence, and Folia region-thread safety.",
+      "highlights": [
+        "5 standalone shaded JARs: OmniMines, OmniUpgrader, OmniCrates, OmniCombat, and OmniKoTH",
+        "Zero hardcoding: all menus, 1.21.6+ Native Dialogs, recipes, crates, mines, rooms, and EN/ES messages in YAML",
+        "In-game Admin Control Panels (/omni<plugin> admin) with live YAML persistence and hot reload",
+        "64/64 JUnit 5 tests passing and verified at 20.0 TPS with 0 console errors on Paper & Folia"
+      ]
+    },
+    {
+      "id": "horizon",
+      "name": "OmniSMP - Horizon",
+      "category": "setup",
+      "categoryLabel": "Server Setup",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.21.4 / 1.21.11 / 26.3",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.3)",
+      "package": "gg.omnisamp.horizon",
+      "summary": "Clean-room Economy Survival SMP setup bundling all 8 first-party Omni* plugins, 3 split Minecraft editions (26.3, 1.21.11, 1.21.4), a custom Donut Hub Plaza, ViaVersion 5.12.4/ViaBackwards 5.12.3, and live EN/ES bilingual switching.",
+      "highlights": [
+        "3 split Minecraft editions included: flagship 26.3 (Java 25), modern 1.21.11, and 1.21.4 LTS",
+        "13 clean-room plugins: 8 first-party Omni* modules + LuckPerms, Vault, PlaceholderAPI, ViaVersion 5.12.4, ViaBackwards 5.12.3",
+        "Instant bilingual English and Spanish switcher (/lang en|es) persisted in SQLite across all 8 plugins",
+        "Custom Donut Hub Plaza (lobby) with 11 Villager NPCs, 5 3D HexColor Holograms, Warzone PvP, and Dual AFK zones"
+      ]
+    },
+    {
+      "id": "obsidian",
+      "name": "OmniSMP - Obsidian",
+      "category": "setup",
+      "categoryLabel": "Server Setup",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.21.4 / 1.21.11 / 26.3",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.3)",
+      "package": "gg.omnisamp.obsidian",
+      "summary": "Clean-room Competitive BoxPvP server setup combining 11 first-party Omni* plugins, 5 free official dependencies ($0 paid deps), 3 split Minecraft editions (26.3, 1.21.11, 1.21.4), 19 pre-mapped arena mines, 4 lockable 1v1 Shulker Rooms, Dual-Mode KoTH, and live EN/ES bilingual switching.",
+      "highlights": [
+        "3 split Minecraft editions included: flagship 26.3 (Java 25), modern 1.21.11, and sanitized 1.21.4 LTS",
+        "16 clean-room plugins: 11 first-party Omni* plugins + LuckPerms, Vault, PlaceholderAPI, ViaVersion, ViaBackwards",
+        "Cleaned BoxPvP Main arena with 19 mines, 3 spawn crate pedestals, 4 lockable 1v1 Shulker Rooms, and 2 KoTH zones",
+        "Verified 20.0 TPS and 0 console errors on Paper 26.3, Folia 26.3, Paper 1.21.11, and Paper 1.21.4"
+      ]
+    },
+    {
+      "id": "galaxy",
+      "name": "OmniSMP - Galaxy",
+      "category": "setup",
+      "categoryLabel": "Server Setup",
+      "status": "Active",
+      "version": "1.0.0",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "package": "gg.omnisamp.galaxy",
+      "summary": "Clean-room Skyblock and tiered resource setup combining island progression, generator markets, player buy orders, and high-concurrency server tuning.",
+      "highlights": [
+        "100% clean-room distribution with first-party Omni* modules",
+        "Tiered skyblock generator economy integrated with OmniShop",
+        "Cross-island trade liquidity powered by OmniOrders",
+        "Tuned for 20.0 TPS under Paper, Purpur, and Folia"
+      ]
+    }
+  ],
+  "plannedModules": [
+    {
+      "id": "omniisland",
+      "name": "OmniIsland",
+      "categoryLabel": "Standalone Plugin",
+      "status": "Planned",
+      "supportedVersions": "1.20.4 - 26.3+",
+      "platforms": [
+        "Paper",
+        "Purpur",
+        "Folia"
+      ],
+      "javaRequirement": "Java 21 / Java 25 (26.1+)",
+      "summary": "Region-safe island management with schematic templates, team permissions, coop roles, and border upgrades."
+    }
+  ]
+}

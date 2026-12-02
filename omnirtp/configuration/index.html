@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration Reference - OmniRTP | OmniSMP Docs</title>
+  <meta name="description" content="Complete YAML reference for config.yml, channels.yml (including 26.1-26.3 optional material guards), menus/*.yml, dialogs/*.yml, and languages/en.yml in OmniRTP.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../" class="">Catalog</a><a href="../../omnishop/" class="">OmniShop</a><a href="../../omniorders/" class="">OmniOrders</a><a href="../../omniauctions/" class="">OmniAuctions</a><a href="../../omnigens/" class="">OmniGens</a><a href="../../omniafk/" class="">OmniAFK</a><a href="../../omnibounty/" class="">OmniBounty</a><a href="../../omnirtp/" class="active">OmniRTP</a><a href="../../omniplatform/" class="">OmniPlatform</a><a href="../../omniboxpvp/" class="">OmniBoxPvP Bundle</a><a href="../../horizon/" class="">OmniSMP - Horizon</a><a href="../../obsidian/" class="">OmniSMP - Obsidian</a><a href="../../galaxy/" class="">OmniSMP - Galaxy</a><a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a></nav></div><div class="header-right"><button type="button" id="search-trigger" class="search-trigger" aria-label="Search documentation"><span class="search-trigger-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>Search docs...</span></span><span class="kbd-hint">Ctrl K</span></button><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></button></div></div></header><div class="docs-shell"><aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation"><div class="sidebar-product-box"><div class="sidebar-product-title"><span>OmniRTP</span><span class="badge badge-plugin">v1.0.0</span></div><div class="sidebar-product-meta">1.20.4 - 26.3+ | Java 21 / Java 25 (26.1+)</div></div><div class="sidebar-group"><div class="sidebar-group-label">Documentation</div><ul class="sidebar-nav"><li><a class="" href="../../omnirtp/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnirtp/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnirtp/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnirtp/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnirtp/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="active" href="../../omnirtp/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnirtp/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnirtp/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul></div><div class="sidebar-group"><div class="sidebar-group-label">Other Products</div><ul class="sidebar-nav"><li><a href="../../omnishop/">OmniShop</a></li><li><a href="../../omniorders/">OmniOrders</a></li><li><a href="../../omniauctions/">OmniAuctions</a></li><li><a href="../../omnigens/">OmniGens</a></li><li><a href="../../omniafk/">OmniAFK</a></li><li><a href="../../omnibounty/">OmniBounty</a></li><li><a href="../../omniplatform/">OmniPlatform</a></li><li><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a></li><li><a href="../../horizon/">OmniSMP - Horizon</a></li><li><a href="../../obsidian/">OmniSMP - Obsidian</a></li><li><a href="../../galaxy/">OmniSMP - Galaxy</a></li></ul></div></aside><main class="docs-content-wrap"><article class="docs-article"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnirtp/">OmniRTP</a><span>/</span><span>Configuration</span></nav><header class="article-header"><h1>Configuration Reference</h1><p class="article-lead">Complete YAML reference for config.yml, channels.yml (including 26.1-26.3 optional material guards), menus/*.yml, dialogs/*.yml, and languages/en.yml in OmniRTP.</p></header><div class="prose"><p><code>OmniRTP</code> externalizes all teleport timers, rank cooldowns, PvP Queue rules, world channel definitions, hazard block lists, Chest layouts, Native Dialog schemas, and language strings into YAML files under <code>plugins/OmniRTP/</code>. Apply manual edits live via <code>/omnirtp reload</code>.</p>
+<h2 id="1-main-configuration-configyml">1. Main Configuration (<code>config.yml</code>)<a class="heading-anchor" href="#1-main-configuration-configyml" aria-label="Link to section">#</a></h2>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">language</span>: <span class="syn-str">&quot;en&quot;</span>
+
+<span class="syn-key">ui</span>:
+<span class="syn-comment">  # Supported modes: AUTO, CHEST, DIALOG</span>
+  <span class="syn-key">mode</span>: AUTO
+  <span class="syn-key">allow-player-override</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bedrock-force-chest</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">bedrock-prefix</span>: <span class="syn-str">&quot;.&quot;</span>
+  <span class="syn-key">click-cooldown-ms</span>: <span class="syn-num">150</span>
+
+<span class="syn-key">storage</span>:
+  <span class="syn-key">type</span>: SQLITE
+  <span class="syn-key">sqlite-file</span>: <span class="syn-str">&quot;omnirtp.db&quot;</span>
+  <span class="syn-key">table-prefix</span>: <span class="syn-str">&quot;omnirtp_&quot;</span>
+
+<span class="syn-key">economy</span>:
+  <span class="syn-key">default-currency</span>: <span class="syn-str">&quot;vault&quot;</span>
+  <span class="syn-key">fallback-currency</span>: <span class="syn-str">&quot;shards&quot;</span>
+<span class="syn-comment">  # Supported fallback backends when Vault economy is absent: SQLITE, YAML</span>
+  <span class="syn-key">fallback-storage</span>: <span class="syn-str">&quot;SQLITE&quot;</span>
+  <span class="syn-key">fallback-when-vault-missing</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">starting-shards</span>: <span class="syn-num">1000.0</span>
+  <span class="syn-key">currencies</span>:
+    <span class="syn-key">vault</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Coins&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot;$&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;${amount}&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+    <span class="syn-key">shards</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Shards&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Shards&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Shards&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+    <span class="syn-key">playerpoints</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Points&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Points&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Points&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">0</span>
+    <span class="syn-key">coinsengine</span>:
+      <span class="syn-key">display-name</span>: <span class="syn-str">&quot;Coins&quot;</span>
+      <span class="syn-key">symbol</span>: <span class="syn-str">&quot; Coins&quot;</span>
+      <span class="syn-key">format</span>: <span class="syn-str">&quot;{amount} Coins&quot;</span>
+      <span class="syn-key">decimals</span>: <span class="syn-num">2</span>
+
+<span class="syn-key">rtp</span>:
+  <span class="syn-key">default-channel</span>: <span class="syn-str">&quot;overworld&quot;</span>
+  <span class="syn-key">global-cooldown-seconds</span>: <span class="syn-num">60</span>
+  <span class="syn-key">warmup-seconds</span>: <span class="syn-num">3</span>
+  <span class="syn-key">cancel-on-move</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">cancel-on-damage</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">max-search-attempts</span>: <span class="syn-num">16</span>
+  <span class="syn-key">arrival-invulnerability-seconds</span>: <span class="syn-num">4</span>
+  <span class="syn-key">respect-world-border</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">world-border-margin</span>: <span class="syn-num">16</span>
+  <span class="syn-key">refund-cost-on-cancel</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">refund-cost-on-fail</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">allow-cross-world-rtp</span>: <span class="syn-kw">true</span>
+
+<span class="syn-comment"># Permission-based cooldown overrides: omnirtp.cooldown.&lt;tier&gt;</span>
+<span class="syn-key">rank-tiers</span>:
+  <span class="syn-key">cooldown-seconds</span>:
+    <span class="syn-key">default</span>: <span class="syn-num">60</span>
+    <span class="syn-key">vip</span>: <span class="syn-num">40</span>
+    <span class="syn-key">mvp</span>: <span class="syn-num">25</span>
+    <span class="syn-key">omni</span>: <span class="syn-num">10</span>
+
+<span class="syn-key">pvp-queue</span>:
+  <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+  <span class="syn-key">channel</span>: <span class="syn-str">&quot;overworld&quot;</span>
+  <span class="syn-key">pair-size</span>: <span class="syn-num">2</span>
+  <span class="syn-key">min-spacing-blocks</span>: <span class="syn-num">12</span>
+  <span class="syn-key">max-spacing-blocks</span>: <span class="syn-num">18</span>
+  <span class="syn-key">countdown-seconds</span>: <span class="syn-num">5</span>
+  <span class="syn-key">arrival-protection-seconds</span>: <span class="syn-num">3</span>
+  <span class="syn-key">entry-cost</span>: <span class="syn-num">0.0</span>
+  <span class="syn-key">clear-cooldown-after-match</span>: <span class="syn-kw">false</span>
+  <span class="syn-key">match-check-interval-seconds</span>: <span class="syn-num">1</span>
+  <span class="syn-key">recent-history-size</span>: <span class="syn-num">8</span>
+
+<span class="syn-key">sounds</span>:
+  <span class="syn-key">click</span>: <span class="syn-str">&quot;ui.button.click,0.8,1.0&quot;</span>
+  <span class="syn-key">warmup-tick</span>: <span class="syn-str">&quot;block.note_block.hat,0.7,1.2&quot;</span>
+  <span class="syn-key">teleport-success</span>: <span class="syn-str">&quot;entity.enderman.teleport,0.9,1.0&quot;</span>
+  <span class="syn-key">teleport-cancel</span>: <span class="syn-str">&quot;block.note_block.bass,0.8,0.8&quot;</span>
+  <span class="syn-key">queue-join</span>: <span class="syn-str">&quot;entity.experience_orb.pickup,0.8,1.1&quot;</span>
+  <span class="syn-key">queue-leave</span>: <span class="syn-str">&quot;block.note_block.pling,0.7,0.7&quot;</span>
+  <span class="syn-key">queue-matched</span>: <span class="syn-str">&quot;entity.player.levelup,0.9,1.2&quot;</span>
+  <span class="syn-key">admin-saved</span>: <span class="syn-str">&quot;entity.experience_orb.pickup,0.8,1.3&quot;</span>
+  <span class="syn-key">error</span>: <span class="syn-str">&quot;entity.villager.no,0.8,1.0&quot;</span></code></pre></div>
+<div class="callout callout-note"><div class="callout-title">Note</div><p><code>config.yml</code> also contains <code>dialog-fallback-style</code> and <code>admin-editor-style</code> blocks allowing full customization of fallback Chest dialog borders, icons, chat prompts, and Admin Editor widget styling.</p></div>
+<h2 id="2-world-channels-261-263-hazard-guards-channelsyml">2. World Channels &amp; <code>26.1 - 26.3+</code> Hazard Guards (<code>channels.yml</code>)<a class="heading-anchor" href="#2-world-channels-261-263-hazard-guards-channelsyml" aria-label="Link to section">#</a></h2>
+<p><code>channels.yml</code> defines each teleportable world channel alongside the <code>hazards.blocks</code> rejection registry.</p>
+<h3 id="optional-material-guards-optional-icon-optional-true">Optional Material Guards (<code>optional-icon</code> &amp; <code>optional: true</code>)<a class="heading-anchor" href="#optional-material-guards-optional-icon-optional-true" aria-label="Link to section">#</a></h3>
+<ul><li><strong>Channel Icons</strong>: Set <code>optional-icon: true</code> and <code>fallback-icon-material</code> (for example <code>icon-material: &quot;PALE_OAK_LOG&quot;</code> with <code>fallback-icon-material: &quot;DIAMOND_PICKAXE&quot;</code> on the <code>resource</code> channel). On older <code>1.20.4 - 1.21.3</code> servers without Pale Oak, <code>OmniRTP</code> resolves <code>DIAMOND_PICKAXE</code> cleanly; on <code>1.21.4+</code> and <code>26.1 - 26.3+</code>, it renders <code>PALE_OAK_LOG</code>.</li><li><strong>Hazard Blocks</strong>: Entries under <code>hazards.blocks</code> flagged with <code>optional: true</code> (such as <code>OPEN_EYEBLOSSOM</code>, <code>CLOSED_EYEBLOSSOM</code>, <code>PALE_HANGING_MOSS</code>, <code>CACTUS_FLOWER</code>, <code>FIREFLY_BUSH</code>, <code>BUSH</code>, <code>SHORT_DRY_GRASS</code>, <code>TALL_DRY_GRASS</code>, <code>LEAF_LITTER</code>, <code>COPPER_GRATE</code>) are resolved via <code>Material.matchMaterial()</code> at runtime. Unavailable materials are skipped cleanly without console warnings on older Minecraft versions and enforced automatically on <code>1.21.4+</code> and <code>26.1 - 26.3+</code> servers.</li></ul>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniRTP/channels.yml</span>
+<span class="syn-key">channels</span>:
+  <span class="syn-key">overworld</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;green&gt;&lt;bold&gt;Overworld Wilderness&quot;</span>
+    <span class="syn-key">world</span>: <span class="syn-str">&quot;world&quot;</span>
+    <span class="syn-key">dimension</span>: <span class="syn-str">&quot;NORMAL&quot;</span>
+    <span class="syn-key">icon-material</span>: <span class="syn-str">&quot;GRASS_BLOCK&quot;</span>
+    <span class="syn-key">fallback-icon-material</span>: <span class="syn-str">&quot;COMPASS&quot;</span>
+    <span class="syn-key">optional-icon</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">slot-order</span>: <span class="syn-num">1</span>
+    <span class="syn-key">min-radius</span>: <span class="syn-num">500</span>
+    <span class="syn-key">max-radius</span>: <span class="syn-num">5000</span>
+    <span class="syn-key">center-x</span>: <span class="syn-num">0</span>
+    <span class="syn-key">center-z</span>: <span class="syn-num">0</span>
+    <span class="syn-key">min-y</span>: <span class="syn-num">60</span>
+    <span class="syn-key">max-y</span>: <span class="syn-num">256</span>
+    <span class="syn-key">cooldown-seconds</span>: <span class="syn-num">60</span>
+    <span class="syn-key">warmup-seconds</span>: <span class="syn-num">3</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">0.0</span>
+    <span class="syn-key">currency</span>: <span class="syn-str">&quot;vault&quot;</span>
+    <span class="syn-key">permission</span>: <span class="syn-str">&quot;omnirtp.channel.overworld&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">allow-pvp-queue</span>: <span class="syn-kw">true</span>
+
+  <span class="syn-key">nether</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;red&gt;&lt;bold&gt;Nether Wastes&quot;</span>
+    <span class="syn-key">world</span>: <span class="syn-str">&quot;world_nether&quot;</span>
+    <span class="syn-key">dimension</span>: <span class="syn-str">&quot;NETHER&quot;</span>
+    <span class="syn-key">icon-material</span>: <span class="syn-str">&quot;NETHERRACK&quot;</span>
+    <span class="syn-key">fallback-icon-material</span>: <span class="syn-str">&quot;BLAZE_POWDER&quot;</span>
+    <span class="syn-key">optional-icon</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">slot-order</span>: <span class="syn-num">2</span>
+    <span class="syn-key">min-radius</span>: <span class="syn-num">250</span>
+    <span class="syn-key">max-radius</span>: <span class="syn-num">2500</span>
+    <span class="syn-key">center-x</span>: <span class="syn-num">0</span>
+    <span class="syn-key">center-z</span>: <span class="syn-num">0</span>
+    <span class="syn-key">min-y</span>: <span class="syn-num">32</span>
+    <span class="syn-key">max-y</span>: <span class="syn-num">120</span>
+    <span class="syn-key">cooldown-seconds</span>: <span class="syn-num">90</span>
+    <span class="syn-key">warmup-seconds</span>: <span class="syn-num">4</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">150.0</span>
+    <span class="syn-key">currency</span>: <span class="syn-str">&quot;vault&quot;</span>
+    <span class="syn-key">permission</span>: <span class="syn-str">&quot;omnirtp.channel.nether&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">allow-pvp-queue</span>: <span class="syn-kw">true</span>
+
+  <span class="syn-key">resource</span>:
+    <span class="syn-key">enabled</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">display-name</span>: <span class="syn-str">&quot;&lt;gold&gt;&lt;bold&gt;Resource Frontier&quot;</span>
+    <span class="syn-key">world</span>: <span class="syn-str">&quot;world_resource&quot;</span>
+    <span class="syn-key">dimension</span>: <span class="syn-str">&quot;NORMAL&quot;</span>
+    <span class="syn-key">icon-material</span>: <span class="syn-str">&quot;PALE_OAK_LOG&quot;</span>
+    <span class="syn-key">fallback-icon-material</span>: <span class="syn-str">&quot;DIAMOND_PICKAXE&quot;</span>
+    <span class="syn-key">optional-icon</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">slot-order</span>: <span class="syn-num">4</span>
+    <span class="syn-key">min-radius</span>: <span class="syn-num">300</span>
+    <span class="syn-key">max-radius</span>: <span class="syn-num">3500</span>
+    <span class="syn-key">center-x</span>: <span class="syn-num">0</span>
+    <span class="syn-key">center-z</span>: <span class="syn-num">0</span>
+    <span class="syn-key">min-y</span>: <span class="syn-num">60</span>
+    <span class="syn-key">max-y</span>: <span class="syn-num">256</span>
+    <span class="syn-key">cooldown-seconds</span>: <span class="syn-num">45</span>
+    <span class="syn-key">warmup-seconds</span>: <span class="syn-num">3</span>
+    <span class="syn-key">cost</span>: <span class="syn-num">50.0</span>
+    <span class="syn-key">currency</span>: <span class="syn-str">&quot;vault&quot;</span>
+    <span class="syn-key">permission</span>: <span class="syn-str">&quot;omnirtp.channel.resource&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">false</span>
+    <span class="syn-key">allow-pvp-queue</span>: <span class="syn-kw">true</span>
+
+<span class="syn-key">hazards</span>:
+  <span class="syn-key">blocks</span>:
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;LAVA&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">false</span>
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;MAGMA_BLOCK&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">false</span>
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;WATER&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">false</span>
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;POWDER_SNOW&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">false</span>
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;OPEN_EYEBLOSSOM&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;FIREFLY_BUSH&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;LEAF_LITTER&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">true</span>
+    - <span class="syn-key">material</span>: <span class="syn-str">&quot;COPPER_GRATE&quot;</span>
+      <span class="syn-key">optional</span>: <span class="syn-kw">true</span></code></pre></div>
+<h2 id="3-chest-menu-layouts-menusyml">3. Chest Menu Layouts (<code>menus/*.yml</code>)<a class="heading-anchor" href="#3-chest-menu-layouts-menusyml" aria-label="Link to section">#</a></h2>
+<p>All 5 Chest menus (<code>rtp-channels.yml</code>, <code>pvp-queue.yml</code>, <code>settings.yml</code>, <code>admin-main.yml</code>, <code>admin-channels.yml</code>) use 9-column ASCII <code>pattern</code> matrices with <code>content-char: &quot;.&quot;</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniRTP/menus/rtp-channels.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;rtp-channels&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;dark_gray&gt;OmniRTP &lt;dark_gray&gt;- &lt;dark_aqua&gt;Wilderness Channels&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">150</span>
+<span class="syn-key">content-char</span>: <span class="syn-str">&quot;.&quot;</span>
+
+<span class="syn-key">pattern</span>:
+  - &quot;#########&quot;
+  - &quot;##.....##&quot;
+  - &quot;##.....##&quot;
+  - &quot;#########&quot;
+  - &quot;#Q#S#I#X#&quot;
+
+<span class="syn-key">items</span>:
+  &quot;#&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;GRAY_STAINED_GLASS_PANE&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot; &quot;</span>
+    <span class="syn-key">hide-tooltip</span>: <span class="syn-kw">true</span>
+  &quot;Q&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;DIAMOND_SWORD&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;red&gt;&lt;bold&gt;PvP RTP Queue&quot;</span>
+    <span class="syn-key">glow</span>: <span class="syn-kw">true</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;OPEN_PVP_QUEUE&quot;</span>
+  &quot;S&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;COMPARATOR&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;aqua&gt;RTP Preferences&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;OPEN_SETTINGS&quot;</span>
+  &quot;I&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;COMPASS&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;gold&gt;Your RTP Telemetry&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;REFRESH&quot;</span>
+  &quot;X&quot;:
+    <span class="syn-key">material</span>: <span class="syn-str">&quot;BARRIER&quot;</span>
+    <span class="syn-key">name</span>: <span class="syn-str">&quot;&lt;red&gt;Close&quot;</span>
+    <span class="syn-key">action</span>: <span class="syn-str">&quot;CLOSE&quot;</span></code></pre></div>
+<h2 id="4-native-dialog-schemas-dialogsyml">4. Native Dialog Schemas (<code>dialogs/*.yml</code>)<a class="heading-anchor" href="#4-native-dialog-schemas-dialogsyml" aria-label="Link to section">#</a></h2>
+<p>All 3 Native Dialog definitions (<code>rtp-channel.yml</code>, <code>queue-confirm.yml</code>, <code>player-settings.yml</code>) specify <code>body</code>, typed inputs (<code>SINGLE_OPTION</code>, <code>BOOLEAN</code>), and actions:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-comment"># Excerpt from plugins/OmniRTP/dialogs/rtp-channel.yml</span>
+<span class="syn-key">id</span>: <span class="syn-str">&quot;rtp-channel&quot;</span>
+<span class="syn-key">title</span>: <span class="syn-str">&quot;&lt;dark_aqua&gt;Random Teleport Channel&quot;</span>
+<span class="syn-key">rate-limit-ms</span>: <span class="syn-num">250</span>
+<span class="syn-key">timeout-seconds</span>: <span class="syn-num">60</span>
+<span class="syn-key">cancel-keyword</span>: <span class="syn-str">&quot;cancel&quot;</span>
+<span class="syn-key">can-close-with-escape</span>: <span class="syn-kw">true</span>
+
+<span class="syn-key">body</span>:
+  - &quot;&lt;gray&gt;Choose a wilderness channel below to begin&quot;
+  - &quot;&lt;gray&gt;an asynchronous safe random teleport.&quot;
+  - &quot;&lt;gray&gt;Selected Channel: &lt;white&gt;{selected_channel}&lt;/white&gt; &lt;dark_gray&gt;| &lt;gray&gt;Cost: &lt;yellow&gt;{selected_cost}&quot;
+
+<span class="syn-key">inputs</span>:
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;channel&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;SINGLE_OPTION&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Destination Channel&quot;</span>
+    <span class="syn-key">width</span>: <span class="syn-num">240</span>
+    <span class="syn-key">default</span>: <span class="syn-str">&quot;overworld&quot;</span>
+    <span class="syn-key">options</span>:
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;overworld&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;Overworld Wilderness&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">true</span>
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;nether&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;Nether Wastes&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">false</span>
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;end&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;Outer End Islands&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">false</span>
+      - <span class="syn-key">id</span>: <span class="syn-str">&quot;resource&quot;</span>
+        <span class="syn-key">display</span>: <span class="syn-str">&quot;Resource Frontier&quot;</span>
+        <span class="syn-key">initial</span>: <span class="syn-kw">false</span>
+  - <span class="syn-key">key</span>: <span class="syn-str">&quot;show_title&quot;</span>
+    <span class="syn-key">type</span>: <span class="syn-str">&quot;BOOLEAN&quot;</span>
+    <span class="syn-key">label</span>: <span class="syn-str">&quot;Show Arrival Coordinates Banner&quot;</span>
+    <span class="syn-key">on-true</span>: <span class="syn-str">&quot;Enabled&quot;</span>
+    <span class="syn-key">on-false</span>: <span class="syn-str">&quot;Disabled&quot;</span>
+    <span class="syn-key">default</span>: <span class="syn-kw">true</span></code></pre></div>
+<h2 id="5-localization-card-templates-languagesenyml">5. Localization &amp; Card Templates (<code>languages/en.yml</code>)<a class="heading-anchor" href="#5-localization-card-templates-languagesenyml" aria-label="Link to section">#</a></h2>
+<p><code>languages/en.yml</code> controls all messages, actionbar/title text, status badges (<code>labels.*</code>), channel/match card templates (<code>templates.channel-card</code>, <code>templates.recent-match-card</code>, <code>templates.admin-channel-card</code>), and Admin Editor widget labels using MiniMessage formatting:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code><span class="syn-key">prefix</span>: <span class="syn-str">&quot;&lt;dark_gray&gt;[&lt;aqua&gt;&lt;bold&gt;OmniRTP&lt;dark_gray&gt;] &lt;reset&gt;&quot;</span>
+
+<span class="syn-key">messages</span>:
+  <span class="syn-key">warmup-started</span>: <span class="syn-str">&quot;{prefix}&lt;gray&gt;Searching safe coordinates in &lt;white&gt;{channel}&lt;/white&gt;. Hold still for &lt;yellow&gt;{seconds}s&lt;/yellow&gt;...&quot;</span>
+  <span class="syn-key">warmup-actionbar</span>: <span class="syn-str">&quot;&lt;aqua&gt;RTP Warmup: &lt;yellow&gt;{seconds}s &lt;dark_gray&gt;| &lt;gray&gt;Do not move&quot;</span>
+  <span class="syn-key">teleport-success</span>: <span class="syn-str">&quot;{prefix}&lt;green&gt;Teleported to &lt;white&gt;{world}&lt;/white&gt; at &lt;aqua&gt;{x}, {y}, {z}&lt;/aqua&gt;.&quot;</span>
+  <span class="syn-key">queue-joined</span>: <span class="syn-str">&quot;{prefix}&lt;green&gt;Joined the PvP RTP Queue (&lt;white&gt;{queued}/{required}&lt;/white&gt;). Stay ready for combat.&quot;</span>
+  <span class="syn-key">queue-match-found</span>: <span class="syn-str">&quot;{prefix}&lt;gold&gt;&lt;bold&gt;MATCH FOUND! &lt;gray&gt;Teleporting &lt;white&gt;{players}&lt;/white&gt; to &lt;yellow&gt;{world}&lt;/yellow&gt; in &lt;red&gt;{seconds}s&lt;/red&gt;!&quot;</span>
+  <span class="syn-key">reloaded</span>: <span class="syn-str">&quot;{prefix}&lt;green&gt;Reloaded OmniRTP configs, channels, menus, dialogs, and languages in &lt;white&gt;{ms}ms&lt;/white&gt;.&quot;</span></code></pre></div></div><nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnirtp/admin-gui/"><span class="pager-label">Previous</span><span class="pager-title">In-Game Admin Editor GUI</span></a><a class="pager-card next" href="../../omnirtp/placeholders-api/"><span class="pager-label">Next</span><span class="pager-title">Placeholders &amp; Developer API</span></a></nav></article></main><aside class="docs-toc" aria-label="Table of contents"><div class="toc-heading">On this page</div><ul class="toc-list"><li class="toc-h2"><a href="#1-main-configuration-configyml">1. Main Configuration (config.yml)</a></li><li class="toc-h2"><a href="#2-world-channels-261-263-hazard-guards-channelsyml">2. World Channels &amp; 26.1 - 26.3+ Hazard Guards (channels.yml)</a></li><li class="toc-h3"><a href="#optional-material-guards-optional-icon-optional-true">Optional Material Guards (optional-icon &amp; optional: true)</a></li><li class="toc-h2"><a href="#3-chest-menu-layouts-menusyml">3. Chest Menu Layouts (menus/*.yml)</a></li><li class="toc-h2"><a href="#4-native-dialog-schemas-dialogsyml">4. Native Dialog Schemas (dialogs/*.yml)</a></li><li class="toc-h2"><a href="#5-localization-card-templates-languagesenyml">5. Localization &amp; Card Templates (languages/en.yml)</a></li></ul></aside></div><footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub | <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord Support</a></span><span>Minecraft 1.20.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25 (26.1+)</span></div></footer>
+<div id="search-modal" class="search-modal" role="dialog" aria-modal="true" aria-label="Search documentation"><div class="search-dialog"><div class="search-input-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input type="search" id="search-input" class="search-input" placeholder="Search commands (/shop, /orders), permissions, YAML keys..." autocomplete="off"><button type="button" id="search-close-btn" class="search-close-btn">ESC</button></div><div id="search-results" class="search-results"></div><div class="search-footer"><span>Navigate with Up / Down arrows, Enter to open</span><span>OmniSMP Operator Index</span></div></div></div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>
