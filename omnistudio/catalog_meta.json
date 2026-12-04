@@ -1,0 +1,35 @@
+{
+  "total_products": 72,
+  "category_counts": {
+    "bosses": 15,
+    "weapons": 8,
+    "pets_mounts_cosmetics": 17,
+    "scenes_dioramas": 0,
+    "kill_effects": 0,
+    "furniture_crops_fishing": 7,
+    "sprites_2d_gui_hud": 25
+  },
+  "populated_categories": [
+    "bosses",
+    "weapons",
+    "pets_mounts_cosmetics",
+    "furniture_crops_fishing",
+    "sprites_2d_gui_hud"
+  ],
+  "manifests_loaded": [
+    "studio_v50/studio_catalog.json",
+    "training_history/v64_voxel_bevel/manifest_v64_voxel.json",
+    "training_history/v64_anim_2d/manifest_v64_2d.json",
+    "training_history/v67_vanilla16_2d/manifest_v67_vanilla16.json"
+  ],
+  "downloads": {
+    "pack_zip": {
+      "href": "./downloads/OmniStudio-AllInOne-Pack-MC1.21.4-26.3.zip",
+      "size_mb": 5.471515655517578
+    },
+    "bb_plugin": {
+      "href": "./downloads/omni_studio_bb_plugin.js",
+      "size_kb": 101.5908203125
+    }
+  }
+}
