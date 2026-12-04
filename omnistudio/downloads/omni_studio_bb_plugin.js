@@ -2,7 +2,7 @@
   "use strict";
 
   const PLUGIN_ID = "omni_studio_assistant";
-  const PLUGIN_VERSION = "2.5.0";
+  const PLUGIN_VERSION = "3.0.0";
   const DEG_TO_RAD = Math.PI / 180.0;
   const RAD_TO_DEG = 180.0 / Math.PI;
   const FACE_KEYS = ["north", "east", "south", "west", "up", "down"];
@@ -2808,6 +2808,526 @@
     dialog.show();
   }
 
+  const WELD_VFX_PREFIXES = ["vfx_", "sparkle_", "orb_", "halo_", "ofuda_"];
+
+  function isVfxOrHitboxName(rawName) {
+    const low = String(rawName || "").trim().toLowerCase();
+    if (!low) {
+      return false;
+    }
+    if (low.indexOf("hitbox") !== -1) {
+      return true;
+    }
+    for (let i = 0; i < WELD_VFX_PREFIXES.length; i += 1) {
+      const pfx = WELD_VFX_PREFIXES[i];
+      if (low.indexOf(pfx) === 0 || low.indexOf("_" + pfx) !== -1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function isNodeInVfxChain(node) {
+    let cur = node;
+    let guard = 0;
+    while (cur && cur !== "root" && typeof cur === "object" && guard < 64) {
+      if (isVfxOrHitboxName(cur.name)) {
+        return true;
+      }
+      cur = cur.parent;
+      guard += 1;
+    }
+    return false;
+  }
+
+  function isStructuralWeldCube(cube, skipVfx) {
+    if (!cube || cube.visibility === false || !Array.isArray(cube.from) || !Array.isArray(cube.to)) {
+      return false;
+    }
+    const cname = String(cube.name || "").toLowerCase();
+    if (cname.indexOf("_outline") !== -1) {
+      return false;
+    }
+    const fx = Number(cube.from[0]);
+    const fy = Number(cube.from[1]);
+    const fz = Number(cube.from[2]);
+    const tx = Number(cube.to[0]);
+    const ty = Number(cube.to[1]);
+    const tz = Number(cube.to[2]);
+    if (fx > tx && fy > ty && fz > tz) {
+      return false;
+    }
+    if (Math.abs(tx - fx) < 1e-6 && Math.abs(ty - fy) < 1e-6 && Math.abs(tz - fz) < 1e-6) {
+      return false;
+    }
+    if (skipVfx && (isVfxOrHitboxName(cube.name) || isNodeInVfxChain(cube.parent))) {
+      return false;
+    }
+    return true;
+  }
+
+  function getNodeHierarchyDepth(node) {
+    let depth = 0;
+    let cur = node ? node.parent : null;
+    while (cur && cur !== "root" && typeof cur === "object" && depth < 64) {
+      depth += 1;
+      cur = cur.parent;
+    }
+    return depth;
+  }
+
+  function hasAnyRotationInChain(cube) {
+    if (Array.isArray(cube.rotation) &&
+        (Math.abs(Number(cube.rotation[0]) || 0) > 1e-4 ||
+         Math.abs(Number(cube.rotation[1]) || 0) > 1e-4 ||
+         Math.abs(Number(cube.rotation[2]) || 0) > 1e-4)) {
+      return true;
+    }
+    let cur = cube.parent;
+    let guard = 0;
+    while (cur && cur !== "root" && typeof cur === "object" && guard < 64) {
+      if (Array.isArray(cur.rotation) &&
+          (Math.abs(Number(cur.rotation[0]) || 0) > 1e-4 ||
+           Math.abs(Number(cur.rotation[1]) || 0) > 1e-4 ||
+           Math.abs(Number(cur.rotation[2]) || 0) > 1e-4)) {
+        return true;
+      }
+      cur = cur.parent;
+      guard += 1;
+    }
+    return false;
+  }
+
+  function computeAabbVolume(aabbMin, aabbMax) {
+    const dx = Math.max(0.0, aabbMax[0] - aabbMin[0]);
+    const dy = Math.max(0.0, aabbMax[1] - aabbMin[1]);
+    const dz = Math.max(0.0, aabbMax[2] - aabbMin[2]);
+    return dx * dy * dz;
+  }
+
+  function computeAabbAirGap(a, b) {
+    const gaps = [0.0, 0.0, 0.0];
+    const dirs = [0, 0, 0];
+    for (let k = 0; k < 3; k += 1) {
+      if (b.aabbMin[k] > a.aabbMax[k]) {
+        gaps[k] = b.aabbMin[k] - a.aabbMax[k];
+        dirs[k] = 1;
+      } else if (a.aabbMin[k] > b.aabbMax[k]) {
+        gaps[k] = a.aabbMin[k] - b.aabbMax[k];
+        dirs[k] = -1;
+      }
+    }
+    const dist = Math.sqrt(gaps[0] * gaps[0] + gaps[1] * gaps[1] + gaps[2] * gaps[2]);
+    return { dist: dist, gaps: gaps, dirs: dirs };
+  }
+
+  function refreshWeldEntryObb(entry) {
+    const obb = computeCubeWorldObb(entry.cube);
+    entry.center = obb.center;
+    entry.axes = obb.axes;
+    entry.half = obb.half;
+    entry.aabbMin = obb.aabbMin;
+    entry.aabbMax = obb.aabbMax;
+    entry.volume = computeAabbVolume(obb.aabbMin, obb.aabbMax);
+  }
+
+  function collectGroupStructuralEntries(group, entryByCube, directOnly) {
+    const out = [];
+    if (!group || !Array.isArray(group.children)) {
+      return out;
+    }
+    const stack = group.children.slice();
+    while (stack.length > 0) {
+      const node = stack.pop();
+      if (!node) {
+        continue;
+      }
+      if (entryByCube.has(node)) {
+        out.push(entryByCube.get(node));
+      } else if (!directOnly && Array.isArray(node.children)) {
+        for (let i = 0; i < node.children.length; i += 1) {
+          stack.push(node.children[i]);
+        }
+      }
+    }
+    return out;
+  }
+
+  function computeEntriesUnionAabb(entries) {
+    if (!entries || entries.length === 0) {
+      return null;
+    }
+    const minV = [Infinity, Infinity, Infinity];
+    const maxV = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < entries.length; i += 1) {
+      const e = entries[i];
+      for (let k = 0; k < 3; k += 1) {
+        if (e.aabbMin[k] < minV[k]) {
+          minV[k] = e.aabbMin[k];
+        }
+        if (e.aabbMax[k] > maxV[k]) {
+          maxV[k] = e.aabbMax[k];
+        }
+      }
+    }
+    return { min: minV, max: maxV };
+  }
+
+  function computeSocketOverlapRegion(parentEntries, childEntries) {
+    let overlapCount = 0;
+    let weightSum = 0.0;
+    const weightedCenter = [0.0, 0.0, 0.0];
+    const unionMin = [Infinity, Infinity, Infinity];
+    const unionMax = [-Infinity, -Infinity, -Infinity];
+
+    for (let i = 0; i < parentEntries.length; i += 1) {
+      const p = parentEntries[i];
+      for (let j = 0; j < childEntries.length; j += 1) {
+        const c = childEntries[j];
+        const ovMin = [
+          Math.max(p.aabbMin[0], c.aabbMin[0]),
+          Math.max(p.aabbMin[1], c.aabbMin[1]),
+          Math.max(p.aabbMin[2], c.aabbMin[2]),
+        ];
+        const ovMax = [
+          Math.min(p.aabbMax[0], c.aabbMax[0]),
+          Math.min(p.aabbMax[1], c.aabbMax[1]),
+          Math.min(p.aabbMax[2], c.aabbMax[2]),
+        ];
+        if (ovMax[0] >= ovMin[0] - 1e-4 &&
+            ovMax[1] >= ovMin[1] - 1e-4 &&
+            ovMax[2] >= ovMin[2] - 1e-4) {
+          const dx = Math.max(0.0, ovMax[0] - ovMin[0]);
+          const dy = Math.max(0.0, ovMax[1] - ovMin[1]);
+          const dz = Math.max(0.0, ovMax[2] - ovMin[2]);
+          const w = Math.max(1e-4, dx * dy * dz);
+          for (let k = 0; k < 3; k += 1) {
+            const lo = Math.min(ovMin[k], ovMax[k]);
+            const hi = Math.max(ovMin[k], ovMax[k]);
+            weightedCenter[k] += ((lo + hi) * 0.5) * w;
+            if (lo < unionMin[k]) {
+              unionMin[k] = lo;
+            }
+            if (hi > unionMax[k]) {
+              unionMax[k] = hi;
+            }
+          }
+          weightSum += w;
+          overlapCount += 1;
+        }
+      }
+    }
+
+    if (overlapCount > 0 && weightSum > 0.0) {
+      return {
+        centroid: [
+          weightedCenter[0] / weightSum,
+          weightedCenter[1] / weightSum,
+          weightedCenter[2] / weightSum,
+        ],
+        min: unionMin,
+        max: unionMax,
+      };
+    }
+
+    const pBox = computeEntriesUnionAabb(parentEntries);
+    const cBox = computeEntriesUnionAabb(childEntries);
+    if (!pBox || !cBox) {
+      return null;
+    }
+    const mid = [0.0, 0.0, 0.0];
+    for (let k = 0; k < 3; k += 1) {
+      if (cBox.max[k] < pBox.min[k]) {
+        mid[k] = (cBox.max[k] + pBox.min[k]) * 0.5;
+      } else if (cBox.min[k] > pBox.max[k]) {
+        mid[k] = (pBox.max[k] + cBox.min[k]) * 0.5;
+      } else {
+        mid[k] = (Math.max(pBox.min[k], cBox.min[k]) + Math.min(pBox.max[k], cBox.max[k])) * 0.5;
+      }
+    }
+    return {
+      centroid: mid,
+      min: mid.slice(),
+      max: mid.slice(),
+    };
+  }
+
+  function runWeldAndFixPivotsDialog() {
+    const dialog = new Dialog({
+      id: "omni_weld_and_fix_pivots_dialog",
+      title: "OmniStudio: Weld Floating Cubes & Snap Joint Pivots",
+      form: {
+        embed_depth: {
+          label: "Neighbor Embed Depth (0.25-1.5 voxels)",
+          type: "number",
+          value: 0.55,
+          min: 0.25,
+          max: 1.5,
+          step: 0.05,
+        },
+        anti_zfight_inset: {
+          label: "Anti-Z-Fight Cross-Axis Inset (0.01-0.06 voxels)",
+          type: "number",
+          value: 0.03,
+          min: 0.01,
+          max: 0.06,
+          step: 0.005,
+        },
+        snap_bone_pivots: {
+          label: "Snap Dislocated Child Bone Pivots to Socket Centroids",
+          type: "checkbox",
+          value: true,
+        },
+        skip_vfx_bones: {
+          label: "Skip VFX / Orb / Halo / Ofuda / Hitbox Bones",
+          type: "checkbox",
+          value: true,
+        },
+      },
+      onConfirm: function (formData) {
+        const embedDepth = clamp(Number(formData.embed_depth) || 0.55, 0.25, 1.5);
+        const antiZfightInset = clamp(Number(formData.anti_zfight_inset) || 0.03, 0.01, 0.06);
+        const snapBonePivots = formData.snap_bone_pivots !== false;
+        const skipVfxBones = formData.skip_vfx_bones !== false;
+        const gapThreshold = 0.04;
+
+        const allCubes = Array.isArray(Cube.all) ? Cube.all.slice() : [];
+        const entries = [];
+        const entryByCube = new Map();
+        const structuralCubes = [];
+
+        for (let i = 0; i < allCubes.length; i += 1) {
+          const cube = allCubes[i];
+          if (!isStructuralWeldCube(cube, skipVfxBones)) {
+            continue;
+          }
+          const obb = computeCubeWorldObb(cube);
+          const entry = {
+            cube: cube,
+            order: i,
+            depth: getNodeHierarchyDepth(cube),
+            volume: computeAabbVolume(obb.aabbMin, obb.aabbMax),
+            center: obb.center,
+            axes: obb.axes,
+            half: obb.half,
+            aabbMin: obb.aabbMin,
+            aabbMax: obb.aabbMax,
+          };
+          entries.push(entry);
+          entryByCube.set(cube, entry);
+          structuralCubes.push(cube);
+        }
+
+        if (entries.length < 2) {
+          Blockbench.showQuickMessage("Need at least 2 structural cubes to weld or snap pivots.", 2500);
+          return;
+        }
+
+        const allGroups = Array.isArray(Group.all) ? Group.all.slice() : [];
+        const candidateGroups = [];
+        for (let i = 0; i < allGroups.length; i += 1) {
+          const grp = allGroups[i];
+          if (!grp) {
+            continue;
+          }
+          if (skipVfxBones && isNodeInVfxChain(grp)) {
+            continue;
+          }
+          candidateGroups.push(grp);
+        }
+
+        // Process distal and smaller cubes first so floating limbs weld into parent anchors.
+        const weldOrder = entries.slice().sort(function (a, b) {
+          if (b.depth !== a.depth) {
+            return b.depth - a.depth;
+          }
+          if (Math.abs(a.volume - b.volume) > 1e-4) {
+            return a.volume - b.volume;
+          }
+          return a.order - b.order;
+        });
+
+        Undo.initEdit({ elements: structuralCubes, groups: candidateGroups });
+
+        let weldedCount = 0;
+        const modifiedCubes = [];
+
+        for (let i = 0; i < weldOrder.length; i += 1) {
+          const a = weldOrder[i];
+          let bestNeighbor = null;
+          let bestInfo = null;
+          let bestCenterDist = Infinity;
+
+          for (let j = 0; j < entries.length; j += 1) {
+            const b = entries[j];
+            if (b === a) {
+              continue;
+            }
+            const info = computeAabbAirGap(a, b);
+            const cDist = vecLen(vecSub(a.center, b.center));
+            if (
+              !bestInfo ||
+              info.dist < bestInfo.dist - 1e-5 ||
+              (Math.abs(info.dist - bestInfo.dist) <= 1e-5 && cDist < bestCenterDist)
+            ) {
+              bestNeighbor = b;
+              bestInfo = info;
+              bestCenterDist = cDist;
+            }
+          }
+
+          if (!bestNeighbor || !bestInfo || bestInfo.dist <= gapThreshold) {
+            continue;
+          }
+
+          const cube = a.cube;
+          const inflate = Number(cube.inflate) || 0.0;
+          const lo = [
+            Math.min(Number(cube.from[0]), Number(cube.to[0])),
+            Math.min(Number(cube.from[1]), Number(cube.to[1])),
+            Math.min(Number(cube.from[2]), Number(cube.to[2])),
+          ];
+          const hi = [
+            Math.max(Number(cube.from[0]), Number(cube.to[0])),
+            Math.max(Number(cube.from[1]), Number(cube.to[1])),
+            Math.max(Number(cube.from[2]), Number(cube.to[2])),
+          ];
+
+          if (!hasAnyRotationInChain(cube)) {
+            for (let k = 0; k < 3; k += 1) {
+              const bSpan = Math.max(0.0, bestNeighbor.aabbMax[k] - bestNeighbor.aabbMin[k]);
+              const maxSafeEmbed = bSpan > antiZfightInset * 2.0 ? (bSpan - antiZfightInset) : (bSpan * 0.5);
+              const effEmbed = Math.min(embedDepth, Math.max(0.05, maxSafeEmbed));
+              if (bestInfo.dirs[k] === 1) {
+                hi[k] = round4(bestNeighbor.aabbMin[k] + effEmbed - inflate);
+              } else if (bestInfo.dirs[k] === -1) {
+                lo[k] = round4(bestNeighbor.aabbMax[k] - effEmbed + inflate);
+              } else if ((hi[k] - lo[k]) > antiZfightInset * 3.0) {
+                lo[k] = round4(lo[k] + antiZfightInset);
+                hi[k] = round4(hi[k] - antiZfightInset);
+              }
+            }
+          } else {
+            const pTarget = [
+              clamp(a.center[0], bestNeighbor.aabbMin[0], bestNeighbor.aabbMax[0]),
+              clamp(a.center[1], bestNeighbor.aabbMin[1], bestNeighbor.aabbMax[1]),
+              clamp(a.center[2], bestNeighbor.aabbMin[2], bestNeighbor.aabbMax[2]),
+            ];
+            const deltaW = vecSub(pTarget, a.center);
+            for (let k = 0; k < 3; k += 1) {
+              const proj = vecDot(deltaW, a.axes[k]);
+              const reqExt = Math.abs(proj) - a.half[k];
+              if (reqExt > 0.01) {
+                if (proj >= 0.0) {
+                  hi[k] = round4(hi[k] + reqExt + embedDepth);
+                } else {
+                  lo[k] = round4(lo[k] - (reqExt + embedDepth));
+                }
+              } else if ((hi[k] - lo[k]) > antiZfightInset * 3.0) {
+                lo[k] = round4(lo[k] + antiZfightInset);
+                hi[k] = round4(hi[k] - antiZfightInset);
+              }
+            }
+          }
+
+          cube.from = [round4(lo[0]), round4(lo[1]), round4(lo[2])];
+          cube.to = [round4(hi[0]), round4(hi[1]), round4(hi[2])];
+          refreshWeldEntryObb(a);
+          modifiedCubes.push(cube);
+          weldedCount += 1;
+        }
+
+        let snappedCount = 0;
+        if (snapBonePivots) {
+          for (let i = 0; i < candidateGroups.length; i += 1) {
+            const grp = candidateGroups[i];
+            const parentGrp = (grp.parent && grp.parent !== "root" && typeof grp.parent === "object")
+              ? grp.parent
+              : null;
+            if (!parentGrp) {
+              continue;
+            }
+            if (skipVfxBones && isNodeInVfxChain(parentGrp)) {
+              continue;
+            }
+
+            let childEntries = collectGroupStructuralEntries(grp, entryByCube, true);
+            if (childEntries.length === 0) {
+              childEntries = collectGroupStructuralEntries(grp, entryByCube, false);
+            }
+            let parentEntries = collectGroupStructuralEntries(parentGrp, entryByCube, true);
+            if (parentEntries.length === 0) {
+              let anc = parentGrp.parent;
+              let guard = 0;
+              while (anc && anc !== "root" && typeof anc === "object" && guard < 32 && parentEntries.length === 0) {
+                if (!(skipVfxBones && isNodeInVfxChain(anc))) {
+                  parentEntries = collectGroupStructuralEntries(anc, entryByCube, true);
+                }
+                anc = anc.parent;
+                guard += 1;
+              }
+            }
+            if (childEntries.length === 0 || parentEntries.length === 0) {
+              continue;
+            }
+
+            const socket = computeSocketOverlapRegion(parentEntries, childEntries);
+            if (!socket) {
+              continue;
+            }
+
+            const curOrigin = Array.isArray(grp.origin)
+              ? [Number(grp.origin[0]) || 0, Number(grp.origin[1]) || 0, Number(grp.origin[2]) || 0]
+              : [0, 0, 0];
+
+            let outSq = 0.0;
+            for (let k = 0; k < 3; k += 1) {
+              if (curOrigin[k] < socket.min[k]) {
+                const d = socket.min[k] - curOrigin[k];
+                outSq += d * d;
+              } else if (curOrigin[k] > socket.max[k]) {
+                const d = curOrigin[k] - socket.max[k];
+                outSq += d * d;
+              }
+            }
+            const outsideDist = Math.sqrt(outSq);
+            const distToSocket = vecLen(vecSub(curOrigin, socket.centroid));
+            const isZeroOrigin =
+              Math.abs(curOrigin[0]) < 1e-4 &&
+              Math.abs(curOrigin[1]) < 1e-4 &&
+              Math.abs(curOrigin[2]) < 1e-4;
+
+            if (outsideDist > 0.35 || (isZeroOrigin && distToSocket > 0.25) || distToSocket > 1.5) {
+              grp.origin = [
+                round4(socket.centroid[0]),
+                round4(socket.centroid[1]),
+                round4(socket.centroid[2]),
+              ];
+              snappedCount += 1;
+            }
+          }
+        }
+
+        Undo.finishEdit("Weld floating cubes and snap joint pivots");
+        if (typeof Canvas !== "undefined" && typeof Canvas.updateView === "function") {
+          Canvas.updateView({
+            elements: modifiedCubes.length > 0 ? modifiedCubes : structuralCubes,
+            element_aspects: { geometry: true },
+          });
+        }
+        if (typeof updateSelection === "function") {
+          updateSelection();
+        }
+        Blockbench.showQuickMessage(
+          "Welded " + weldedCount + " cubes, snapped " + snappedCount + " pivots.",
+          3500
+        );
+      },
+    });
+    activeDialogs.push(dialog);
+    dialog.show();
+  }
+
   function registerAction(config, menuPath) {
     const action = new Action(config.id, {
       name: config.name,
@@ -2826,9 +3346,9 @@
     author: "OmniSMP Studio",
     icon: "view_in_ar",
     description:
-      "10 clean-room technical artist tools: traveling wave, 2-bone IK foot-planting, UV bleed guard, OBB/Z-fight audit, preset importer, alpha-cutout planes, ball-and-socket joints, Oklch palette swap, inverted-hull cel outlines, and curve baker / ModelEngine v4 bone tagger.",
+      "11 clean-room technical artist tools: traveling wave, 2-bone IK foot-planting, UV bleed guard, OBB/Z-fight audit, preset importer, alpha-cutout planes, ball-and-socket joints, Oklch palette swap, inverted-hull cel outlines, curve baker / ModelEngine v4 bone tagger, and CSG cube welder / anatomical pivot snapper.",
     about:
-      "Adds ten clean-room technical artist tools to Blockbench Tools and Animation menus for Minecraft Java, Bedrock, ModelEngine v4, and GeckoLib rigs.",
+      "Adds eleven clean-room technical artist tools to Blockbench Tools and Animation menus for Minecraft Java, Bedrock, ModelEngine v4, and GeckoLib rigs.",
     tags: ["Animation", "Modeling", "Minecraft: Java Edition", "Minecraft: Bedrock Edition", "Utility"],
     version: PLUGIN_VERSION,
     variant: "both",
@@ -2953,6 +3473,18 @@
           click: runCurveBakerAndMegTaggerDialog,
         },
         "animation"
+      );
+
+      registerAction(
+        {
+          id: "omni_weld_and_fix_pivots",
+          name: "OmniStudio: Weld Floating Cubes & Snap Joint Pivots",
+          description: "Extend floating structural cubes into nearest neighbors with anti-zfight inset and snap dislocated child bone pivots into socket centroids.",
+          icon: "build",
+          category: "tools",
+          click: runWeldAndFixPivotsDialog,
+        },
+        "tools"
       );
     },
 

@@ -29,11 +29,11 @@
   "downloads": {
     "pack_zip": {
       "href": "./downloads/OmniStudio-AllInOne-Pack-MC1.21.4-26.3.zip",
-      "size_mb": 6.053272247314453
+      "size_mb": 6.134660720825195
     },
     "bb_plugin": {
       "href": "./downloads/omni_studio_bb_plugin.js",
-      "size_kb": 101.5908203125
+      "size_kb": 119.3642578125
     }
   }
 }
