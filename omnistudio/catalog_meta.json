@@ -1,12 +1,12 @@
 {
-  "total_products": 94,
+  "total_products": 100,
   "category_counts": {
-    "bosses": 18,
-    "weapons": 10,
-    "pets_mounts_cosmetics": 20,
-    "scenes_dioramas": 5,
-    "kill_effects": 8,
-    "furniture_crops_fishing": 8,
+    "bosses": 19,
+    "weapons": 11,
+    "pets_mounts_cosmetics": 21,
+    "scenes_dioramas": 6,
+    "kill_effects": 9,
+    "furniture_crops_fishing": 9,
     "sprites_2d_gui_hud": 25
   },
   "populated_categories": [
@@ -29,7 +29,7 @@
   "downloads": {
     "pack_zip": {
       "href": "./downloads/OmniStudio-AllInOne-Pack-MC1.21.4-26.3.zip",
-      "size_mb": 8.110875129699707
+      "size_mb": 8.408693313598633
     },
     "bb_plugin": {
       "href": "./downloads/omni_studio_bb_plugin.js",
