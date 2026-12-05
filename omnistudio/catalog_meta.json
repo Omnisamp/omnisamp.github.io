@@ -1,23 +1,35 @@
 {
-  "wave": "v9.6b",
-  "total_products": 102,
-  "studio_products": 70,
-  "voxel_and_2d_products": 32,
+  "wave": "v11.5",
+  "total_products": 131,
+  "studio_products": 83,
+  "voxel_2d_pixelfx_products": 48,
+  "models_3d_count": 87,
+  "grade_s_count": 131,
+  "exterior_cube_jams_all_3d": 0,
+  "cinematic_kit_count": 29,
+  "cinematic_kit_tabs": {
+    "pregame_hud": 3,
+    "cutscene_3d": 4,
+    "six_order_weapons": 6,
+    "pixelfx_vfx": 6,
+    "exotic_2d": 10
+  },
+  "pixelfx_vfx_count": 6,
   "remake_proofs_count": 6,
   "anatomy_lab_count": 24,
   "clean_skin_score_all_24": 100.0,
   "exterior_cube_jams_all_24": 0,
   "v80_baseline_jams_6_flagships": 974,
   "bilingual_prompts": "360/360",
-  "minecraftkit_version": "11.1.0",
+  "minecraftkit_version": "11.5.0",
   "category_counts": {
     "bosses": 20,
-    "weapons": 11,
+    "weapons": 17,
     "pets_mounts_cosmetics": 22,
-    "scenes_dioramas": 6,
+    "scenes_dioramas": 9,
     "kill_effects": 9,
-    "furniture_crops_fishing": 9,
-    "sprites_2d_gui_hud": 25
+    "furniture_crops_fishing": 10,
+    "sprites_2d_gui_hud": 44
   },
   "populated_categories": [
     "bosses",
@@ -34,14 +46,17 @@
     "training_history/v694_killeffects/manifest_v694_killeffects.json",
     "training_history/v694_scenes/manifest_v694_scenes.json",
     "training_history/v64_anim_2d/manifest_v64_2d.json",
-    "training_history/v67_vanilla16_2d/manifest_v67_vanilla16.json"
+    "training_history/v67_vanilla16_2d/manifest_v67_vanilla16.json",
+    "training_history/v110_exotic_2d/manifest_v110_exotic_2d.json",
+    "training_history/v110_exotic_icons16/manifest_v110_exotic_icons16.json",
+    "training_history/v115_exotic_pixelfx/manifest_v115_exotic_pixelfx.json"
   ],
   "downloads": {
     "pack_zip": {
       "href": "./downloads/OmniStudio-AllInOne-Pack-MC1.21.4-26.3.zip",
-      "size_bytes": 8777990,
-      "size_mb": 8.371343612670898,
-      "size_mb_dec": 8.77799
+      "size_bytes": 9305070,
+      "size_mb": 8.874006271362305,
+      "size_mb_dec": 9.30507
     },
     "bb_plugin": {
       "href": "./downloads/omni_studio_bb_plugin.js",
