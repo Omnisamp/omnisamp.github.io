@@ -1,11 +1,14 @@
 {
-  "wave": "v11.5",
+  "version": "OmniStudio v4.0",
+  "wave": "v13.0",
+  "supported_servers": "Paper & Purpur 1.21.4 - 26.3",
+  "flipbook_clock": "20 TPS (20 fps max in-game)",
   "total_products": 131,
   "studio_products": 83,
   "voxel_2d_pixelfx_products": 48,
   "models_3d_count": 87,
-  "grade_s_count": 131,
-  "exterior_cube_jams_all_3d": 0,
+  "exotic_font_json_count": 5,
+  "exotic_font_coverage_pct": 100.0,
   "cinematic_kit_count": 29,
   "cinematic_kit_tabs": {
     "pregame_hud": 3,
@@ -15,13 +18,8 @@
     "exotic_2d": 10
   },
   "pixelfx_vfx_count": 6,
-  "remake_proofs_count": 6,
-  "anatomy_lab_count": 24,
-  "clean_skin_score_all_24": 100.0,
-  "exterior_cube_jams_all_24": 0,
-  "v80_baseline_jams_6_flagships": 974,
-  "bilingual_prompts": "360/360",
-  "minecraftkit_version": "11.5.0",
+  "vanilla_scale_and_ui_proofs": 14,
+  "minecraftkit_version": "11.3.0",
   "category_counts": {
     "bosses": 20,
     "weapons": 17,
@@ -54,9 +52,9 @@
   "downloads": {
     "pack_zip": {
       "href": "./downloads/OmniStudio-AllInOne-Pack-MC1.21.4-26.3.zip",
-      "size_bytes": 9305070,
-      "size_mb": 8.874006271362305,
-      "size_mb_dec": 9.30507
+      "size_bytes": 4625505,
+      "size_mb": 4.411225318908691,
+      "size_mb_dec": 4.625505
     },
     "bb_plugin": {
       "href": "./downloads/omni_studio_bb_plugin.js",
