@@ -167,11 +167,111 @@
     </section>
 
     <div class="filter-bar">
-      <div class="chips"><button type="button" class="chip is-active" data-mode="all">All <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="prompt">Prompt <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="3d">3D Model <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="2d">2D Blueprint <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="image">Game / Photo <span class="chip-count">0</span></button></div>
+      <div class="chips"><button type="button" class="chip is-active" data-mode="all">All <span class="chip-count">4</span></button><button type="button" class="chip" data-mode="prompt">Prompt <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="3d">3D Model <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="2d">2D Blueprint <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="image">Game / Photo <span class="chip-count">1</span></button></div>
       <input type="search" id="map-search" class="search-input" placeholder="Search maps..." autocomplete="off">
     </div>
 
-    <div class="empty-card"><strong>Building first showcase maps</strong><p>Maps appear here automatically once both the 3D render and live in-game GIF recording are captured.</p></div>
+    <div class="map-grid" id="map-grid"><article class="map-card" data-mode="prompt" data-title="medieval harbor town">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="0" data-tab="render3d" src="./media/medieval_harbor_town/medieval_harbor_town_3d.png?v=100" alt="Medieval Harbor Town 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="0" data-tab="ingame" src="./media/medieval_harbor_town/medieval_harbor_town_ingame.gif?v=100" alt="Medieval Harbor Town In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Medieval Harbor Town</h2>
+      <div class="pills">
+        <span class="pill pill-dark">Prompt</span>
+        <span class="pill">144x96x144</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/medieval_harbor_town_medieval_harbor_town.schem?v=100" download>.schem</a><a class="btn-dl" href="./downloads/medieval_harbor_town_medieval_harbor_town.litematic?v=100" download>.litematic</a><a class="btn-dl" href="./downloads/medieval_harbor_town_medieval_harbor_town_world.zip?v=100" download>World ZIP</a>
+      
+      <button type="button" class="btn-ghost js-open-lb" data-idx="0" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article><article class="map-card" data-mode="3d" data-title="medieval cathedral">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="1" data-tab="render3d" src="./media/medieval_cathedral_3d/medieval_cathedral_3d_3d.png?v=100" alt="Medieval Cathedral 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="1" data-tab="ingame" src="./media/medieval_cathedral_3d/medieval_cathedral_3d_ingame.gif?v=100" alt="Medieval Cathedral In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Medieval Cathedral</h2>
+      <div class="pills">
+        <span class="pill pill-dark">3D Model</span>
+        <span class="pill">79x89x93</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/medieval_cathedral_3d_medieval_cathedral_3d.schem?v=100" download>.schem</a><a class="btn-dl" href="./downloads/medieval_cathedral_3d_medieval_cathedral_3d.litematic?v=100" download>.litematic</a><a class="btn-dl" href="./downloads/medieval_cathedral_3d_medieval_cathedral_3d_world.zip?v=100" download>World ZIP</a>
+      <button type="button" class="btn-ghost js-open-lb" data-idx="1" data-tab="ref">Input Ref</button>
+      <button type="button" class="btn-ghost js-open-lb" data-idx="1" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article><article class="map-card" data-mode="2d" data-title="moated fortress keep">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="2" data-tab="render3d" src="./media/fortress_keep_2d/fortress_keep_2d_3d.png?v=100" alt="Moated Fortress Keep 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="2" data-tab="ingame" src="./media/fortress_keep_2d/fortress_keep_2d_ingame.gif?v=100" alt="Moated Fortress Keep In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Moated Fortress Keep</h2>
+      <div class="pills">
+        <span class="pill pill-dark">2D Blueprint</span>
+        <span class="pill">128x80x128</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/fortress_keep_2d_fortress_keep_2d.schem?v=100" download>.schem</a><a class="btn-dl" href="./downloads/fortress_keep_2d_fortress_keep_2d.litematic?v=100" download>.litematic</a><a class="btn-dl" href="./downloads/fortress_keep_2d_fortress_keep_2d_world.zip?v=100" download>World ZIP</a>
+      <button type="button" class="btn-ghost js-open-lb" data-idx="2" data-tab="ref">Input Ref</button>
+      <button type="button" class="btn-ghost js-open-lb" data-idx="2" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article><article class="map-card" data-mode="image" data-title="alpine lake castle">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="3" data-tab="render3d" src="./media/alpine_lake_castle_photo/alpine_lake_castle_photo_3d.png?v=100" alt="Alpine Lake Castle 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="3" data-tab="ingame" src="./media/alpine_lake_castle_photo/alpine_lake_castle_photo_ingame.gif?v=100" alt="Alpine Lake Castle In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Alpine Lake Castle</h2>
+      <div class="pills">
+        <span class="pill pill-dark">Game / Photo</span>
+        <span class="pill">128x80x128</span>
+      </div>
+    </div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.schem?v=100" download>.schem</a><a class="btn-dl" href="./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.litematic?v=100" download>.litematic</a><a class="btn-dl" href="./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo_world.zip?v=100" download>World ZIP</a>
+      <button type="button" class="btn-ghost js-open-lb" data-idx="3" data-tab="ref">Input Ref</button>
+      <button type="button" class="btn-ghost js-open-lb" data-idx="3" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article></div>
   </main>
 
   <footer>
@@ -192,7 +292,7 @@
 
   <script>
     (function () {
-      var MAPS = [];
+      var MAPS = [{"map_id": "medieval_harbor_town", "title": "Medieval Harbor Town", "mode": "prompt", "mode_label": "Prompt", "dimensions": "144x96x144", "mc_version": "1.21.4 - 26.3", "render_3d": "./media/medieval_harbor_town/medieval_harbor_town_3d.png?v=100", "ingame_gif": "./media/medieval_harbor_town/medieval_harbor_town_ingame.gif?v=100", "input_ref": "", "gif_frames": 45, "downloads": [{"label": ".schem", "href": "./downloads/medieval_harbor_town_medieval_harbor_town.schem?v=100"}, {"label": ".litematic", "href": "./downloads/medieval_harbor_town_medieval_harbor_town.litematic?v=100"}, {"label": "World ZIP", "href": "./downloads/medieval_harbor_town_medieval_harbor_town_world.zip?v=100"}]}, {"map_id": "medieval_cathedral_3d", "title": "Medieval Cathedral", "mode": "3d", "mode_label": "3D Model", "dimensions": "79x89x93", "mc_version": "1.21.4 - 26.3", "render_3d": "./media/medieval_cathedral_3d/medieval_cathedral_3d_3d.png?v=100", "ingame_gif": "./media/medieval_cathedral_3d/medieval_cathedral_3d_ingame.gif?v=100", "input_ref": "./media/medieval_cathedral_3d/medieval_cathedral_3d_input.png?v=100", "gif_frames": 68, "downloads": [{"label": ".schem", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d.schem?v=100"}, {"label": ".litematic", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d.litematic?v=100"}, {"label": "World ZIP", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d_world.zip?v=100"}]}, {"map_id": "fortress_keep_2d", "title": "Moated Fortress Keep", "mode": "2d", "mode_label": "2D Blueprint", "dimensions": "128x80x128", "mc_version": "1.21.4 - 26.3", "render_3d": "./media/fortress_keep_2d/fortress_keep_2d_3d.png?v=100", "ingame_gif": "./media/fortress_keep_2d/fortress_keep_2d_ingame.gif?v=100", "input_ref": "./media/fortress_keep_2d/fortress_keep_2d_input.png?v=100", "gif_frames": 54, "downloads": [{"label": ".schem", "href": "./downloads/fortress_keep_2d_fortress_keep_2d.schem?v=100"}, {"label": ".litematic", "href": "./downloads/fortress_keep_2d_fortress_keep_2d.litematic?v=100"}, {"label": "World ZIP", "href": "./downloads/fortress_keep_2d_fortress_keep_2d_world.zip?v=100"}]}, {"map_id": "alpine_lake_castle_photo", "title": "Alpine Lake Castle", "mode": "image", "mode_label": "Game / Photo", "dimensions": "128x80x128", "mc_version": "1.21.4 - 26.3", "render_3d": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_3d.png?v=100", "ingame_gif": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_ingame.gif?v=100", "input_ref": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_input.jpg?v=100", "gif_frames": 45, "downloads": [{"label": ".schem", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.schem?v=100"}, {"label": ".litematic", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.litematic?v=100"}, {"label": "World ZIP", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo_world.zip?v=100"}]}];
       var activeMode = "all";
       var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
       var cards = Array.prototype.slice.call(document.querySelectorAll(".map-card"));
