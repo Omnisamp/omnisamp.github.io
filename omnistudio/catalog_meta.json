@@ -9,16 +9,16 @@
   "models_3d_count": 87,
   "exotic_font_json_count": 5,
   "exotic_font_coverage_pct": 100.0,
-  "cinematic_kit_count": 29,
+  "cinematic_kit_count": 0,
   "cinematic_kit_tabs": {
-    "pregame_hud": 3,
-    "cutscene_3d": 4,
-    "six_order_weapons": 6,
-    "pixelfx_vfx": 6,
-    "exotic_2d": 10
+    "pregame_hud": 0,
+    "cutscene_3d": 0,
+    "six_order_weapons": 0,
+    "pixelfx_vfx": 0,
+    "exotic_2d": 0
   },
   "pixelfx_vfx_count": 6,
-  "vanilla_scale_and_ui_proofs": 15,
+  "vanilla_scale_and_ui_proofs": 0,
   "minecraftkit_version": "11.3.0",
   "category_counts": {
     "bosses": 20,

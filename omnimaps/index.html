@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniMaps - Minecraft Map Showcase</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --bg: #F4F4F6;
+      --card: #FFFFFF;
+      --text: #111111;
+      --muted: #666666;
+      --border: #E5E7EB;
+      --stage: #12151C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1320px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 700; font-size: 16px;
+    }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px; background: #111111; color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800;
+    }
+    .brand-tag {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      background: #F4F4F6; border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px;
+    }
+    .nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav a:hover { color: var(--text); }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 24px 20px 48px; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 24px 28px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+    .filter-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; margin-bottom: 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--text);
+      border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .chip.is-active { background: #111111; color: #FFFFFF; border-color: #111111; }
+    .chip-count { opacity: 0.7; margin-left: 4px; font-size: 12px; }
+    .search-input {
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+      font-size: 14px; min-width: 220px; background: #FAFAFB; color: var(--text);
+    }
+    .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(540px, 1fr)); gap: 20px; }
+    .map-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .map-card.is-hidden { display: none; }
+    .dual-stage {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #0B0D12;
+    }
+    .stage-pane { position: relative; aspect-ratio: 16 / 10; background: var(--stage); overflow: hidden; }
+    .stage-img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: zoom-in; }
+    .pane-tag {
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      background: rgba(17,17,17,0.82); color: #FFFFFF;
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .pane-tag-live { background: rgba(15,118,110,0.9); }
+    .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .card-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      background: #F4F4F6; border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px;
+    }
+    .pill-dark { background: #111111; color: #FFFFFF; border-color: #111111; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-dl {
+      display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 9px;
+      background: #111111; color: #FFFFFF; text-decoration: none; font-size: 13px; font-weight: 600;
+    }
+    .btn-ghost {
+      border: 1px solid var(--border); background: #FFFFFF; color: var(--text);
+      padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .empty-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 36px 24px; text-align: center;
+    }
+    .empty-card p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+    footer {
+      max-width: 1320px; margin: 0 auto; padding: 0 20px 32px;
+      color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+    .lb {
+      position: fixed; inset: 0; z-index: 100; background: rgba(15,18,24,0.86);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lb.is-open { display: flex; }
+    .lb-box {
+      background: #FFFFFF; border-radius: 16px; width: min(1100px, 100%);
+      max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .lb-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .lb-tabs { display: flex; gap: 8px; }
+    .lb-stage {
+      background: #0F1218; flex: 1; display: flex; align-items: center; justify-content: center;
+      overflow: auto; min-height: 360px; max-height: 75vh;
+    }
+    .lb-stage img { max-width: 100%; max-height: 75vh; display: block; }
+    @media (max-width: 680px) {
+      .map-grid { grid-template-columns: 1fr; }
+      .dual-stage { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">M</span>
+        <span>OmniMaps</span>
+        <span class="brand-tag">Map Showcase</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../omnistudio/">Models</a>
+        <a href="../">OmniSMP Hub</a>
+        <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>OmniMaps</h1>
+        <p>Custom Minecraft 1.21.4 - 26.3 worlds and schematics, each paired with a 3D render and a live in-game GIF.</p>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <div class="chips"><button type="button" class="chip is-active" data-mode="all">All <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="prompt">Prompt <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="3d">3D Model <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="2d">2D Blueprint <span class="chip-count">0</span></button><button type="button" class="chip" data-mode="image">Game / Photo <span class="chip-count">0</span></button></div>
+      <input type="search" id="map-search" class="search-input" placeholder="Search maps..." autocomplete="off">
+    </div>
+
+    <div class="empty-card"><strong>Building first showcase maps</strong><p>Maps appear here automatically once both the 3D render and live in-game GIF recording are captured.</p></div>
+  </main>
+
+  <footer>
+    <span>OmniMaps | Minecraft 1.21.4 - 26.3</span>
+    <span><a href="../omnistudio/">OmniStudio Models</a> | <a href="../">OmniSMP Hub</a></span>
+  </footer>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Map Preview">
+    <div class="lb-box">
+      <div class="lb-head">
+        <strong id="lb-title">Map Preview</strong>
+        <div class="lb-tabs" id="lb-tabs"></div>
+        <button type="button" class="btn-ghost" id="lb-close">Close</button>
+      </div>
+      <div class="lb-stage"><img id="lb-img" alt="Preview"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var MAPS = [];
+      var activeMode = "all";
+      var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".map-card"));
+      var search = document.getElementById("map-search");
+
+      function applyFilter() {
+        var q = (search ? search.value : "").trim().toLowerCase();
+        cards.forEach(function (card) {
+          var okMode = activeMode === "all" || card.getAttribute("data-mode") === activeMode;
+          var okText = !q || (card.getAttribute("data-title") || "").indexOf(q) !== -1;
+          card.classList.toggle("is-hidden", !(okMode && okText));
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          activeMode = chip.getAttribute("data-mode") || "all";
+          chips.forEach(function (c) { c.classList.toggle("is-active", c === chip); });
+          applyFilter();
+        });
+      });
+      if (search) search.addEventListener("input", applyFilter);
+
+      var lb = document.getElementById("lb");
+      var lbTitle = document.getElementById("lb-title");
+      var lbTabs = document.getElementById("lb-tabs");
+      var lbImg = document.getElementById("lb-img");
+      var lbClose = document.getElementById("lb-close");
+
+      function openLb(idx, tabId) {
+        var m = MAPS[idx];
+        if (!m) return;
+        lbTitle.textContent = m.title;
+        var tabs = [
+          { id: "render3d", label: "3D Render", src: m.render_3d },
+          { id: "ingame", label: "In-Game GIF", src: m.ingame_gif }
+        ];
+        if (m.input_ref) tabs.push({ id: "ref", label: "Input Reference", src: m.input_ref });
+        var cur = tabs[0];
+        for (var i = 0; i < tabs.length; i++) if (tabs[i].id === tabId) cur = tabs[i];
+        lbTabs.innerHTML = "";
+        tabs.forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (t.id === cur.id ? " is-active" : "");
+          b.textContent = t.label;
+          b.addEventListener("click", function () {
+            lbImg.src = t.src;
+            Array.prototype.slice.call(lbTabs.children).forEach(function (el) { el.classList.remove("is-active"); });
+            b.classList.add("is-active");
+          });
+          lbTabs.appendChild(b);
+        });
+        lbImg.src = cur.src;
+        lb.classList.add("is-open");
+      }
+
+      document.addEventListener("click", function (ev) {
+        var el = ev.target.closest(".js-open-lb");
+        if (el) openLb(parseInt(el.getAttribute("data-idx"), 10), el.getAttribute("data-tab") || "ingame");
+      });
+      lbClose.addEventListener("click", function () { lb.classList.remove("is-open"); });
+      lb.addEventListener("click", function (ev) { if (ev.target === lb) lb.classList.remove("is-open"); });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") lb.classList.remove("is-open"); });
+    })();
+  </script>
+</body>
+</html>
