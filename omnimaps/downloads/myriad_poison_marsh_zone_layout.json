@@ -1,0 +1,418 @@
+{
+  "zone_id": "myriad_poison_marsh",
+  "display_name": "Myriad Poison Marsh",
+  "realm_tier": "Nascent Soul",
+  "color_theme": "toxic chartreuse sulfur, marsh moss, crimson plum",
+  "size": [
+    128,
+    91,
+    128
+  ],
+  "world_origin": [
+    0,
+    60,
+    0
+  ],
+  "data_version": 5023,
+  "player_spawn": {
+    "x": 64,
+    "y": 13,
+    "z": 72,
+    "yaw": 180.0
+  },
+  "regions": {
+    "spawn_safe": {
+      "center": [
+        64,
+        12,
+        72
+      ],
+      "aabb": [
+        53,
+        0,
+        63,
+        75,
+        90,
+        81
+      ]
+    },
+    "boss_arena": {
+      "center": [
+        64,
+        15,
+        24
+      ],
+      "radius": 17,
+      "spawn_points": [
+        {
+          "x": 64,
+          "y": 16,
+          "z": 24
+        }
+      ]
+    },
+    "mob_area_1": {
+      "center": [
+        102,
+        13,
+        36
+      ],
+      "aabb": [
+        85,
+        0,
+        19,
+        119,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 107,
+          "y": 14,
+          "z": 33
+        },
+        {
+          "x": 96,
+          "y": 15,
+          "z": 37
+        },
+        {
+          "x": 102,
+          "y": 15,
+          "z": 41
+        },
+        {
+          "x": 114,
+          "y": 13,
+          "z": 34
+        },
+        {
+          "x": 113,
+          "y": 15,
+          "z": 42
+        },
+        {
+          "x": 90,
+          "y": 15,
+          "z": 31
+        },
+        {
+          "x": 90,
+          "y": 12,
+          "z": 45
+        },
+        {
+          "x": 111,
+          "y": 14,
+          "z": 28
+        },
+        {
+          "x": 91,
+          "y": 13,
+          "z": 36
+        },
+        {
+          "x": 106,
+          "y": 15,
+          "z": 24
+        },
+        {
+          "x": 107,
+          "y": 14,
+          "z": 38
+        },
+        {
+          "x": 101,
+          "y": 14,
+          "z": 47
+        }
+      ]
+    },
+    "mob_area_2": {
+      "center": [
+        26,
+        13,
+        36
+      ],
+      "aabb": [
+        9,
+        0,
+        19,
+        43,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 38,
+          "y": 15,
+          "z": 26
+        },
+        {
+          "x": 25,
+          "y": 14,
+          "z": 24
+        },
+        {
+          "x": 36,
+          "y": 13,
+          "z": 41
+        },
+        {
+          "x": 29,
+          "y": 13,
+          "z": 45
+        },
+        {
+          "x": 35,
+          "y": 13,
+          "z": 35
+        },
+        {
+          "x": 29,
+          "y": 14,
+          "z": 37
+        },
+        {
+          "x": 19,
+          "y": 18,
+          "z": 30
+        },
+        {
+          "x": 21,
+          "y": 14,
+          "z": 49
+        },
+        {
+          "x": 31,
+          "y": 15,
+          "z": 23
+        },
+        {
+          "x": 17,
+          "y": 14,
+          "z": 40
+        },
+        {
+          "x": 33,
+          "y": 14,
+          "z": 30
+        },
+        {
+          "x": 24,
+          "y": 15,
+          "z": 31
+        }
+      ]
+    },
+    "meditation": {
+      "center": [
+        24,
+        12,
+        104
+      ],
+      "aabb": [
+        11,
+        0,
+        91,
+        37,
+        90,
+        117
+      ],
+      "seat_points": [
+        {
+          "x": 25,
+          "y": 13,
+          "z": 101
+        },
+        {
+          "x": 31,
+          "y": 13,
+          "z": 101
+        },
+        {
+          "x": 25,
+          "y": 13,
+          "z": 103
+        },
+        {
+          "x": 31,
+          "y": 13,
+          "z": 103
+        },
+        {
+          "x": 26,
+          "y": 13,
+          "z": 105
+        },
+        {
+          "x": 30,
+          "y": 13,
+          "z": 105
+        },
+        {
+          "x": 24,
+          "y": 13,
+          "z": 105
+        },
+        {
+          "x": 32,
+          "y": 13,
+          "z": 105
+        }
+      ]
+    }
+  },
+  "recommended_spawner_config": {
+    "mob_area_1": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "mob_area_2": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "boss_arena": {
+      "leash_range": 17,
+      "follow_range": 20,
+      "activation_range": 32
+    }
+  },
+  "v2_audit": {
+    "six_axes": {
+      "terrain_archetype": "submerged_sulfur_fen_mangrove_stilt_wetland",
+      "boss_arena_form": "hexagonal_timber_stilt_platform_over_acid_bog",
+      "arch_substyle": "miao_diaojiaolou_stilt_gu_distillery",
+      "signature_landmark": "giant_poison_toad_idol_and_gu_distillery",
+      "dominant_hue_family": "toxic_moss_sulfur_chartreuse_crimson_plum",
+      "sky_time_of_day": "humid_mire_overcast_marsh_dusk"
+    },
+    "surface_blocks": [
+      "minecraft:bamboo_mosaic",
+      "minecraft:bamboo_planks",
+      "minecraft:brown_terracotta",
+      "minecraft:chiseled_sulfur",
+      "minecraft:crimson_planks",
+      "minecraft:dried_kelp_block",
+      "minecraft:green_terracotta",
+      "minecraft:lime_terracotta",
+      "minecraft:moss_block",
+      "minecraft:mud_bricks",
+      "minecraft:polished_sulfur",
+      "minecraft:purple_terracotta",
+      "minecraft:sulfur",
+      "minecraft:sulfur_bricks"
+    ],
+    "building_footprints": [
+      {
+        "archetype": "miao_venom_archway",
+        "cx": 64,
+        "cz": 53,
+        "rx": 5,
+        "rz": 2,
+        "floor_y": 12,
+        "eave_y": 19
+      },
+      {
+        "archetype": "poison_meditation_stilt",
+        "cx": 28,
+        "cz": 102,
+        "rx": 4,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "miao_gu_distillery",
+        "cx": 104,
+        "cz": 114,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "wetland_herb_house",
+        "cx": 30,
+        "cz": 82,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 10,
+        "eave_y": 15
+      },
+      {
+        "archetype": "alembic_drying_lodge",
+        "cx": 94,
+        "cz": 76,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 11,
+        "eave_y": 16
+      },
+      {
+        "archetype": "bog_apothecary_pier",
+        "cx": 78,
+        "cz": 108,
+        "rx": 4,
+        "rz": 3,
+        "floor_y": 12,
+        "eave_y": 17
+      }
+    ],
+    "prop_count": 370,
+    "walk_bfs": {
+      "boss_arena": {
+        "gate_xyz": [
+          64,
+          15,
+          41
+        ],
+        "from_plaza_exit": 24.49,
+        "from_player_spawn": 33.49,
+        "plaza_limit": 26,
+        "spawn_limit": 34
+      },
+      "mob_area_1": {
+        "gate_xyz": [
+          87,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "mob_area_2": {
+        "gate_xyz": [
+          41,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "meditation": {
+        "gate_xyz": [
+          40,
+          12,
+          90
+        ],
+        "from_plaza_exit": 18.14,
+        "from_player_spawn": 31.46,
+        "plaza_limit": 22,
+        "spawn_limit": 34
+      }
+    },
+    "color_metrics": {
+      "dominant_pct": 73.56,
+      "secondary_pct": 22.32,
+      "accent_pct": 4.12,
+      "concrete_wool_glazed_pct": 0.0
+    }
+  }
+}

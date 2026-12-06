@@ -1,0 +1,414 @@
+{
+  "zone_id": "primeval_beast_jungle",
+  "display_name": "Primeval Beast Jungle",
+  "realm_tier": "Golden Core",
+  "color_theme": "deep viridian jungle, mossy monoliths, amber resin",
+  "size": [
+    128,
+    91,
+    128
+  ],
+  "world_origin": [
+    0,
+    60,
+    0
+  ],
+  "data_version": 5023,
+  "player_spawn": {
+    "x": 64,
+    "y": 13,
+    "z": 72,
+    "yaw": 180.0
+  },
+  "regions": {
+    "spawn_safe": {
+      "center": [
+        64,
+        12,
+        72
+      ],
+      "aabb": [
+        53,
+        0,
+        63,
+        75,
+        90,
+        81
+      ]
+    },
+    "boss_arena": {
+      "center": [
+        64,
+        15,
+        24
+      ],
+      "radius": 17,
+      "spawn_points": [
+        {
+          "x": 64,
+          "y": 16,
+          "z": 24
+        }
+      ]
+    },
+    "mob_area_1": {
+      "center": [
+        102,
+        13,
+        36
+      ],
+      "aabb": [
+        85,
+        0,
+        19,
+        119,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 107,
+          "y": 14,
+          "z": 33
+        },
+        {
+          "x": 96,
+          "y": 15,
+          "z": 37
+        },
+        {
+          "x": 102,
+          "y": 15,
+          "z": 41
+        },
+        {
+          "x": 114,
+          "y": 13,
+          "z": 34
+        },
+        {
+          "x": 113,
+          "y": 15,
+          "z": 42
+        },
+        {
+          "x": 90,
+          "y": 15,
+          "z": 31
+        },
+        {
+          "x": 90,
+          "y": 12,
+          "z": 45
+        },
+        {
+          "x": 111,
+          "y": 14,
+          "z": 28
+        },
+        {
+          "x": 91,
+          "y": 13,
+          "z": 36
+        },
+        {
+          "x": 106,
+          "y": 15,
+          "z": 24
+        },
+        {
+          "x": 107,
+          "y": 14,
+          "z": 38
+        },
+        {
+          "x": 101,
+          "y": 14,
+          "z": 47
+        }
+      ]
+    },
+    "mob_area_2": {
+      "center": [
+        26,
+        13,
+        36
+      ],
+      "aabb": [
+        9,
+        0,
+        19,
+        43,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 38,
+          "y": 15,
+          "z": 26
+        },
+        {
+          "x": 25,
+          "y": 14,
+          "z": 24
+        },
+        {
+          "x": 36,
+          "y": 13,
+          "z": 41
+        },
+        {
+          "x": 29,
+          "y": 13,
+          "z": 45
+        },
+        {
+          "x": 35,
+          "y": 13,
+          "z": 35
+        },
+        {
+          "x": 29,
+          "y": 14,
+          "z": 37
+        },
+        {
+          "x": 19,
+          "y": 18,
+          "z": 30
+        },
+        {
+          "x": 21,
+          "y": 14,
+          "z": 49
+        },
+        {
+          "x": 31,
+          "y": 15,
+          "z": 23
+        },
+        {
+          "x": 17,
+          "y": 14,
+          "z": 40
+        },
+        {
+          "x": 33,
+          "y": 14,
+          "z": 30
+        },
+        {
+          "x": 24,
+          "y": 15,
+          "z": 31
+        }
+      ]
+    },
+    "meditation": {
+      "center": [
+        24,
+        12,
+        104
+      ],
+      "aabb": [
+        11,
+        0,
+        91,
+        37,
+        90,
+        117
+      ],
+      "seat_points": [
+        {
+          "x": 13,
+          "y": 13,
+          "z": 105
+        },
+        {
+          "x": 19,
+          "y": 13,
+          "z": 105
+        },
+        {
+          "x": 13,
+          "y": 13,
+          "z": 107
+        },
+        {
+          "x": 19,
+          "y": 13,
+          "z": 107
+        },
+        {
+          "x": 14,
+          "y": 13,
+          "z": 109
+        },
+        {
+          "x": 18,
+          "y": 13,
+          "z": 109
+        },
+        {
+          "x": 12,
+          "y": 13,
+          "z": 109
+        },
+        {
+          "x": 20,
+          "y": 13,
+          "z": 109
+        }
+      ]
+    }
+  },
+  "recommended_spawner_config": {
+    "mob_area_1": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "mob_area_2": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "boss_arena": {
+      "leash_range": 17,
+      "follow_range": 20,
+      "activation_range": 32
+    }
+  },
+  "v2_audit": {
+    "six_axes": {
+      "terrain_archetype": "primeval_canopy_basin_buttress_ancient_trees",
+      "boss_arena_form": "overgrown_stepped_pyramidal_beast_altar",
+      "arch_substyle": "ancient_shu_sanxingdui_megalithic_bronze",
+      "signature_landmark": "vine_wrapped_36m_primeval_beast_altar",
+      "dominant_hue_family": "deep_viridian_jungle_molten_amber_bronze",
+      "sky_time_of_day": "humid_golden_hour_amber_jungle_sunset"
+    },
+    "surface_blocks": [
+      "minecraft:chiseled_resin_bricks",
+      "minecraft:chiseled_stone_bricks",
+      "minecraft:cracked_stone_bricks",
+      "minecraft:green_terracotta",
+      "minecraft:mangrove_planks",
+      "minecraft:mossy_stone_bricks",
+      "minecraft:mud",
+      "minecraft:mud_bricks",
+      "minecraft:muddy_mangrove_roots",
+      "minecraft:resin_bricks"
+    ],
+    "building_footprints": [
+      {
+        "archetype": "sanxingdui_bronze_gateway",
+        "cx": 64,
+        "cz": 57,
+        "rx": 5,
+        "rz": 2,
+        "floor_y": 12,
+        "eave_y": 19
+      },
+      {
+        "archetype": "jungle_shaman_meditation",
+        "cx": 16,
+        "cz": 106,
+        "rx": 4,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "megalithic_beast_hall",
+        "cx": 104,
+        "cz": 114,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "resin_gathering_lodge",
+        "cx": 36,
+        "cz": 62,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 11,
+        "eave_y": 16
+      },
+      {
+        "archetype": "bronze_totem_hall",
+        "cx": 86,
+        "cz": 70,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 10,
+        "eave_y": 15
+      },
+      {
+        "archetype": "canopy_spirit_shrine",
+        "cx": 74,
+        "cz": 104,
+        "rx": 4,
+        "rz": 3,
+        "floor_y": 12,
+        "eave_y": 17
+      }
+    ],
+    "prop_count": 370,
+    "walk_bfs": {
+      "boss_arena": {
+        "gate_xyz": [
+          64,
+          15,
+          41
+        ],
+        "from_plaza_exit": 22.0,
+        "from_player_spawn": 31.0,
+        "plaza_limit": 26,
+        "spawn_limit": 34
+      },
+      "mob_area_1": {
+        "gate_xyz": [
+          87,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "mob_area_2": {
+        "gate_xyz": [
+          41,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "meditation": {
+        "gate_xyz": [
+          40,
+          12,
+          90
+        ],
+        "from_plaza_exit": 18.14,
+        "from_player_spawn": 31.46,
+        "plaza_limit": 22,
+        "spawn_limit": 34
+      }
+    },
+    "color_metrics": {
+      "dominant_pct": 77.34,
+      "secondary_pct": 20.59,
+      "accent_pct": 2.08,
+      "concrete_wool_glazed_pct": 0.0
+    }
+  }
+}
