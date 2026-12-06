@@ -71,6 +71,15 @@
       border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
       font-size: 14px; min-width: 220px; background: #FAFAFB; color: var(--text);
     }
+    .section-block { margin-bottom: 28px; }
+    .section-block.is-hidden { display: none; }
+    .section-head {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; margin-bottom: 16px;
+    }
+    .section-head h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.01em; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card-meta { color: var(--muted); font-size: 13px; margin-top: -4px; }
     .map-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(540px, 1fr)); gap: 20px; }
     .map-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
@@ -151,6 +160,7 @@
         <span class="brand-tag">Map Showcase</span>
       </a>
       <nav class="nav" aria-label="Primary navigation">
+        <a href="#cultivation-zones">Cultivation Zones</a>
         <a href="../omnistudio/">Models</a>
         <a href="../">OmniSMP Hub</a>
         <a href="https://discord.gg/Pk2ahrtgAG" target="_blank" rel="noopener">Discord</a>
@@ -167,11 +177,11 @@
     </section>
 
     <div class="filter-bar">
-      <div class="chips"><button type="button" class="chip is-active" data-mode="all">All <span class="chip-count">4</span></button><button type="button" class="chip" data-mode="prompt">Prompt <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="3d">3D Model <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="2d">2D Blueprint <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="image">Game / Photo <span class="chip-count">1</span></button></div>
+      <div class="chips"><button type="button" class="chip is-active" data-mode="all">All <span class="chip-count">9</span></button><button type="button" class="chip" data-mode="prompt">Prompt <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="3d">3D Model <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="2d">2D Blueprint <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="image">Game / Photo <span class="chip-count">1</span></button><button type="button" class="chip" data-mode="cultivation">Cultivation Zones <span class="chip-count">5</span></button></div>
       <input type="search" id="map-search" class="search-input" placeholder="Search maps..." autocomplete="off">
     </div>
 
-    <div class="map-grid" id="map-grid"><article class="map-card" data-mode="prompt" data-title="medieval harbor town">
+    <section class="section-block" id="flagship-maps"><div class="map-grid" id="map-grid"><article class="map-card" data-mode="prompt" data-title="medieval harbor town prompt">
   <div class="dual-stage">
     <div class="stage-pane">
       <span class="pane-tag">3D Render</span>
@@ -190,13 +200,14 @@
         <span class="pill">144x96x144</span>
       </div>
     </div>
+    
     <div class="card-actions">
       <a class="btn-dl" href="./downloads/medieval_harbor_town_medieval_harbor_town.schem?v=200_3efeb092" download>.schem</a><a class="btn-dl" href="./downloads/medieval_harbor_town_medieval_harbor_town.litematic?v=200_9666cef9" download>.litematic</a><a class="btn-dl" href="./downloads/medieval_harbor_town_medieval_harbor_town_world.zip?v=200_f9235fc9" download>World ZIP</a>
       
       <button type="button" class="btn-ghost js-open-lb" data-idx="0" data-tab="ingame">Inspect</button>
     </div>
   </div>
-</article><article class="map-card" data-mode="3d" data-title="medieval cathedral">
+</article><article class="map-card" data-mode="3d" data-title="medieval cathedral 3d model">
   <div class="dual-stage">
     <div class="stage-pane">
       <span class="pane-tag">3D Render</span>
@@ -215,13 +226,14 @@
         <span class="pill">85x91x99</span>
       </div>
     </div>
+    
     <div class="card-actions">
       <a class="btn-dl" href="./downloads/medieval_cathedral_3d_medieval_cathedral_3d.schem?v=200_5aa22d46" download>.schem</a><a class="btn-dl" href="./downloads/medieval_cathedral_3d_medieval_cathedral_3d.litematic?v=200_9267c729" download>.litematic</a><a class="btn-dl" href="./downloads/medieval_cathedral_3d_medieval_cathedral_3d_world.zip?v=200_2a6b873f" download>World ZIP</a>
       <button type="button" class="btn-ghost js-open-lb" data-idx="1" data-tab="ref">Input Ref</button>
       <button type="button" class="btn-ghost js-open-lb" data-idx="1" data-tab="ingame">Inspect</button>
     </div>
   </div>
-</article><article class="map-card" data-mode="2d" data-title="moated fortress keep">
+</article><article class="map-card" data-mode="2d" data-title="moated fortress keep 2d blueprint">
   <div class="dual-stage">
     <div class="stage-pane">
       <span class="pane-tag">3D Render</span>
@@ -240,13 +252,14 @@
         <span class="pill">128x80x128</span>
       </div>
     </div>
+    
     <div class="card-actions">
       <a class="btn-dl" href="./downloads/fortress_keep_2d_fortress_keep_2d.schem?v=200_8e289d26" download>.schem</a><a class="btn-dl" href="./downloads/fortress_keep_2d_fortress_keep_2d.litematic?v=200_1c1edffc" download>.litematic</a><a class="btn-dl" href="./downloads/fortress_keep_2d_fortress_keep_2d_world.zip?v=200_4b577275" download>World ZIP</a>
       <button type="button" class="btn-ghost js-open-lb" data-idx="2" data-tab="ref">Input Ref</button>
       <button type="button" class="btn-ghost js-open-lb" data-idx="2" data-tab="ingame">Inspect</button>
     </div>
   </div>
-</article><article class="map-card" data-mode="image" data-title="alpine lake castle">
+</article><article class="map-card" data-mode="image" data-title="alpine lake castle game / photo">
   <div class="dual-stage">
     <div class="stage-pane">
       <span class="pane-tag">3D Render</span>
@@ -265,13 +278,144 @@
         <span class="pill">128x80x128</span>
       </div>
     </div>
+    
     <div class="card-actions">
       <a class="btn-dl" href="./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.schem?v=200_c0773f8d" download>.schem</a><a class="btn-dl" href="./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.litematic?v=200_866644b5" download>.litematic</a><a class="btn-dl" href="./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo_world.zip?v=200_7edf1539" download>World ZIP</a>
       <button type="button" class="btn-ghost js-open-lb" data-idx="3" data-tab="ref">Input Ref</button>
       <button type="button" class="btn-ghost js-open-lb" data-idx="3" data-tab="ingame">Inspect</button>
     </div>
   </div>
-</article></div>
+</article></div></section><section class="section-block" id="cultivation-zones"><div class="section-head"><h2>Cultivation Zones</h2><p>Five 160x91x160 Minecraft 26.3 xianxia mob-farming zones with 3D renders, live in-game GIFs, and zone_layout.json metadata.</p></div><div class="map-grid" id="cultivation-grid"><article class="map-card" data-mode="cultivation" data-title="azure cloud peak qi refining jade green, white, pale sky blue cultivation zones">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="4" data-tab="render3d" src="./media/azure_cloud_peak/azure_cloud_peak_3d.png?v=200_f2d2326f" alt="Azure Cloud Peak 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="4" data-tab="ingame" src="./media/azure_cloud_peak/azure_cloud_peak_ingame.gif?v=200_1a0fb893" alt="Azure Cloud Peak In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Azure Cloud Peak</h2>
+      <div class="pills">
+        <span class="pill pill-dark">Qi Refining</span>
+        <span class="pill">160x91x160</span>
+      </div>
+    </div>
+    <div class="card-meta">Palette: Jade green, white, pale sky blue</div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/azure_cloud_peak_azure_cloud_peak.schem?v=200_f42d01bb" download>.schem</a><a class="btn-dl" href="./downloads/azure_cloud_peak_azure_cloud_peak.litematic?v=200_e9bf7295" download>.litematic</a><a class="btn-dl" href="./downloads/azure_cloud_peak_azure_cloud_peak_world.zip?v=200_a58938ba" download>World ZIP</a><a class="btn-dl" href="./downloads/azure_cloud_peak_zone_layout.json?v=200_2b620757" download>zone_layout.json</a>
+      
+      <button type="button" class="btn-ghost js-open-lb" data-idx="4" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article><article class="map-card" data-mode="cultivation" data-title="crimson flame mountain foundation establishment vermilion, orange, charcoal black cultivation zones">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="5" data-tab="render3d" src="./media/crimson_flame_mountain/crimson_flame_mountain_3d.png?v=200_454fdf48" alt="Crimson Flame Mountain 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="5" data-tab="ingame" src="./media/crimson_flame_mountain/crimson_flame_mountain_ingame.gif?v=200_49ac5512" alt="Crimson Flame Mountain In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Crimson Flame Mountain</h2>
+      <div class="pills">
+        <span class="pill pill-dark">Foundation Establishment</span>
+        <span class="pill">160x91x160</span>
+      </div>
+    </div>
+    <div class="card-meta">Palette: Vermilion, orange, charcoal black</div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/crimson_flame_mountain_crimson_flame_mountain.schem?v=200_2f516365" download>.schem</a><a class="btn-dl" href="./downloads/crimson_flame_mountain_crimson_flame_mountain.litematic?v=200_529d1413" download>.litematic</a><a class="btn-dl" href="./downloads/crimson_flame_mountain_crimson_flame_mountain_world.zip?v=200_937f3cb1" download>World ZIP</a><a class="btn-dl" href="./downloads/crimson_flame_mountain_zone_layout.json?v=200_49c33523" download>zone_layout.json</a>
+      
+      <button type="button" class="btn-ghost js-open-lb" data-idx="5" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article><article class="map-card" data-mode="cultivation" data-title="frost lotus palace golden core ice blue, white, silver cultivation zones">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="6" data-tab="render3d" src="./media/frost_lotus_palace/frost_lotus_palace_3d.png?v=200_4e6ad46d" alt="Frost Lotus Palace 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="6" data-tab="ingame" src="./media/frost_lotus_palace/frost_lotus_palace_ingame.gif?v=200_9c7cf93d" alt="Frost Lotus Palace In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Frost Lotus Palace</h2>
+      <div class="pills">
+        <span class="pill pill-dark">Golden Core</span>
+        <span class="pill">160x91x160</span>
+      </div>
+    </div>
+    <div class="card-meta">Palette: Ice blue, white, silver</div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/frost_lotus_palace_frost_lotus_palace.schem?v=200_fe93bc87" download>.schem</a><a class="btn-dl" href="./downloads/frost_lotus_palace_frost_lotus_palace.litematic?v=200_bc3caf20" download>.litematic</a><a class="btn-dl" href="./downloads/frost_lotus_palace_frost_lotus_palace_world.zip?v=200_da0b8c25" download>World ZIP</a><a class="btn-dl" href="./downloads/frost_lotus_palace_zone_layout.json?v=200_0deada94" download>zone_layout.json</a>
+      
+      <button type="button" class="btn-ghost js-open-lb" data-idx="6" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article><article class="map-card" data-mode="cultivation" data-title="netherworld ghost valley nascent soul violet, black, soul cyan cultivation zones">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="7" data-tab="render3d" src="./media/netherworld_ghost_valley/netherworld_ghost_valley_3d.png?v=200_85c457b5" alt="Netherworld Ghost Valley 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="7" data-tab="ingame" src="./media/netherworld_ghost_valley/netherworld_ghost_valley_ingame.gif?v=200_4e5fe5b9" alt="Netherworld Ghost Valley In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Netherworld Ghost Valley</h2>
+      <div class="pills">
+        <span class="pill pill-dark">Nascent Soul</span>
+        <span class="pill">160x91x160</span>
+      </div>
+    </div>
+    <div class="card-meta">Palette: Violet, black, soul cyan</div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/netherworld_ghost_valley_netherworld_ghost_valley.schem?v=200_badc40ef" download>.schem</a><a class="btn-dl" href="./downloads/netherworld_ghost_valley_netherworld_ghost_valley.litematic?v=200_dac1f549" download>.litematic</a><a class="btn-dl" href="./downloads/netherworld_ghost_valley_netherworld_ghost_valley_world.zip?v=200_0fa61970" download>World ZIP</a><a class="btn-dl" href="./downloads/netherworld_ghost_valley_zone_layout.json?v=200_7fb64b9a" download>zone_layout.json</a>
+      
+      <button type="button" class="btn-ghost js-open-lb" data-idx="7" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article><article class="map-card" data-mode="cultivation" data-title="golden heavenly court deity transformation gold, ivory white, cloud blue cultivation zones">
+  <div class="dual-stage">
+    <div class="stage-pane">
+      <span class="pane-tag">3D Render</span>
+      <img class="stage-img js-open-lb" data-idx="8" data-tab="render3d" src="./media/golden_heavenly_court/golden_heavenly_court_3d.png?v=200_8abfc0cd" alt="Golden Heavenly Court 3D Render" loading="lazy">
+    </div>
+    <div class="stage-pane">
+      <span class="pane-tag pane-tag-live">In-Game GIF</span>
+      <img class="stage-img js-open-lb" data-idx="8" data-tab="ingame" src="./media/golden_heavenly_court/golden_heavenly_court_ingame.gif?v=200_0c795680" alt="Golden Heavenly Court In-Game Recording" loading="lazy">
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="card-head">
+      <h2 class="card-title">Golden Heavenly Court</h2>
+      <div class="pills">
+        <span class="pill pill-dark">Deity Transformation</span>
+        <span class="pill">160x91x160</span>
+      </div>
+    </div>
+    <div class="card-meta">Palette: Gold, ivory white, cloud blue</div>
+    <div class="card-actions">
+      <a class="btn-dl" href="./downloads/golden_heavenly_court_golden_heavenly_court.schem?v=200_1639ff18" download>.schem</a><a class="btn-dl" href="./downloads/golden_heavenly_court_golden_heavenly_court.litematic?v=200_fd0cc870" download>.litematic</a><a class="btn-dl" href="./downloads/golden_heavenly_court_golden_heavenly_court_world.zip?v=200_32b4fb81" download>World ZIP</a><a class="btn-dl" href="./downloads/golden_heavenly_court_zone_layout.json?v=200_7227e8eb" download>zone_layout.json</a>
+      
+      <button type="button" class="btn-ghost js-open-lb" data-idx="8" data-tab="ingame">Inspect</button>
+    </div>
+  </div>
+</article></div></section>
   </main>
 
   <footer>
@@ -292,10 +436,11 @@
 
   <script>
     (function () {
-      var MAPS = [{"map_id": "medieval_harbor_town", "title": "Medieval Harbor Town", "mode": "prompt", "mode_label": "Prompt", "dimensions": "144x96x144", "mc_version": "Minecraft 26.3", "render_3d": "./media/medieval_harbor_town/medieval_harbor_town_3d.png?v=200_536dac2a", "ingame_gif": "./media/medieval_harbor_town/medieval_harbor_town_ingame.gif?v=200_f9bc4906", "input_ref": "", "gif_frames": 58, "downloads": [{"label": ".schem", "href": "./downloads/medieval_harbor_town_medieval_harbor_town.schem?v=200_3efeb092"}, {"label": ".litematic", "href": "./downloads/medieval_harbor_town_medieval_harbor_town.litematic?v=200_9666cef9"}, {"label": "World ZIP", "href": "./downloads/medieval_harbor_town_medieval_harbor_town_world.zip?v=200_f9235fc9"}]}, {"map_id": "medieval_cathedral_3d", "title": "Medieval Cathedral", "mode": "3d", "mode_label": "3D Model", "dimensions": "85x91x99", "mc_version": "Minecraft 26.3", "render_3d": "./media/medieval_cathedral_3d/medieval_cathedral_3d_3d.png?v=200_4a2ad926", "ingame_gif": "./media/medieval_cathedral_3d/medieval_cathedral_3d_ingame.gif?v=200_873de293", "input_ref": "./media/medieval_cathedral_3d/medieval_cathedral_3d_input.png?v=200_59cd9199", "gif_frames": 72, "downloads": [{"label": ".schem", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d.schem?v=200_5aa22d46"}, {"label": ".litematic", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d.litematic?v=200_9267c729"}, {"label": "World ZIP", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d_world.zip?v=200_2a6b873f"}]}, {"map_id": "fortress_keep_2d", "title": "Moated Fortress Keep", "mode": "2d", "mode_label": "2D Blueprint", "dimensions": "128x80x128", "mc_version": "Minecraft 26.3", "render_3d": "./media/fortress_keep_2d/fortress_keep_2d_3d.png?v=200_abb939fe", "ingame_gif": "./media/fortress_keep_2d/fortress_keep_2d_ingame.gif?v=200_03121bb8", "input_ref": "./media/fortress_keep_2d/fortress_keep_2d_input.png?v=200_75fee30a", "gif_frames": 67, "downloads": [{"label": ".schem", "href": "./downloads/fortress_keep_2d_fortress_keep_2d.schem?v=200_8e289d26"}, {"label": ".litematic", "href": "./downloads/fortress_keep_2d_fortress_keep_2d.litematic?v=200_1c1edffc"}, {"label": "World ZIP", "href": "./downloads/fortress_keep_2d_fortress_keep_2d_world.zip?v=200_4b577275"}]}, {"map_id": "alpine_lake_castle_photo", "title": "Alpine Lake Castle", "mode": "image", "mode_label": "Game / Photo", "dimensions": "128x80x128", "mc_version": "Minecraft 26.3", "render_3d": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_3d.png?v=200_b6735d50", "ingame_gif": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_ingame.gif?v=200_801ac5fc", "input_ref": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_input.jpg?v=200_578c0257", "gif_frames": 63, "downloads": [{"label": ".schem", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.schem?v=200_c0773f8d"}, {"label": ".litematic", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.litematic?v=200_866644b5"}, {"label": "World ZIP", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo_world.zip?v=200_7edf1539"}]}];
+      var MAPS = [{"map_id": "medieval_harbor_town", "section": "flagship", "title": "Medieval Harbor Town", "mode": "prompt", "mode_label": "Prompt", "tier": "", "color_theme": "", "dimensions": "144x96x144", "mc_version": "Minecraft 26.3", "render_3d": "./media/medieval_harbor_town/medieval_harbor_town_3d.png?v=200_536dac2a", "ingame_gif": "./media/medieval_harbor_town/medieval_harbor_town_ingame.gif?v=200_f9bc4906", "input_ref": "", "gif_frames": 58, "downloads": [{"label": ".schem", "href": "./downloads/medieval_harbor_town_medieval_harbor_town.schem?v=200_3efeb092"}, {"label": ".litematic", "href": "./downloads/medieval_harbor_town_medieval_harbor_town.litematic?v=200_9666cef9"}, {"label": "World ZIP", "href": "./downloads/medieval_harbor_town_medieval_harbor_town_world.zip?v=200_f9235fc9"}]}, {"map_id": "medieval_cathedral_3d", "section": "flagship", "title": "Medieval Cathedral", "mode": "3d", "mode_label": "3D Model", "tier": "", "color_theme": "", "dimensions": "85x91x99", "mc_version": "Minecraft 26.3", "render_3d": "./media/medieval_cathedral_3d/medieval_cathedral_3d_3d.png?v=200_4a2ad926", "ingame_gif": "./media/medieval_cathedral_3d/medieval_cathedral_3d_ingame.gif?v=200_873de293", "input_ref": "./media/medieval_cathedral_3d/medieval_cathedral_3d_input.png?v=200_59cd9199", "gif_frames": 72, "downloads": [{"label": ".schem", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d.schem?v=200_5aa22d46"}, {"label": ".litematic", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d.litematic?v=200_9267c729"}, {"label": "World ZIP", "href": "./downloads/medieval_cathedral_3d_medieval_cathedral_3d_world.zip?v=200_2a6b873f"}]}, {"map_id": "fortress_keep_2d", "section": "flagship", "title": "Moated Fortress Keep", "mode": "2d", "mode_label": "2D Blueprint", "tier": "", "color_theme": "", "dimensions": "128x80x128", "mc_version": "Minecraft 26.3", "render_3d": "./media/fortress_keep_2d/fortress_keep_2d_3d.png?v=200_abb939fe", "ingame_gif": "./media/fortress_keep_2d/fortress_keep_2d_ingame.gif?v=200_03121bb8", "input_ref": "./media/fortress_keep_2d/fortress_keep_2d_input.png?v=200_75fee30a", "gif_frames": 67, "downloads": [{"label": ".schem", "href": "./downloads/fortress_keep_2d_fortress_keep_2d.schem?v=200_8e289d26"}, {"label": ".litematic", "href": "./downloads/fortress_keep_2d_fortress_keep_2d.litematic?v=200_1c1edffc"}, {"label": "World ZIP", "href": "./downloads/fortress_keep_2d_fortress_keep_2d_world.zip?v=200_4b577275"}]}, {"map_id": "alpine_lake_castle_photo", "section": "flagship", "title": "Alpine Lake Castle", "mode": "image", "mode_label": "Game / Photo", "tier": "", "color_theme": "", "dimensions": "128x80x128", "mc_version": "Minecraft 26.3", "render_3d": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_3d.png?v=200_b6735d50", "ingame_gif": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_ingame.gif?v=200_801ac5fc", "input_ref": "./media/alpine_lake_castle_photo/alpine_lake_castle_photo_input.jpg?v=200_578c0257", "gif_frames": 63, "downloads": [{"label": ".schem", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.schem?v=200_c0773f8d"}, {"label": ".litematic", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo.litematic?v=200_866644b5"}, {"label": "World ZIP", "href": "./downloads/alpine_lake_castle_photo_alpine_lake_castle_photo_world.zip?v=200_7edf1539"}]}, {"map_id": "azure_cloud_peak", "section": "cultivation", "title": "Azure Cloud Peak", "mode": "cultivation", "mode_label": "Cultivation Zones", "tier": "Qi Refining", "color_theme": "Jade green, white, pale sky blue", "dimensions": "160x91x160", "mc_version": "Minecraft 26.3", "render_3d": "./media/azure_cloud_peak/azure_cloud_peak_3d.png?v=200_f2d2326f", "ingame_gif": "./media/azure_cloud_peak/azure_cloud_peak_ingame.gif?v=200_1a0fb893", "input_ref": "", "gif_frames": 68, "downloads": [{"label": ".schem", "href": "./downloads/azure_cloud_peak_azure_cloud_peak.schem?v=200_f42d01bb"}, {"label": ".litematic", "href": "./downloads/azure_cloud_peak_azure_cloud_peak.litematic?v=200_e9bf7295"}, {"label": "World ZIP", "href": "./downloads/azure_cloud_peak_azure_cloud_peak_world.zip?v=200_a58938ba"}, {"label": "zone_layout.json", "href": "./downloads/azure_cloud_peak_zone_layout.json?v=200_2b620757"}]}, {"map_id": "crimson_flame_mountain", "section": "cultivation", "title": "Crimson Flame Mountain", "mode": "cultivation", "mode_label": "Cultivation Zones", "tier": "Foundation Establishment", "color_theme": "Vermilion, orange, charcoal black", "dimensions": "160x91x160", "mc_version": "Minecraft 26.3", "render_3d": "./media/crimson_flame_mountain/crimson_flame_mountain_3d.png?v=200_454fdf48", "ingame_gif": "./media/crimson_flame_mountain/crimson_flame_mountain_ingame.gif?v=200_49ac5512", "input_ref": "", "gif_frames": 68, "downloads": [{"label": ".schem", "href": "./downloads/crimson_flame_mountain_crimson_flame_mountain.schem?v=200_2f516365"}, {"label": ".litematic", "href": "./downloads/crimson_flame_mountain_crimson_flame_mountain.litematic?v=200_529d1413"}, {"label": "World ZIP", "href": "./downloads/crimson_flame_mountain_crimson_flame_mountain_world.zip?v=200_937f3cb1"}, {"label": "zone_layout.json", "href": "./downloads/crimson_flame_mountain_zone_layout.json?v=200_49c33523"}]}, {"map_id": "frost_lotus_palace", "section": "cultivation", "title": "Frost Lotus Palace", "mode": "cultivation", "mode_label": "Cultivation Zones", "tier": "Golden Core", "color_theme": "Ice blue, white, silver", "dimensions": "160x91x160", "mc_version": "Minecraft 26.3", "render_3d": "./media/frost_lotus_palace/frost_lotus_palace_3d.png?v=200_4e6ad46d", "ingame_gif": "./media/frost_lotus_palace/frost_lotus_palace_ingame.gif?v=200_9c7cf93d", "input_ref": "", "gif_frames": 68, "downloads": [{"label": ".schem", "href": "./downloads/frost_lotus_palace_frost_lotus_palace.schem?v=200_fe93bc87"}, {"label": ".litematic", "href": "./downloads/frost_lotus_palace_frost_lotus_palace.litematic?v=200_bc3caf20"}, {"label": "World ZIP", "href": "./downloads/frost_lotus_palace_frost_lotus_palace_world.zip?v=200_da0b8c25"}, {"label": "zone_layout.json", "href": "./downloads/frost_lotus_palace_zone_layout.json?v=200_0deada94"}]}, {"map_id": "netherworld_ghost_valley", "section": "cultivation", "title": "Netherworld Ghost Valley", "mode": "cultivation", "mode_label": "Cultivation Zones", "tier": "Nascent Soul", "color_theme": "Violet, black, soul cyan", "dimensions": "160x91x160", "mc_version": "Minecraft 26.3", "render_3d": "./media/netherworld_ghost_valley/netherworld_ghost_valley_3d.png?v=200_85c457b5", "ingame_gif": "./media/netherworld_ghost_valley/netherworld_ghost_valley_ingame.gif?v=200_4e5fe5b9", "input_ref": "", "gif_frames": 68, "downloads": [{"label": ".schem", "href": "./downloads/netherworld_ghost_valley_netherworld_ghost_valley.schem?v=200_badc40ef"}, {"label": ".litematic", "href": "./downloads/netherworld_ghost_valley_netherworld_ghost_valley.litematic?v=200_dac1f549"}, {"label": "World ZIP", "href": "./downloads/netherworld_ghost_valley_netherworld_ghost_valley_world.zip?v=200_0fa61970"}, {"label": "zone_layout.json", "href": "./downloads/netherworld_ghost_valley_zone_layout.json?v=200_7fb64b9a"}]}, {"map_id": "golden_heavenly_court", "section": "cultivation", "title": "Golden Heavenly Court", "mode": "cultivation", "mode_label": "Cultivation Zones", "tier": "Deity Transformation", "color_theme": "Gold, ivory white, cloud blue", "dimensions": "160x91x160", "mc_version": "Minecraft 26.3", "render_3d": "./media/golden_heavenly_court/golden_heavenly_court_3d.png?v=200_8abfc0cd", "ingame_gif": "./media/golden_heavenly_court/golden_heavenly_court_ingame.gif?v=200_0c795680", "input_ref": "", "gif_frames": 68, "downloads": [{"label": ".schem", "href": "./downloads/golden_heavenly_court_golden_heavenly_court.schem?v=200_1639ff18"}, {"label": ".litematic", "href": "./downloads/golden_heavenly_court_golden_heavenly_court.litematic?v=200_fd0cc870"}, {"label": "World ZIP", "href": "./downloads/golden_heavenly_court_golden_heavenly_court_world.zip?v=200_32b4fb81"}, {"label": "zone_layout.json", "href": "./downloads/golden_heavenly_court_zone_layout.json?v=200_7227e8eb"}]}];
       var activeMode = "all";
       var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
       var cards = Array.prototype.slice.call(document.querySelectorAll(".map-card"));
+      var sections = Array.prototype.slice.call(document.querySelectorAll(".section-block"));
       var search = document.getElementById("map-search");
 
       function applyFilter() {
@@ -304,6 +449,10 @@
           var okMode = activeMode === "all" || card.getAttribute("data-mode") === activeMode;
           var okText = !q || (card.getAttribute("data-title") || "").indexOf(q) !== -1;
           card.classList.toggle("is-hidden", !(okMode && okText));
+        });
+        sections.forEach(function (sec) {
+          var visible = sec.querySelectorAll(".map-card:not(.is-hidden)").length;
+          sec.classList.toggle("is-hidden", visible === 0);
         });
       }
 
