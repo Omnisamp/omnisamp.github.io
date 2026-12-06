@@ -1,0 +1,418 @@
+{
+  "zone_id": "karst_stone_forest",
+  "display_name": "Karst Stone Forest",
+  "realm_tier": "Foundation Establishment",
+  "color_theme": "cool limestone slate, pale poplar, river blue",
+  "size": [
+    128,
+    91,
+    128
+  ],
+  "world_origin": [
+    0,
+    60,
+    0
+  ],
+  "data_version": 5023,
+  "player_spawn": {
+    "x": 64,
+    "y": 13,
+    "z": 72,
+    "yaw": 180.0
+  },
+  "regions": {
+    "spawn_safe": {
+      "center": [
+        64,
+        12,
+        72
+      ],
+      "aabb": [
+        53,
+        0,
+        63,
+        75,
+        90,
+        81
+      ]
+    },
+    "boss_arena": {
+      "center": [
+        64,
+        15,
+        24
+      ],
+      "radius": 17,
+      "spawn_points": [
+        {
+          "x": 64,
+          "y": 16,
+          "z": 24
+        }
+      ]
+    },
+    "mob_area_1": {
+      "center": [
+        102,
+        13,
+        36
+      ],
+      "aabb": [
+        85,
+        0,
+        19,
+        119,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 109,
+          "y": 15,
+          "z": 45
+        },
+        {
+          "x": 98,
+          "y": 14,
+          "z": 26
+        },
+        {
+          "x": 102,
+          "y": 15,
+          "z": 40
+        },
+        {
+          "x": 102,
+          "y": 14,
+          "z": 47
+        },
+        {
+          "x": 112,
+          "y": 13,
+          "z": 34
+        },
+        {
+          "x": 108,
+          "y": 20,
+          "z": 29
+        },
+        {
+          "x": 94,
+          "y": 15,
+          "z": 33
+        },
+        {
+          "x": 106,
+          "y": 15,
+          "z": 24
+        },
+        {
+          "x": 96,
+          "y": 14,
+          "z": 45
+        },
+        {
+          "x": 107,
+          "y": 15,
+          "z": 40
+        },
+        {
+          "x": 113,
+          "y": 14,
+          "z": 29
+        },
+        {
+          "x": 97,
+          "y": 15,
+          "z": 37
+        }
+      ]
+    },
+    "mob_area_2": {
+      "center": [
+        26,
+        13,
+        36
+      ],
+      "aabb": [
+        9,
+        0,
+        19,
+        43,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 13,
+          "y": 14,
+          "z": 40
+        },
+        {
+          "x": 26,
+          "y": 15,
+          "z": 28
+        },
+        {
+          "x": 35,
+          "y": 14,
+          "z": 31
+        },
+        {
+          "x": 14,
+          "y": 14,
+          "z": 32
+        },
+        {
+          "x": 31,
+          "y": 13,
+          "z": 40
+        },
+        {
+          "x": 30,
+          "y": 14,
+          "z": 32
+        },
+        {
+          "x": 33,
+          "y": 13,
+          "z": 45
+        },
+        {
+          "x": 21,
+          "y": 15,
+          "z": 33
+        },
+        {
+          "x": 38,
+          "y": 13,
+          "z": 42
+        },
+        {
+          "x": 24,
+          "y": 13,
+          "z": 42
+        },
+        {
+          "x": 18,
+          "y": 14,
+          "z": 42
+        },
+        {
+          "x": 31,
+          "y": 15,
+          "z": 23
+        }
+      ]
+    },
+    "meditation": {
+      "center": [
+        24,
+        12,
+        104
+      ],
+      "aabb": [
+        11,
+        0,
+        91,
+        37,
+        90,
+        117
+      ],
+      "seat_points": [
+        {
+          "x": 29,
+          "y": 13,
+          "z": 109
+        },
+        {
+          "x": 35,
+          "y": 13,
+          "z": 109
+        },
+        {
+          "x": 29,
+          "y": 13,
+          "z": 111
+        },
+        {
+          "x": 35,
+          "y": 13,
+          "z": 111
+        },
+        {
+          "x": 30,
+          "y": 13,
+          "z": 113
+        },
+        {
+          "x": 34,
+          "y": 13,
+          "z": 113
+        },
+        {
+          "x": 28,
+          "y": 13,
+          "z": 113
+        },
+        {
+          "x": 36,
+          "y": 13,
+          "z": 113
+        }
+      ]
+    }
+  },
+  "recommended_spawner_config": {
+    "mob_area_1": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "mob_area_2": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "boss_arena": {
+      "leash_range": 17,
+      "follow_range": 20,
+      "activation_range": 32
+    }
+  },
+  "v2_audit": {
+    "six_axes": {
+      "terrain_archetype": "towering_vertical_fluted_limestone_karst_pillars",
+      "boss_arena_form": "river_girt_hexagonal_limestone_pier_platform",
+      "arch_substyle": "guangxi_dong_fengyuqiao_bridge_and_gulou_tower",
+      "signature_landmark": "five_needle_karst_crown_and_bamboo_raft_dock",
+      "dominant_hue_family": "cool_limestone_gray_river_blue_slate",
+      "sky_time_of_day": "clear_late_afternoon_river_light"
+    },
+    "surface_blocks": [
+      "minecraft:andesite",
+      "minecraft:bamboo_planks",
+      "minecraft:clay",
+      "minecraft:cyan_terracotta",
+      "minecraft:pale_moss_block",
+      "minecraft:polished_andesite",
+      "minecraft:polished_tuff",
+      "minecraft:poplar_planks",
+      "minecraft:smooth_stone",
+      "minecraft:stone",
+      "minecraft:stone_bricks",
+      "minecraft:stripped_bamboo_block",
+      "minecraft:stripped_poplar_log",
+      "minecraft:tuff_bricks"
+    ],
+    "building_footprints": [
+      {
+        "archetype": "karst_stone_archway",
+        "cx": 64,
+        "cz": 55,
+        "rx": 4,
+        "rz": 2,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "karst_cleft_meditation",
+        "cx": 32,
+        "cz": 110,
+        "rx": 4,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "dong_gulou_drum_hall",
+        "cx": 96,
+        "cz": 108,
+        "rx": 6,
+        "rz": 4,
+        "floor_y": 13,
+        "eave_y": 19
+      },
+      {
+        "archetype": "fengyuqiao_bridge_pavilion",
+        "cx": 30,
+        "cz": 78,
+        "rx": 4,
+        "rz": 3,
+        "floor_y": 10,
+        "eave_y": 15
+      },
+      {
+        "archetype": "limestone_grotto_lodge",
+        "cx": 90,
+        "cz": 62,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 10,
+        "eave_y": 15
+      },
+      {
+        "archetype": "bamboo_raft_dock_pavilion",
+        "cx": 48,
+        "cz": 114,
+        "rx": 4,
+        "rz": 3,
+        "floor_y": 11,
+        "eave_y": 16
+      }
+    ],
+    "prop_count": 370,
+    "walk_bfs": {
+      "boss_arena": {
+        "gate_xyz": [
+          64,
+          15,
+          41
+        ],
+        "from_plaza_exit": 22.0,
+        "from_player_spawn": 31.0,
+        "plaza_limit": 26,
+        "spawn_limit": 34
+      },
+      "mob_area_1": {
+        "gate_xyz": [
+          87,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "mob_area_2": {
+        "gate_xyz": [
+          41,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "meditation": {
+        "gate_xyz": [
+          40,
+          12,
+          90
+        ],
+        "from_plaza_exit": 18.14,
+        "from_player_spawn": 31.46,
+        "plaza_limit": 22,
+        "spawn_limit": 34
+      }
+    },
+    "color_metrics": {
+      "dominant_pct": 79.54,
+      "secondary_pct": 18.14,
+      "accent_pct": 2.32,
+      "concrete_wool_glazed_pct": 0.0
+    }
+  }
+}

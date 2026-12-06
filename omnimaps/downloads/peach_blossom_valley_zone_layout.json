@@ -1,0 +1,470 @@
+{
+  "zone_id": "peach_blossom_valley",
+  "display_name": "Peach Blossom Valley",
+  "realm_tier": "Qi Refining",
+  "color_theme": "blossom pink, cream, warm wood",
+  "size": [
+    128,
+    91,
+    128
+  ],
+  "world_origin": [
+    0,
+    60,
+    0
+  ],
+  "data_version": 5023,
+  "player_spawn": {
+    "x": 64,
+    "y": 13,
+    "z": 72,
+    "yaw": 180.0
+  },
+  "regions": {
+    "spawn_safe": {
+      "center": [
+        64,
+        12,
+        72
+      ],
+      "aabb": [
+        53,
+        0,
+        63,
+        75,
+        90,
+        81
+      ]
+    },
+    "boss_arena": {
+      "center": [
+        64,
+        15,
+        24
+      ],
+      "radius": 17,
+      "spawn_points": [
+        {
+          "x": 64,
+          "y": 16,
+          "z": 24
+        }
+      ]
+    },
+    "mob_area_1": {
+      "center": [
+        102,
+        13,
+        36
+      ],
+      "aabb": [
+        85,
+        0,
+        19,
+        119,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 96,
+          "y": 15,
+          "z": 33
+        },
+        {
+          "x": 114,
+          "y": 14,
+          "z": 40
+        },
+        {
+          "x": 92,
+          "y": 15,
+          "z": 29
+        },
+        {
+          "x": 108,
+          "y": 15,
+          "z": 49
+        },
+        {
+          "x": 101,
+          "y": 15,
+          "z": 43
+        },
+        {
+          "x": 90,
+          "y": 12,
+          "z": 45
+        },
+        {
+          "x": 98,
+          "y": 15,
+          "z": 38
+        },
+        {
+          "x": 110,
+          "y": 15,
+          "z": 31
+        },
+        {
+          "x": 106,
+          "y": 15,
+          "z": 40
+        },
+        {
+          "x": 106,
+          "y": 15,
+          "z": 24
+        },
+        {
+          "x": 89,
+          "y": 13,
+          "z": 37
+        },
+        {
+          "x": 102,
+          "y": 13,
+          "z": 32
+        }
+      ]
+    },
+    "mob_area_2": {
+      "center": [
+        26,
+        13,
+        36
+      ],
+      "aabb": [
+        9,
+        0,
+        19,
+        43,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 31,
+          "y": 15,
+          "z": 26
+        },
+        {
+          "x": 23,
+          "y": 14,
+          "z": 26
+        },
+        {
+          "x": 26,
+          "y": 13,
+          "z": 47
+        },
+        {
+          "x": 37,
+          "y": 13,
+          "z": 45
+        },
+        {
+          "x": 16,
+          "y": 14,
+          "z": 41
+        },
+        {
+          "x": 33,
+          "y": 14,
+          "z": 31
+        },
+        {
+          "x": 34,
+          "y": 13,
+          "z": 41
+        },
+        {
+          "x": 23,
+          "y": 13,
+          "z": 41
+        },
+        {
+          "x": 26,
+          "y": 14,
+          "z": 22
+        },
+        {
+          "x": 29,
+          "y": 14,
+          "z": 42
+        },
+        {
+          "x": 25,
+          "y": 15,
+          "z": 32
+        },
+        {
+          "x": 39,
+          "y": 14,
+          "z": 39
+        }
+      ]
+    },
+    "meditation": {
+      "center": [
+        24,
+        12,
+        104
+      ],
+      "aabb": [
+        11,
+        0,
+        91,
+        37,
+        90,
+        117
+      ],
+      "seat_points": [
+        {
+          "x": 25,
+          "y": 13,
+          "z": 107
+        },
+        {
+          "x": 31,
+          "y": 13,
+          "z": 107
+        },
+        {
+          "x": 25,
+          "y": 13,
+          "z": 109
+        },
+        {
+          "x": 31,
+          "y": 13,
+          "z": 109
+        },
+        {
+          "x": 26,
+          "y": 13,
+          "z": 111
+        },
+        {
+          "x": 30,
+          "y": 13,
+          "z": 111
+        },
+        {
+          "x": 24,
+          "y": 13,
+          "z": 111
+        },
+        {
+          "x": 32,
+          "y": 13,
+          "z": 111
+        }
+      ]
+    }
+  },
+  "recommended_spawner_config": {
+    "mob_area_1": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "mob_area_2": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "boss_arena": {
+      "leash_range": 17,
+      "follow_range": 20,
+      "activation_range": 32
+    }
+  },
+  "v2_audit": {
+    "six_axes": {
+      "terrain_archetype": "sunken_spring_river_valley_meadows",
+      "boss_arena_form": "open_stage_under_giant_peach_tree",
+      "arch_substyle": "suzhou_jiangnan_riverside_village",
+      "signature_landmark": "giant_peach_tree_shrine_and_watermill",
+      "dominant_hue_family": "blossom_rose_pink_warm_cream",
+      "sky_time_of_day": "golden_hour_spring_morning"
+    },
+    "surface_blocks": [
+      "minecraft:birch_planks",
+      "minecraft:bricks",
+      "minecraft:calcite",
+      "minecraft:diorite",
+      "minecraft:grass_block",
+      "minecraft:lime_terracotta",
+      "minecraft:moss_block",
+      "minecraft:pale_oak_planks",
+      "minecraft:polished_diorite",
+      "minecraft:smooth_quartz",
+      "minecraft:spruce_planks",
+      "minecraft:white_terracotta"
+    ],
+    "building_footprints": [
+      {
+        "archetype": "market_stall",
+        "cx": 56,
+        "cz": 66,
+        "rx": 2,
+        "rz": 1,
+        "floor_y": 12,
+        "eave_y": 16
+      },
+      {
+        "archetype": "market_stall",
+        "cx": 72,
+        "cz": 66,
+        "rx": 2,
+        "rz": 1,
+        "floor_y": 12,
+        "eave_y": 16
+      },
+      {
+        "archetype": "market_stall",
+        "cx": 56,
+        "cz": 78,
+        "rx": 2,
+        "rz": 1,
+        "floor_y": 12,
+        "eave_y": 16
+      },
+      {
+        "archetype": "market_stall",
+        "cx": 72,
+        "cz": 78,
+        "rx": 2,
+        "rz": 1,
+        "floor_y": 12,
+        "eave_y": 16
+      },
+      {
+        "archetype": "village_farmhouse",
+        "cx": 42,
+        "cz": 62,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 17
+      },
+      {
+        "archetype": "village_farmhouse",
+        "cx": 56,
+        "cz": 104,
+        "rx": 6,
+        "rz": 4,
+        "floor_y": 10,
+        "eave_y": 15
+      },
+      {
+        "archetype": "village_farmhouse",
+        "cx": 82,
+        "cz": 106,
+        "rx": 6,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 17
+      },
+      {
+        "archetype": "village_farmhouse",
+        "cx": 18,
+        "cz": 74,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 11,
+        "eave_y": 16
+      },
+      {
+        "archetype": "village_timber_arch",
+        "cx": 64,
+        "cz": 56,
+        "rx": 4,
+        "rz": 2,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "water_mill",
+        "cx": 92,
+        "cz": 85,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 17
+      },
+      {
+        "archetype": "riverside_tea_pavilion",
+        "cx": 28,
+        "cz": 108,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "moongate_scholar_library",
+        "cx": 108,
+        "cz": 98,
+        "rx": 5,
+        "rz": 5,
+        "floor_y": 12,
+        "eave_y": 17
+      }
+    ],
+    "prop_count": 370,
+    "walk_bfs": {
+      "boss_arena": {
+        "gate_xyz": [
+          64,
+          15,
+          41
+        ],
+        "from_plaza_exit": 22.0,
+        "from_player_spawn": 31.0,
+        "plaza_limit": 26,
+        "spawn_limit": 34
+      },
+      "mob_area_1": {
+        "gate_xyz": [
+          87,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.7,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "mob_area_2": {
+        "gate_xyz": [
+          41,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.7,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "meditation": {
+        "gate_xyz": [
+          40,
+          12,
+          90
+        ],
+        "from_plaza_exit": 19.31,
+        "from_player_spawn": 32.63,
+        "plaza_limit": 22,
+        "spawn_limit": 34
+      }
+    },
+    "color_metrics": {
+      "dominant_pct": 69.4,
+      "secondary_pct": 26.47,
+      "accent_pct": 4.13,
+      "concrete_wool_glazed_pct": 0.0
+    }
+  }
+}

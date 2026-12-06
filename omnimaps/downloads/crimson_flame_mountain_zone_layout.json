@@ -2,11 +2,11 @@
   "zone_id": "crimson_flame_mountain",
   "display_name": "Crimson Flame Mountain",
   "realm_tier": "Foundation Establishment",
-  "color_theme": "vermilion, gold, obsidian charcoal",
+  "color_theme": "volcanic basalt, vermilion cinnabar, molten copper",
   "size": [
-    160,
+    128,
     91,
-    160
+    128
   ],
   "world_origin": [
     0,
@@ -15,285 +15,402 @@
   ],
   "data_version": 5023,
   "player_spawn": {
-    "x": 80,
+    "x": 64,
     "y": 13,
-    "z": 150,
+    "z": 72,
     "yaw": 180.0
   },
   "regions": {
     "spawn_safe": {
-      "min": [
-        65,
+      "center": [
+        64,
         12,
-        135
+        72
       ],
-      "max": [
-        95,
-        32,
-        157
+      "aabb": [
+        53,
+        0,
+        63,
+        75,
+        90,
+        81
       ]
     },
     "boss_arena": {
-      "min": [
-        56,
-        18,
-        10
-      ],
-      "max": [
-        104,
-        70,
-        58
-      ],
       "center": [
-        80,
-        18,
-        34
+        64,
+        15,
+        24
       ],
-      "radius": 24,
-      "entrance": [
-        80,
-        19,
-        58
-      ],
-      "boss_spawn": [
-        80,
-        21,
-        34
+      "radius": 17,
+      "spawn_points": [
+        {
+          "x": 64,
+          "y": 16,
+          "z": 24
+        }
       ]
     },
     "mob_area_1": {
-      "min": [
-        106,
-        14,
-        50
+      "center": [
+        102,
+        13,
+        36
       ],
-      "max": [
-        150,
-        34,
-        94
-      ],
-      "entrance": [
-        112,
-        15,
-        94
+      "aabb": [
+        85,
+        0,
+        19,
+        119,
+        90,
+        53
       ],
       "spawn_points": [
-        [
-          122,
-          15,
-          57
-        ],
-        [
-          114,
-          17,
-          60
-        ],
-        [
-          139,
-          17,
-          65
-        ],
-        [
-          120,
-          16,
-          67
-        ],
-        [
-          132,
-          16,
-          71
-        ],
-        [
-          114,
-          16,
-          73
-        ],
-        [
-          144,
-          17,
-          75
-        ],
-        [
-          119,
-          17,
-          78
-        ],
-        [
-          132,
-          15,
-          79
-        ],
-        [
-          139,
-          15,
-          81
-        ],
-        [
-          126,
-          16,
-          84
-        ],
-        [
-          119,
-          16,
-          85
-        ]
+        {
+          "x": 107,
+          "y": 14,
+          "z": 33
+        },
+        {
+          "x": 96,
+          "y": 15,
+          "z": 37
+        },
+        {
+          "x": 102,
+          "y": 15,
+          "z": 41
+        },
+        {
+          "x": 114,
+          "y": 13,
+          "z": 34
+        },
+        {
+          "x": 113,
+          "y": 15,
+          "z": 42
+        },
+        {
+          "x": 90,
+          "y": 15,
+          "z": 31
+        },
+        {
+          "x": 90,
+          "y": 12,
+          "z": 45
+        },
+        {
+          "x": 111,
+          "y": 14,
+          "z": 28
+        },
+        {
+          "x": 91,
+          "y": 13,
+          "z": 36
+        },
+        {
+          "x": 106,
+          "y": 15,
+          "z": 24
+        },
+        {
+          "x": 107,
+          "y": 14,
+          "z": 38
+        },
+        {
+          "x": 101,
+          "y": 14,
+          "z": 47
+        }
       ]
     },
     "mob_area_2": {
-      "min": [
-        10,
-        14,
-        50
+      "center": [
+        26,
+        13,
+        36
       ],
-      "max": [
-        54,
-        34,
-        94
-      ],
-      "entrance": [
-        48,
-        15,
-        94
+      "aabb": [
+        9,
+        0,
+        19,
+        43,
+        90,
+        53
       ],
       "spawn_points": [
-        [
-          44,
-          16,
-          60
-        ],
-        [
-          22,
-          15,
-          61
-        ],
-        [
-          37,
-          16,
-          63
-        ],
-        [
-          18,
-          15,
-          67
-        ],
-        [
-          28,
-          16,
-          69
-        ],
-        [
-          49,
-          16,
-          69
-        ],
-        [
-          18,
-          15,
-          75
-        ],
-        [
-          28,
-          16,
-          77
-        ],
-        [
-          42,
-          15,
-          79
-        ],
-        [
-          27,
-          16,
-          84
-        ],
-        [
-          17,
-          15,
-          85
-        ],
-        [
-          36,
-          17,
-          87
-        ]
+        {
+          "x": 38,
+          "y": 15,
+          "z": 26
+        },
+        {
+          "x": 25,
+          "y": 14,
+          "z": 24
+        },
+        {
+          "x": 36,
+          "y": 13,
+          "z": 41
+        },
+        {
+          "x": 29,
+          "y": 13,
+          "z": 45
+        },
+        {
+          "x": 35,
+          "y": 13,
+          "z": 35
+        },
+        {
+          "x": 29,
+          "y": 14,
+          "z": 37
+        },
+        {
+          "x": 19,
+          "y": 18,
+          "z": 30
+        },
+        {
+          "x": 21,
+          "y": 14,
+          "z": 49
+        },
+        {
+          "x": 31,
+          "y": 15,
+          "z": 23
+        },
+        {
+          "x": 17,
+          "y": 14,
+          "z": 40
+        },
+        {
+          "x": 33,
+          "y": 14,
+          "z": 30
+        },
+        {
+          "x": 24,
+          "y": 15,
+          "z": 31
+        }
       ]
     },
     "meditation": {
-      "min": [
-        10,
+      "center": [
+        24,
         12,
-        118
+        104
       ],
-      "max": [
-        48,
-        34,
-        154
+      "aabb": [
+        11,
+        0,
+        91,
+        37,
+        90,
+        117
       ],
-      "entrance": [
-        48,
-        13,
-        138
-      ],
-      "seats": [
-        [
-          33,
-          14,
-          136
-        ],
-        [
-          32,
-          14,
-          140
-        ],
-        [
-          28,
-          14,
-          141
-        ],
-        [
-          24,
-          14,
-          140
-        ],
-        [
-          23,
-          14,
-          136
-        ],
-        [
-          24,
-          14,
-          132
-        ],
-        [
-          28,
-          14,
-          131
-        ],
-        [
-          32,
-          14,
-          132
-        ]
+      "seat_points": [
+        {
+          "x": 23,
+          "y": 13,
+          "z": 97
+        },
+        {
+          "x": 29,
+          "y": 13,
+          "z": 97
+        },
+        {
+          "x": 23,
+          "y": 13,
+          "z": 99
+        },
+        {
+          "x": 29,
+          "y": 13,
+          "z": 99
+        },
+        {
+          "x": 24,
+          "y": 13,
+          "z": 101
+        },
+        {
+          "x": 28,
+          "y": 13,
+          "z": 101
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "z": 101
+        },
+        {
+          "x": 30,
+          "y": 13,
+          "z": 101
+        }
       ]
     }
   },
   "recommended_spawner_config": {
-    "boss_arena": {
-      "leash_range": 24,
-      "follow_range": 30,
-      "activation_range": 30
-    },
     "mob_area_1": {
-      "leash_range": 24,
+      "leash_range": 14,
       "follow_range": 16,
-      "activation_range": 26
+      "activation_range": 28
     },
     "mob_area_2": {
-      "leash_range": 24,
+      "leash_range": 14,
       "follow_range": 16,
-      "activation_range": 26
+      "activation_range": 28
+    },
+    "boss_arena": {
+      "leash_range": 17,
+      "follow_range": 20,
+      "activation_range": 32
+    }
+  },
+  "v2_audit": {
+    "six_axes": {
+      "terrain_archetype": "volcano_caldera_basalt_ridges",
+      "boss_arena_form": "sunken_magma_caldera_hearth",
+      "arch_substyle": "fortified_obsidian_alchemy_foundry",
+      "signature_landmark": "vermilion_bird_nest_caldera_spire",
+      "dominant_hue_family": "volcanic_black_vermilion_ember",
+      "sky_time_of_day": "volcanic_dusk"
+    },
+    "surface_blocks": [
+      "minecraft:basalt",
+      "minecraft:blackstone",
+      "minecraft:chiseled_polished_blackstone",
+      "minecraft:cinnabar",
+      "minecraft:cinnabar_bricks",
+      "minecraft:cracked_polished_blackstone_bricks",
+      "minecraft:polished_basalt",
+      "minecraft:polished_blackstone",
+      "minecraft:polished_blackstone_bricks",
+      "minecraft:polished_cinnabar",
+      "minecraft:smooth_basalt",
+      "minecraft:waxed_copper_block"
+    ],
+    "building_footprints": [
+      {
+        "archetype": "caldera_flame_gate",
+        "cx": 64,
+        "cz": 52,
+        "rx": 5,
+        "rz": 2,
+        "floor_y": 12,
+        "eave_y": 19
+      },
+      {
+        "archetype": "ember_meditation_crucible",
+        "cx": 26,
+        "cz": 98,
+        "rx": 5,
+        "rz": 5,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "bronze_alchemy_foundry",
+        "cx": 104,
+        "cz": 100,
+        "rx": 6,
+        "rz": 5,
+        "floor_y": 12,
+        "eave_y": 19
+      },
+      {
+        "archetype": "obsidian_armory",
+        "cx": 38,
+        "cz": 66,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 11,
+        "eave_y": 16
+      },
+      {
+        "archetype": "smelter_pavilion",
+        "cx": 88,
+        "cz": 82,
+        "rx": 4,
+        "rz": 4,
+        "floor_y": 10,
+        "eave_y": 16
+      },
+      {
+        "archetype": "magma_overlook_bastion",
+        "cx": 58,
+        "cz": 114,
+        "rx": 5,
+        "rz": 3,
+        "floor_y": 12,
+        "eave_y": 17
+      }
+    ],
+    "prop_count": 370,
+    "walk_bfs": {
+      "boss_arena": {
+        "gate_xyz": [
+          64,
+          15,
+          41
+        ],
+        "from_plaza_exit": 24.49,
+        "from_player_spawn": 33.49,
+        "plaza_limit": 26,
+        "spawn_limit": 34
+      },
+      "mob_area_1": {
+        "gate_xyz": [
+          87,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "mob_area_2": {
+        "gate_xyz": [
+          41,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "meditation": {
+        "gate_xyz": [
+          40,
+          12,
+          90
+        ],
+        "from_plaza_exit": 18.14,
+        "from_player_spawn": 31.46,
+        "plaza_limit": 22,
+        "spawn_limit": 34
+      }
+    },
+    "color_metrics": {
+      "dominant_pct": 68.19,
+      "secondary_pct": 28.63,
+      "accent_pct": 3.18,
+      "concrete_wool_glazed_pct": 0.0
     }
   }
 }
