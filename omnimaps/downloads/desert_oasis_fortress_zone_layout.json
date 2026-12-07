@@ -294,12 +294,12 @@
       "minecraft:cut_sandstone",
       "minecraft:packed_mud",
       "minecraft:polished_granite",
+      "minecraft:sand",
       "minecraft:sandstone",
       "minecraft:smooth_sandstone",
       "minecraft:terracotta",
       "minecraft:waxed_exposed_cut_copper",
-      "minecraft:waxed_oxidized_cut_copper",
-      "minecraft:yellow_terracotta"
+      "minecraft:waxed_oxidized_cut_copper"
     ],
     "building_footprints": [
       {
@@ -432,9 +432,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 78.58,
-      "secondary_pct": 20.73,
-      "accent_pct": 0.68,
+      "dominant_pct": 77.47,
+      "secondary_pct": 21.81,
+      "accent_pct": 0.72,
       "concrete_wool_glazed_pct": 0.0
     }
   }

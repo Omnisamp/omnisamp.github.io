@@ -145,7 +145,7 @@
       "spawn_points": [
         {
           "x": 31,
-          "y": 17,
+          "y": 16,
           "z": 26
         },
         {
@@ -297,6 +297,7 @@
       "minecraft:pale_oak_planks",
       "minecraft:polished_diorite",
       "minecraft:prismarine_bricks",
+      "minecraft:snow_block",
       "minecraft:stripped_cherry_wood",
       "minecraft:stripped_pale_oak_wood",
       "minecraft:white_terracotta"
@@ -405,9 +406,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 68.4,
-      "secondary_pct": 25.97,
-      "accent_pct": 5.63,
+      "dominant_pct": 69.18,
+      "secondary_pct": 25.22,
+      "accent_pct": 5.6,
       "concrete_wool_glazed_pct": 0.0
     }
   }

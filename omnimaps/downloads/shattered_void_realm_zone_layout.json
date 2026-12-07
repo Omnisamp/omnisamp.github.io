@@ -291,11 +291,11 @@
     },
     "surface_blocks": [
       "minecraft:bone_block",
+      "minecraft:deepslate",
       "minecraft:deepslate_tiles",
       "minecraft:end_stone",
       "minecraft:end_stone_bricks",
       "minecraft:polished_blackstone_bricks",
-      "minecraft:polished_deepslate",
       "minecraft:purple_terracotta",
       "minecraft:purpur_block"
     ],
