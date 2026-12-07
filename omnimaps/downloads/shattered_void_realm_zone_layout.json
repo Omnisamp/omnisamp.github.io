@@ -221,44 +221,44 @@
       ],
       "seat_points": [
         {
-          "x": 19,
+          "x": 31,
           "y": 15,
-          "z": 109
+          "z": 95
         },
         {
-          "x": 25,
+          "x": 37,
           "y": 15,
-          "z": 109
+          "z": 95
         },
         {
-          "x": 19,
+          "x": 31,
           "y": 15,
-          "z": 111
+          "z": 97
         },
         {
-          "x": 25,
+          "x": 37,
           "y": 15,
-          "z": 111
+          "z": 97
         },
         {
-          "x": 20,
+          "x": 32,
           "y": 15,
-          "z": 113
+          "z": 99
         },
         {
-          "x": 24,
+          "x": 36,
           "y": 15,
-          "z": 113
+          "z": 99
         },
         {
-          "x": 18,
+          "x": 30,
           "y": 15,
-          "z": 113
+          "z": 99
         },
         {
-          "x": 26,
+          "x": 38,
           "y": 15,
-          "z": 113
+          "z": 99
         }
       ]
     }
@@ -311,8 +311,8 @@
       },
       {
         "archetype": "void_comprehension_meditation",
-        "cx": 22,
-        "cz": 110,
+        "cx": 34,
+        "cz": 96,
         "rx": 4,
         "rz": 4,
         "floor_y": 14,
@@ -347,12 +347,12 @@
       },
       {
         "archetype": "void_horizon_pavilion",
-        "cx": 68,
-        "cz": 106,
+        "cx": 50,
+        "cz": 113,
         "rx": 4,
         "rz": 3,
-        "floor_y": 10,
-        "eave_y": 15
+        "floor_y": 11,
+        "eave_y": 16
       }
     ],
     "prop_count": 370,
@@ -403,9 +403,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 94.87,
+      "dominant_pct": 94.9,
       "secondary_pct": 1.93,
-      "accent_pct": 3.2,
+      "accent_pct": 3.18,
       "concrete_wool_glazed_pct": 0.0
     }
   }

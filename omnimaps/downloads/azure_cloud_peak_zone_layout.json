@@ -292,7 +292,6 @@
     "surface_blocks": [
       "minecraft:calcite",
       "minecraft:dark_prismarine",
-      "minecraft:diorite",
       "minecraft:grass_block",
       "minecraft:green_terracotta",
       "minecraft:moss_block",
@@ -399,8 +398,8 @@
     },
     "color_metrics": {
       "dominant_pct": 84.45,
-      "secondary_pct": 15.12,
-      "accent_pct": 0.43,
+      "secondary_pct": 15.11,
+      "accent_pct": 0.44,
       "concrete_wool_glazed_pct": 0.0
     }
   }
