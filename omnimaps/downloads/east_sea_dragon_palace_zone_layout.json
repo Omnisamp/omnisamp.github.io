@@ -300,7 +300,6 @@
       "minecraft:prismarine_bricks",
       "minecraft:smooth_sandstone",
       "minecraft:warped_planks",
-      "minecraft:waxed_cut_copper",
       "minecraft:waxed_oxidized_cut_copper",
       "minecraft:waxed_weathered_cut_copper",
       "minecraft:white_terracotta"
@@ -409,9 +408,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 78.75,
-      "secondary_pct": 20.58,
-      "accent_pct": 0.67,
+      "dominant_pct": 79.64,
+      "secondary_pct": 18.93,
+      "accent_pct": 1.43,
       "concrete_wool_glazed_pct": 0.0
     }
   }

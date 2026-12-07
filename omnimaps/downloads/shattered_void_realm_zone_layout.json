@@ -122,7 +122,7 @@
           "z": 37
         },
         {
-          "x": 94,
+          "x": 95,
           "y": 16,
           "z": 46
         }
@@ -292,12 +292,12 @@
     "surface_blocks": [
       "minecraft:blackstone",
       "minecraft:bone_block",
-      "minecraft:crying_obsidian",
+      "minecraft:deepslate_tiles",
       "minecraft:end_stone",
       "minecraft:end_stone_bricks",
-      "minecraft:obsidian",
-      "minecraft:polished_blackstone",
       "minecraft:polished_blackstone_bricks",
+      "minecraft:polished_deepslate",
+      "minecraft:purple_terracotta",
       "minecraft:purpur_block"
     ],
     "building_footprints": [
@@ -404,9 +404,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 92.5,
-      "secondary_pct": 4.25,
-      "accent_pct": 3.24,
+      "dominant_pct": 94.95,
+      "secondary_pct": 1.85,
+      "accent_pct": 3.2,
       "concrete_wool_glazed_pct": 0.0
     }
   }

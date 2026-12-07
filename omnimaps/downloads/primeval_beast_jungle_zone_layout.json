@@ -290,7 +290,6 @@
       "sky_time_of_day": "humid_golden_hour_amber_jungle_sunset"
     },
     "surface_blocks": [
-      "minecraft:chiseled_resin_bricks",
       "minecraft:chiseled_stone_bricks",
       "minecraft:cracked_stone_bricks",
       "minecraft:green_terracotta",
@@ -299,7 +298,7 @@
       "minecraft:mud",
       "minecraft:mud_bricks",
       "minecraft:muddy_mangrove_roots",
-      "minecraft:resin_bricks"
+      "minecraft:waxed_oxidized_cut_copper"
     ],
     "building_footprints": [
       {
@@ -405,9 +404,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 70.9,
-      "secondary_pct": 28.75,
-      "accent_pct": 0.35,
+      "dominant_pct": 70.52,
+      "secondary_pct": 29.0,
+      "accent_pct": 0.48,
       "concrete_wool_glazed_pct": 0.0
     }
   }

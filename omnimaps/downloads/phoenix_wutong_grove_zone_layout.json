@@ -68,18 +68,18 @@
       "spawn_points": [
         {
           "x": 102,
-          "y": 16,
+          "y": 17,
           "z": 35
         },
         {
-          "x": 89,
-          "y": 15,
-          "z": 38
+          "x": 96,
+          "y": 17,
+          "z": 44
         },
         {
-          "x": 104,
-          "y": 18,
-          "z": 43
+          "x": 89,
+          "y": 16,
+          "z": 36
         },
         {
           "x": 91,
@@ -87,8 +87,8 @@
           "z": 45
         },
         {
-          "x": 96,
-          "y": 16,
+          "x": 111,
+          "y": 17,
           "z": 40
         },
         {
@@ -102,29 +102,29 @@
           "z": 30
         },
         {
-          "x": 107,
+          "x": 103,
           "y": 17,
-          "z": 49
+          "z": 42
         },
         {
-          "x": 110,
-          "y": 18,
-          "z": 44
+          "x": 108,
+          "y": 17,
+          "z": 48
         },
         {
           "x": 113,
-          "y": 15,
-          "z": 37
+          "y": 16,
+          "z": 45
         },
         {
-          "x": 106,
-          "y": 17,
-          "z": 24
+          "x": 103,
+          "y": 16,
+          "z": 47
         },
         {
-          "x": 99,
-          "y": 17,
-          "z": 44
+          "x": 95,
+          "y": 16,
+          "z": 39
         }
       ]
     },
@@ -159,29 +159,24 @@
           "z": 47
         },
         {
-          "x": 37,
-          "y": 15,
-          "z": 45
+          "x": 27,
+          "y": 16,
+          "z": 37
         },
         {
-          "x": 16,
-          "y": 16,
+          "x": 35,
+          "y": 15,
+          "z": 44
+        },
+        {
+          "x": 17,
+          "y": 15,
           "z": 41
         },
         {
-          "x": 33,
+          "x": 32,
           "y": 16,
           "z": 31
-        },
-        {
-          "x": 23,
-          "y": 16,
-          "z": 41
-        },
-        {
-          "x": 37,
-          "y": 15,
-          "z": 40
         },
         {
           "x": 26,
@@ -189,19 +184,24 @@
           "z": 22
         },
         {
-          "x": 30,
+          "x": 38,
+          "y": 16,
+          "z": 40
+        },
+        {
+          "x": 22,
           "y": 15,
           "z": 42
         },
         {
-          "x": 25,
+          "x": 24,
           "y": 17,
           "z": 32
         },
         {
-          "x": 15,
-          "y": 15,
-          "z": 30
+          "x": 12,
+          "y": 17,
+          "z": 40
         }
       ]
     },
@@ -291,17 +291,21 @@
     },
     "surface_blocks": [
       "minecraft:birch_planks",
+      "minecraft:brown_terracotta",
+      "minecraft:cut_sandstone",
       "minecraft:mangrove_planks",
       "minecraft:mud_bricks",
+      "minecraft:packed_mud",
       "minecraft:podzol",
       "minecraft:poplar_planks",
-      "minecraft:poplar_wood",
       "minecraft:red_nether_bricks",
-      "minecraft:resin_bricks",
       "minecraft:rooted_dirt",
+      "minecraft:smooth_sandstone",
+      "minecraft:stripped_oak_wood",
       "minecraft:stripped_poplar_log",
-      "minecraft:stripped_poplar_wood",
-      "minecraft:waxed_cut_copper"
+      "minecraft:terracotta",
+      "minecraft:waxed_cut_copper",
+      "minecraft:waxed_exposed_cut_copper"
     ],
     "building_footprints": [
       {
@@ -407,9 +411,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 74.01,
-      "secondary_pct": 25.66,
-      "accent_pct": 0.33,
+      "dominant_pct": 58.97,
+      "secondary_pct": 40.61,
+      "accent_pct": 0.42,
       "concrete_wool_glazed_pct": 0.0
     }
   }

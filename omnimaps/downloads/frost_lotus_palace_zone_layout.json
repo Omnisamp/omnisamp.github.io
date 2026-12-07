@@ -290,13 +290,13 @@
       "sky_time_of_day": "crisp_winter_noon_sun"
     },
     "surface_blocks": [
-      "minecraft:blue_ice",
       "minecraft:calcite",
       "minecraft:chiseled_tuff_bricks",
       "minecraft:diorite",
       "minecraft:packed_ice",
       "minecraft:polished_diorite",
       "minecraft:polished_tuff",
+      "minecraft:smooth_quartz",
       "minecraft:snow_block",
       "minecraft:stripped_warped_hyphae",
       "minecraft:tuff_bricks",
@@ -406,9 +406,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 84.29,
-      "secondary_pct": 12.69,
-      "accent_pct": 3.02,
+      "dominant_pct": 83.47,
+      "secondary_pct": 13.52,
+      "accent_pct": 3.01,
       "concrete_wool_glazed_pct": 0.0
     }
   }
