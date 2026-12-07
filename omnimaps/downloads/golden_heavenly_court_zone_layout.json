@@ -67,24 +67,39 @@
       ],
       "spawn_points": [
         {
-          "x": 107,
-          "y": 16,
-          "z": 33
-        },
-        {
-          "x": 95,
-          "y": 17,
-          "z": 37
-        },
-        {
-          "x": 101,
-          "y": 17,
-          "z": 41
-        },
-        {
-          "x": 114,
+          "x": 91,
           "y": 15,
-          "z": 34
+          "z": 43
+        },
+        {
+          "x": 102,
+          "y": 15,
+          "z": 32
+        },
+        {
+          "x": 111,
+          "y": 16,
+          "z": 35
+        },
+        {
+          "x": 108,
+          "y": 16,
+          "z": 31
+        },
+        {
+          "x": 112,
+          "y": 15,
+          "z": 48
+        },
+        {
+          "x": 96,
+          "y": 17,
+          "z": 44
+        },
+        {
+          "x": 104,
+          "y": 16,
+          "z": 25
         },
         {
           "x": 114,
@@ -92,39 +107,24 @@
           "z": 43
         },
         {
-          "x": 90,
+          "x": 94,
+          "y": 16,
+          "z": 26
+        },
+        {
+          "x": 109,
           "y": 17,
-          "z": 31
+          "z": 40
         },
         {
-          "x": 111,
+          "x": 104,
+          "y": 16,
+          "z": 37
+        },
+        {
+          "x": 94,
           "y": 17,
-          "z": 28
-        },
-        {
-          "x": 106,
-          "y": 17,
-          "z": 24
-        },
-        {
-          "x": 106,
-          "y": 17,
-          "z": 38
-        },
-        {
-          "x": 90,
-          "y": 15,
-          "z": 41
-        },
-        {
-          "x": 110,
-          "y": 17,
-          "z": 48
-        },
-        {
-          "x": 95,
-          "y": 18,
-          "z": 47
+          "z": 34
         }
       ]
     },
@@ -296,7 +296,6 @@
       "minecraft:polished_sulfur",
       "minecraft:quartz_bricks",
       "minecraft:quartz_pillar",
-      "minecraft:red_terracotta",
       "minecraft:smooth_quartz",
       "minecraft:smooth_sandstone",
       "minecraft:sulfur_bricks"
@@ -405,9 +404,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 73.04,
-      "secondary_pct": 23.64,
-      "accent_pct": 3.32,
+      "dominant_pct": 74.32,
+      "secondary_pct": 22.22,
+      "accent_pct": 3.46,
       "concrete_wool_glazed_pct": 0.0
     }
   }
