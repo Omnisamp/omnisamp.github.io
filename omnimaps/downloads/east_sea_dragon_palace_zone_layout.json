@@ -296,7 +296,6 @@
       "minecraft:dead_brain_coral_block",
       "minecraft:dead_horn_coral_block",
       "minecraft:dead_tube_coral_block",
-      "minecraft:prismarine",
       "minecraft:prismarine_bricks",
       "minecraft:sand",
       "minecraft:smooth_sandstone",
@@ -409,9 +408,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 80.2,
-      "secondary_pct": 18.42,
-      "accent_pct": 1.38,
+      "dominant_pct": 80.11,
+      "secondary_pct": 18.48,
+      "accent_pct": 1.41,
       "concrete_wool_glazed_pct": 0.0
     }
   }
