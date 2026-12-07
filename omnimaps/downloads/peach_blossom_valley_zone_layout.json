@@ -293,7 +293,6 @@
       "minecraft:birch_planks",
       "minecraft:bricks",
       "minecraft:calcite",
-      "minecraft:diorite",
       "minecraft:grass_block",
       "minecraft:lime_terracotta",
       "minecraft:moss_block",
@@ -461,9 +460,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 63.07,
-      "secondary_pct": 34.79,
-      "accent_pct": 2.14,
+      "dominant_pct": 62.35,
+      "secondary_pct": 35.47,
+      "accent_pct": 2.19,
       "concrete_wool_glazed_pct": 0.0
     }
   }

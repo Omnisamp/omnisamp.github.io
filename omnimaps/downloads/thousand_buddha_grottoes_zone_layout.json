@@ -294,6 +294,7 @@
       "minecraft:brown_terracotta",
       "minecraft:chiseled_red_sandstone",
       "minecraft:cut_red_sandstone",
+      "minecraft:granite",
       "minecraft:mud_bricks",
       "minecraft:nether_bricks",
       "minecraft:orange_terracotta",
@@ -405,9 +406,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 82.45,
-      "secondary_pct": 17.03,
-      "accent_pct": 0.53,
+      "dominant_pct": 82.58,
+      "secondary_pct": 16.89,
+      "accent_pct": 0.52,
       "concrete_wool_glazed_pct": 0.0
     }
   }

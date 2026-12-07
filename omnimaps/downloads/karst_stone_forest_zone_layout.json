@@ -292,7 +292,6 @@
     "surface_blocks": [
       "minecraft:andesite",
       "minecraft:bamboo_planks",
-      "minecraft:clay",
       "minecraft:cyan_terracotta",
       "minecraft:pale_moss_block",
       "minecraft:polished_andesite",
@@ -409,9 +408,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 74.46,
-      "secondary_pct": 24.64,
-      "accent_pct": 0.91,
+      "dominant_pct": 74.42,
+      "secondary_pct": 24.66,
+      "accent_pct": 0.92,
       "concrete_wool_glazed_pct": 0.0
     }
   }
