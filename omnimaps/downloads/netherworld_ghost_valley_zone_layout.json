@@ -295,14 +295,15 @@
       "minecraft:cracked_nether_bricks",
       "minecraft:magenta_terracotta",
       "minecraft:mud",
-      "minecraft:mud_bricks",
       "minecraft:mycelium",
       "minecraft:nether_bricks",
-      "minecraft:packed_mud",
+      "minecraft:polished_andesite",
+      "minecraft:polished_tuff",
       "minecraft:purple_terracotta",
       "minecraft:purpur_block",
       "minecraft:purpur_pillar",
-      "minecraft:soul_soil"
+      "minecraft:soul_soil",
+      "minecraft:tuff_bricks"
     ],
     "building_footprints": [
       {
@@ -418,7 +419,7 @@
     },
     "color_metrics": {
       "dominant_pct": 75.93,
-      "secondary_pct": 20.59,
+      "secondary_pct": 20.57,
       "accent_pct": 3.49,
       "concrete_wool_glazed_pct": 0.0
     }

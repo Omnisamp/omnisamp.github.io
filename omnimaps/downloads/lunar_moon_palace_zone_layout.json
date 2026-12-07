@@ -295,7 +295,6 @@
       "minecraft:blue_terracotta",
       "minecraft:calcite",
       "minecraft:clay",
-      "minecraft:diorite",
       "minecraft:light_blue_terracotta",
       "minecraft:magenta_terracotta",
       "minecraft:pale_oak_planks",
@@ -410,9 +409,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 68.94,
-      "secondary_pct": 28.05,
-      "accent_pct": 3.02,
+      "dominant_pct": 62.96,
+      "secondary_pct": 34.13,
+      "accent_pct": 2.9,
       "concrete_wool_glazed_pct": 0.0
     }
   }
