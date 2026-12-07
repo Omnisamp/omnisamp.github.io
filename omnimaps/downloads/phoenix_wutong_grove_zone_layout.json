@@ -291,7 +291,6 @@
     },
     "surface_blocks": [
       "minecraft:birch_planks",
-      "minecraft:honeycomb_block",
       "minecraft:mangrove_planks",
       "minecraft:mud_bricks",
       "minecraft:podzol",
@@ -408,9 +407,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 80.52,
-      "secondary_pct": 18.78,
-      "accent_pct": 0.7,
+      "dominant_pct": 74.01,
+      "secondary_pct": 25.66,
+      "accent_pct": 0.33,
       "concrete_wool_glazed_pct": 0.0
     }
   }

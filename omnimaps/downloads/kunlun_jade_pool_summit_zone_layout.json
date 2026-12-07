@@ -67,64 +67,64 @@
       ],
       "spawn_points": [
         {
-          "x": 108,
-          "y": 17,
-          "z": 45
-        },
-        {
-          "x": 98,
-          "y": 16,
-          "z": 26
-        },
-        {
-          "x": 103,
-          "y": 17,
-          "z": 40
-        },
-        {
           "x": 102,
-          "y": 16,
-          "z": 47
-        },
-        {
-          "x": 113,
-          "y": 15,
-          "z": 34
-        },
-        {
-          "x": 106,
-          "y": 16,
-          "z": 29
-        },
-        {
-          "x": 93,
           "y": 17,
-          "z": 33
+          "z": 35
         },
         {
-          "x": 88,
+          "x": 96,
+          "y": 17,
+          "z": 44
+        },
+        {
+          "x": 89,
           "y": 16,
           "z": 36
         },
         {
-          "x": 99,
-          "y": 17,
-          "z": 43
+          "x": 91,
+          "y": 15,
+          "z": 45
         },
         {
-          "x": 89,
+          "x": 111,
           "y": 17,
+          "z": 40
+        },
+        {
+          "x": 112,
+          "y": 16,
+          "z": 32
+        },
+        {
+          "x": 94,
+          "y": 18,
           "z": 30
         },
         {
-          "x": 106,
+          "x": 103,
           "y": 17,
-          "z": 24
+          "z": 42
         },
         {
           "x": 108,
           "y": 17,
-          "z": 40
+          "z": 48
+        },
+        {
+          "x": 113,
+          "y": 16,
+          "z": 45
+        },
+        {
+          "x": 103,
+          "y": 16,
+          "z": 47
+        },
+        {
+          "x": 95,
+          "y": 16,
+          "z": 39
         }
       ]
     },
@@ -159,29 +159,24 @@
           "z": 47
         },
         {
-          "x": 37,
-          "y": 15,
-          "z": 45
+          "x": 27,
+          "y": 16,
+          "z": 37
         },
         {
-          "x": 16,
-          "y": 16,
+          "x": 35,
+          "y": 15,
+          "z": 44
+        },
+        {
+          "x": 17,
+          "y": 15,
           "z": 41
         },
         {
-          "x": 33,
+          "x": 32,
           "y": 16,
           "z": 31
-        },
-        {
-          "x": 23,
-          "y": 16,
-          "z": 41
-        },
-        {
-          "x": 37,
-          "y": 15,
-          "z": 40
         },
         {
           "x": 26,
@@ -189,19 +184,24 @@
           "z": 22
         },
         {
-          "x": 30,
+          "x": 38,
+          "y": 16,
+          "z": 40
+        },
+        {
+          "x": 22,
           "y": 15,
           "z": 42
         },
         {
-          "x": 25,
+          "x": 24,
           "y": 17,
           "z": 32
         },
         {
-          "x": 15,
-          "y": 15,
-          "z": 30
+          "x": 12,
+          "y": 17,
+          "z": 40
         }
       ]
     },
@@ -290,12 +290,13 @@
       "sky_time_of_day": "alpine_dawn_golden_hour_summit"
     },
     "surface_blocks": [
-      "minecraft:bone_block",
+      "minecraft:calcite",
       "minecraft:cherry_planks",
-      "minecraft:end_stone_bricks",
+      "minecraft:dark_prismarine",
+      "minecraft:diorite",
       "minecraft:pale_oak_planks",
-      "minecraft:quartz_bricks",
-      "minecraft:smooth_quartz",
+      "minecraft:polished_diorite",
+      "minecraft:prismarine_bricks",
       "minecraft:stripped_cherry_wood",
       "minecraft:stripped_pale_oak_wood",
       "minecraft:white_terracotta"
@@ -404,9 +405,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 67.59,
-      "secondary_pct": 25.88,
-      "accent_pct": 6.53,
+      "dominant_pct": 67.41,
+      "secondary_pct": 26.45,
+      "accent_pct": 6.14,
       "concrete_wool_glazed_pct": 0.0
     }
   }
