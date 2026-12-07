@@ -1,0 +1,417 @@
+{
+  "zone_id": "thunder_tribulation_peak",
+  "display_name": "Thunder Tribulation Peak",
+  "realm_tier": "Mahayana",
+  "color_theme": "storm deepslate, oxidized copper, lightning violet",
+  "size": [
+    128,
+    91,
+    128
+  ],
+  "world_origin": [
+    0,
+    60,
+    0
+  ],
+  "data_version": 5023,
+  "player_spawn": {
+    "x": 64,
+    "y": 13,
+    "z": 72,
+    "yaw": 180.0
+  },
+  "regions": {
+    "spawn_safe": {
+      "center": [
+        64,
+        12,
+        72
+      ],
+      "aabb": [
+        53,
+        0,
+        63,
+        75,
+        90,
+        81
+      ]
+    },
+    "boss_arena": {
+      "center": [
+        64,
+        15,
+        24
+      ],
+      "radius": 17,
+      "spawn_points": [
+        {
+          "x": 64,
+          "y": 16,
+          "z": 24
+        }
+      ]
+    },
+    "mob_area_1": {
+      "center": [
+        102,
+        13,
+        36
+      ],
+      "aabb": [
+        85,
+        0,
+        19,
+        119,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 107,
+          "y": 14,
+          "z": 33
+        },
+        {
+          "x": 96,
+          "y": 15,
+          "z": 37
+        },
+        {
+          "x": 102,
+          "y": 15,
+          "z": 41
+        },
+        {
+          "x": 114,
+          "y": 13,
+          "z": 34
+        },
+        {
+          "x": 113,
+          "y": 15,
+          "z": 42
+        },
+        {
+          "x": 90,
+          "y": 15,
+          "z": 31
+        },
+        {
+          "x": 90,
+          "y": 12,
+          "z": 45
+        },
+        {
+          "x": 111,
+          "y": 14,
+          "z": 28
+        },
+        {
+          "x": 91,
+          "y": 13,
+          "z": 36
+        },
+        {
+          "x": 106,
+          "y": 15,
+          "z": 24
+        },
+        {
+          "x": 107,
+          "y": 14,
+          "z": 38
+        },
+        {
+          "x": 101,
+          "y": 14,
+          "z": 47
+        }
+      ]
+    },
+    "mob_area_2": {
+      "center": [
+        26,
+        13,
+        36
+      ],
+      "aabb": [
+        9,
+        0,
+        19,
+        43,
+        90,
+        53
+      ],
+      "spawn_points": [
+        {
+          "x": 38,
+          "y": 15,
+          "z": 26
+        },
+        {
+          "x": 25,
+          "y": 14,
+          "z": 24
+        },
+        {
+          "x": 36,
+          "y": 13,
+          "z": 41
+        },
+        {
+          "x": 29,
+          "y": 13,
+          "z": 45
+        },
+        {
+          "x": 35,
+          "y": 13,
+          "z": 35
+        },
+        {
+          "x": 29,
+          "y": 14,
+          "z": 37
+        },
+        {
+          "x": 19,
+          "y": 19,
+          "z": 30
+        },
+        {
+          "x": 21,
+          "y": 14,
+          "z": 49
+        },
+        {
+          "x": 31,
+          "y": 15,
+          "z": 23
+        },
+        {
+          "x": 17,
+          "y": 14,
+          "z": 40
+        },
+        {
+          "x": 33,
+          "y": 14,
+          "z": 30
+        },
+        {
+          "x": 24,
+          "y": 15,
+          "z": 31
+        }
+      ]
+    },
+    "meditation": {
+      "center": [
+        24,
+        12,
+        104
+      ],
+      "aabb": [
+        11,
+        0,
+        91,
+        37,
+        90,
+        117
+      ],
+      "seat_points": [
+        {
+          "x": 15,
+          "y": 13,
+          "z": 106
+        },
+        {
+          "x": 21,
+          "y": 13,
+          "z": 106
+        },
+        {
+          "x": 15,
+          "y": 13,
+          "z": 108
+        },
+        {
+          "x": 21,
+          "y": 13,
+          "z": 108
+        },
+        {
+          "x": 16,
+          "y": 13,
+          "z": 110
+        },
+        {
+          "x": 20,
+          "y": 13,
+          "z": 110
+        },
+        {
+          "x": 14,
+          "y": 13,
+          "z": 110
+        },
+        {
+          "x": 22,
+          "y": 13,
+          "z": 110
+        }
+      ]
+    }
+  },
+  "recommended_spawner_config": {
+    "mob_area_1": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "mob_area_2": {
+      "leash_range": 14,
+      "follow_range": 16,
+      "activation_range": 28
+    },
+    "boss_arena": {
+      "leash_range": 17,
+      "follow_range": 20,
+      "activation_range": 32
+    }
+  },
+  "v2_audit": {
+    "six_axes": {
+      "terrain_archetype": "storm_scarred_black_deepslate_lightning_peak",
+      "boss_arena_form": "lightning_conduit_crater_tribulation_ring",
+      "arch_substyle": "wudang_oxidized_bronze_storm_citadel",
+      "signature_landmark": "38m_lightning_rod_crown_and_tesla_arcs",
+      "dominant_hue_family": "storm_slate_violet_amethyst_oxidized_teal",
+      "sky_time_of_day": "overcast_storm_dusk_twilight_flash"
+    },
+    "surface_blocks": [
+      "minecraft:andesite",
+      "minecraft:chiseled_deepslate",
+      "minecraft:cobbled_deepslate",
+      "minecraft:cracked_deepslate_bricks",
+      "minecraft:deepslate",
+      "minecraft:deepslate_bricks",
+      "minecraft:deepslate_tiles",
+      "minecraft:lodestone",
+      "minecraft:polished_andesite",
+      "minecraft:polished_deepslate",
+      "minecraft:waxed_oxidized_chiseled_copper",
+      "minecraft:waxed_oxidized_cut_copper",
+      "minecraft:waxed_weathered_cut_copper"
+    ],
+    "building_footprints": [
+      {
+        "archetype": "thunder_tribulation_gate",
+        "cx": 64,
+        "cz": 50,
+        "rx": 5,
+        "rz": 2,
+        "floor_y": 12,
+        "eave_y": 19
+      },
+      {
+        "archetype": "tribulation_meditation_hall",
+        "cx": 18,
+        "cz": 107,
+        "rx": 4,
+        "rz": 4,
+        "floor_y": 12,
+        "eave_y": 18
+      },
+      {
+        "archetype": "wudang_storm_citadel",
+        "cx": 93,
+        "cz": 112,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 13,
+        "eave_y": 20
+      },
+      {
+        "archetype": "lightning_talisman_hall",
+        "cx": 19,
+        "cz": 66,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 11,
+        "eave_y": 16
+      },
+      {
+        "archetype": "bronze_conduit_forge",
+        "cx": 96,
+        "cz": 71,
+        "rx": 5,
+        "rz": 4,
+        "floor_y": 11,
+        "eave_y": 16
+      },
+      {
+        "archetype": "storm_watch_pavilion",
+        "cx": 55,
+        "cz": 97,
+        "rx": 4,
+        "rz": 3,
+        "floor_y": 11,
+        "eave_y": 16
+      }
+    ],
+    "prop_count": 370,
+    "walk_bfs": {
+      "boss_arena": {
+        "gate_xyz": [
+          64,
+          15,
+          41
+        ],
+        "from_plaza_exit": 24.49,
+        "from_player_spawn": 33.49,
+        "plaza_limit": 26,
+        "spawn_limit": 34
+      },
+      "mob_area_1": {
+        "gate_xyz": [
+          87,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "mob_area_2": {
+        "gate_xyz": [
+          41,
+          13,
+          50
+        ],
+        "from_plaza_exit": 19.38,
+        "from_player_spawn": 32.11,
+        "plaza_limit": 24,
+        "spawn_limit": 34
+      },
+      "meditation": {
+        "gate_xyz": [
+          40,
+          12,
+          90
+        ],
+        "from_plaza_exit": 18.14,
+        "from_player_spawn": 31.46,
+        "plaza_limit": 22,
+        "spawn_limit": 34
+      }
+    },
+    "color_metrics": {
+      "dominant_pct": 79.87,
+      "secondary_pct": 15.41,
+      "accent_pct": 4.72,
+      "concrete_wool_glazed_pct": 0.0
+    }
+  }
+}
