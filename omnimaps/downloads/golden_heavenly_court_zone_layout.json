@@ -292,6 +292,7 @@
     "surface_blocks": [
       "minecraft:chiseled_quartz_block",
       "minecraft:cut_sandstone",
+      "minecraft:diorite",
       "minecraft:gold_block",
       "minecraft:polished_sulfur",
       "minecraft:quartz_bricks",
@@ -404,9 +405,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 74.32,
-      "secondary_pct": 22.22,
-      "accent_pct": 3.46,
+      "dominant_pct": 74.25,
+      "secondary_pct": 22.3,
+      "accent_pct": 3.45,
       "concrete_wool_glazed_pct": 0.0
     }
   }

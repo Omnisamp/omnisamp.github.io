@@ -303,7 +303,7 @@
       {
         "archetype": "spatial_rift_gate",
         "cx": 64,
-        "cz": 54,
+        "cz": 48,
         "rx": 5,
         "rz": 2,
         "floor_y": 12,
@@ -403,8 +403,8 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 94.98,
-      "secondary_pct": 1.82,
+      "dominant_pct": 94.87,
+      "secondary_pct": 1.93,
       "accent_pct": 3.2,
       "concrete_wool_glazed_pct": 0.0
     }
