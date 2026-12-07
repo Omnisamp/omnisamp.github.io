@@ -294,8 +294,8 @@
       "minecraft:chiseled_stone_bricks",
       "minecraft:clay",
       "minecraft:cyan_terracotta",
+      "minecraft:deepslate_bricks",
       "minecraft:lapis_block",
-      "minecraft:light_blue_terracotta",
       "minecraft:smooth_stone",
       "minecraft:stone_bricks",
       "minecraft:waxed_cut_copper",
@@ -406,9 +406,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 78.94,
-      "secondary_pct": 20.75,
-      "accent_pct": 0.3,
+      "dominant_pct": 74.81,
+      "secondary_pct": 24.97,
+      "accent_pct": 0.22,
       "concrete_wool_glazed_pct": 0.0
     }
   }
