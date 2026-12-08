@@ -392,8 +392,8 @@
           19,
           41
         ],
-        "from_plaza_exit": null,
-        "from_player_spawn": null,
+        "from_plaza_exit": 22.0,
+        "from_player_spawn": 31.0,
         "plaza_limit": 26,
         "spawn_limit": 34
       },
@@ -432,9 +432,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 75.54,
-      "secondary_pct": 23.5,
-      "accent_pct": 0.95,
+      "dominant_pct": 75.08,
+      "secondary_pct": 23.88,
+      "accent_pct": 1.04,
       "concrete_wool_glazed_pct": 0.0
     }
   }
