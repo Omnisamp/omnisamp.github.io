@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyFree Dungeon 6-10 Preview &amp; Comparison (Read-Only Staging)</title>
+<style>
+  :root {
+    --bg: #F4F4F6;
+    --card: #FFFFFF;
+    --ink: #111111;
+    --muted: #555555;
+    --border: #E2E4E8;
+    --code-bg: #F0F1F4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 28px 20px 64px; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+  h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.02em; }
+  h2 { margin: 28px 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+  h3 { margin: 6px 0 4px; font-size: 19px; }
+  h4 { margin: 6px 0 4px; font-size: 16px; }
+  .sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .k-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .k-val { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .score-pill {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--card);
+  }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .media-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .existing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 16px;
+  }
+  .media-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #FAFAFB;
+  }
+  .media-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+  }
+  .media-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .judge-note { margin: 10px 0 0; font-size: 13px; color: var(--ink); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-size: 12.5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--card);
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th { background: var(--bg); font-weight: 600; }
+  pre {
+    margin: 0;
+    padding: 14px;
+    background: #FAFAFB;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  @media (max-width: 960px) {
+    .media-grid { grid-template-columns: 1fr; }
+    .existing-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>SkyFree Dungeon 6-10 - Web Preview &amp; Side-by-Side Comparison</h1>
+    <p class="sub">World: <code>Dungeon</code> (Minecraft 1.21.11 / DataVersion 4671) | SFTP Mode: <strong>READ-ONLY (0 remote writes)</strong> | Updated: 2026-12-08 14:32:26 ICT</p>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-label">New Dungeons</div><div class="k-val">5 / 5 (Ai #6 - #10)</div></div>
+      <div class="kpi"><div class="k-label">Judge Fleet Avg</div><div class="k-val">Pass 1 (Awaiting Judge)</div></div>
+      <div class="kpi"><div class="k-label">Grandmaster (&gt;=95)</div><div class="k-val">0 / 5 (Round 1)</div></div>
+      <div class="kpi"><div class="k-label">World Placement</div><div class="k-val">r.5..13.0.mca (Isolated)</div></div>
+      <div class="kpi"><div class="k-label">SFTP Live Server</div><div class="k-val">Untouched (Read-Only)</div></div>
+    </div>
+  </header>
+
+  <h2>1. New Dungeons 6-10 (3D Hero, Arena Closeup &amp; Live In-Game Orbit)</h2>
+  
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag" style="border-color:#74E8FF;">#6 / r.5.0.mca</span>
+              <h3>Ải #6 · Băng Vực</h3>
+              <p class="sub">Boss: Băng Thần Hàn Vực | Stage: <code>sf_frost_warden.yml</code> | Spawners: <code>FRG_1..6</code>, <code>FRE_1..2</code></p>
+            </div>
+            <div class="score-pill">Pass 1 Rendered</div>
+          </div>
+          <div class="media-grid">
+            <div class="media-box">
+              <span class="media-label">3D Blender EEVEE Hero (Spawn to Citadel)</span>
+              <img src="media/dungeon_6_3d.png" alt="dungeon_6 3D hero" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">3D Arena &amp; Altar Closeup</span>
+              <img src="media/dungeon_6_closeup.png" alt="dungeon_6 closeup" loading="lazy">
+            </div>
+            <div class="media-box"><span class="media-label">In-Game Live 66-Frame Orbit (Paper)</span><img src="media/dungeon_6_ingame.gif" alt="dungeon_6 ingame gif" loading="lazy"></div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>Dungeon, 2652, 90, 256</code> (yaw -90)</span>
+            <span><strong>Altar:</strong> <code>2684, 86, 256</code></span>
+            <span><strong>Boss:</strong> <code>2684, 87, 256</code></span>
+            <span><strong>Voxels:</strong> 214,920</span>
+            <span><strong>Relief:</strong> 62m</span>
+            <span><strong>Spikes:</strong> 0</span>
+            <span><strong>1.21.11 (4671):</strong> PASS</span>
+          </div>
+          <p class="judge-note"><strong>Latest Judge Note:</strong> Ready for independent judge audit and iterative polish.</p>
+        </article>
+        
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag" style="border-color:#FF3E5E;">#7 / r.7.0.mca</span>
+              <h3>Ải #7 · Huyết Ma</h3>
+              <p class="sub">Boss: Huyết Ma Sát Đế | Stage: <code>sf_crimson_demon.yml</code> | Spawners: <code>CRG_1..6</code>, <code>CRE_1..2</code></p>
+            </div>
+            <div class="score-pill">Pass 1 Rendered</div>
+          </div>
+          <div class="media-grid">
+            <div class="media-box">
+              <span class="media-label">3D Blender EEVEE Hero (Spawn to Citadel)</span>
+              <img src="media/dungeon_7_3d.png" alt="dungeon_7 3D hero" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">3D Arena &amp; Altar Closeup</span>
+              <img src="media/dungeon_7_closeup.png" alt="dungeon_7 closeup" loading="lazy">
+            </div>
+            <div class="media-box"><span class="media-label">In-Game Live 66-Frame Orbit (Paper)</span><img src="media/dungeon_7_ingame.gif" alt="dungeon_7 ingame gif" loading="lazy"></div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>Dungeon, 3676, 90, 256</code> (yaw -90)</span>
+            <span><strong>Altar:</strong> <code>3708, 86, 256</code></span>
+            <span><strong>Boss:</strong> <code>3708, 87, 256</code></span>
+            <span><strong>Voxels:</strong> 209,473</span>
+            <span><strong>Relief:</strong> 60m</span>
+            <span><strong>Spikes:</strong> 0</span>
+            <span><strong>1.21.11 (4671):</strong> PASS</span>
+          </div>
+          <p class="judge-note"><strong>Latest Judge Note:</strong> Ready for independent judge audit and iterative polish.</p>
+        </article>
+        
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag" style="border-color:#FFD95E;">#8 / r.9.0.mca</span>
+              <h3>Ải #8 · Thái Dương</h3>
+              <p class="sub">Boss: Thái Dương Chí Tôn | Stage: <code>sf_solar_archon.yml</code> | Spawners: <code>SLG_1..6</code>, <code>SLE_1..2</code></p>
+            </div>
+            <div class="score-pill">Pass 1 Rendered</div>
+          </div>
+          <div class="media-grid">
+            <div class="media-box">
+              <span class="media-label">3D Blender EEVEE Hero (Spawn to Citadel)</span>
+              <img src="media/dungeon_8_3d.png" alt="dungeon_8 3D hero" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">3D Arena &amp; Altar Closeup</span>
+              <img src="media/dungeon_8_closeup.png" alt="dungeon_8 closeup" loading="lazy">
+            </div>
+            <div class="media-box"><span class="media-label">In-Game Live 66-Frame Orbit (Paper)</span><img src="media/dungeon_8_ingame.gif" alt="dungeon_8 ingame gif" loading="lazy"></div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>Dungeon, 4700, 90, 256</code> (yaw -90)</span>
+            <span><strong>Altar:</strong> <code>4732, 86, 256</code></span>
+            <span><strong>Boss:</strong> <code>4732, 87, 256</code></span>
+            <span><strong>Voxels:</strong> 204,571</span>
+            <span><strong>Relief:</strong> 60m</span>
+            <span><strong>Spikes:</strong> 0</span>
+            <span><strong>1.21.11 (4671):</strong> PASS</span>
+          </div>
+          <p class="judge-note"><strong>Latest Judge Note:</strong> Ready for independent judge audit and iterative polish.</p>
+        </article>
+        
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag" style="border-color:#B469FF;">#9 / r.11.0.mca</span>
+              <h3>Ải #9 · Hư Không</h3>
+              <p class="sub">Boss: Hư Không Đế Quân | Stage: <code>sf_void_emperor.yml</code> | Spawners: <code>VDG_1..6</code>, <code>VDE_1..2</code></p>
+            </div>
+            <div class="score-pill">Pass 1 Rendered</div>
+          </div>
+          <div class="media-grid">
+            <div class="media-box">
+              <span class="media-label">3D Blender EEVEE Hero (Spawn to Citadel)</span>
+              <img src="media/dungeon_9_3d.png" alt="dungeon_9 3D hero" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">3D Arena &amp; Altar Closeup</span>
+              <img src="media/dungeon_9_closeup.png" alt="dungeon_9 closeup" loading="lazy">
+            </div>
+            <div class="media-box"><span class="media-label">In-Game Live 66-Frame Orbit (Paper)</span><img src="media/dungeon_9_ingame.gif" alt="dungeon_9 ingame gif" loading="lazy"></div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>Dungeon, 5724, 90, 256</code> (yaw -90)</span>
+            <span><strong>Altar:</strong> <code>5756, 86, 256</code></span>
+            <span><strong>Boss:</strong> <code>5756, 87, 256</code></span>
+            <span><strong>Voxels:</strong> 213,690</span>
+            <span><strong>Relief:</strong> 52m</span>
+            <span><strong>Spikes:</strong> 0</span>
+            <span><strong>1.21.11 (4671):</strong> PASS</span>
+          </div>
+          <p class="judge-note"><strong>Latest Judge Note:</strong> Ready for independent judge audit and iterative polish.</p>
+        </article>
+        
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <span class="tag" style="border-color:#7CFFE0;">#10 / r.13.0.mca</span>
+              <h3>Ải #10 · Thiên Đỉnh</h3>
+              <p class="sub">Boss: Thiên Đế Vô Cực | Stage: <code>sf_celestial_overlord.yml</code> | Spawners: <code>CLG_1..6</code>, <code>CLE_1..2</code></p>
+            </div>
+            <div class="score-pill">Pass 1 Rendered</div>
+          </div>
+          <div class="media-grid">
+            <div class="media-box">
+              <span class="media-label">3D Blender EEVEE Hero (Spawn to Citadel)</span>
+              <img src="media/dungeon_10_3d.png" alt="dungeon_10 3D hero" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">3D Arena &amp; Altar Closeup</span>
+              <img src="media/dungeon_10_closeup.png" alt="dungeon_10 closeup" loading="lazy">
+            </div>
+            <div class="media-box"><span class="media-label">In-Game Live 66-Frame Orbit (Paper)</span><img src="media/dungeon_10_ingame.gif" alt="dungeon_10 ingame gif" loading="lazy"></div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>Dungeon, 6748, 90, 256</code> (yaw -90)</span>
+            <span><strong>Altar:</strong> <code>6780, 86, 256</code></span>
+            <span><strong>Boss:</strong> <code>6780, 87, 256</code></span>
+            <span><strong>Voxels:</strong> 199,346</span>
+            <span><strong>Relief:</strong> 64m</span>
+            <span><strong>Spikes:</strong> 0</span>
+            <span><strong>1.21.11 (4671):</strong> PASS</span>
+          </div>
+          <p class="judge-note"><strong>Latest Judge Note:</strong> Ready for independent judge audit and iterative polish.</p>
+        </article>
+        
+
+  <h2>2. Existing Server Baseline: Ai #1 - #5 (Read-Only Cutaway Extracts from SFTP Dungeon World)</h2>
+  <div class="existing-grid">
+    
+        <article class="card compact">
+          <div class="card-head">
+            <div>
+              <span class="tag">SFTP Baseline (Read-Only)</span>
+              <h4>Ai #1 - Rung Xanh</h4>
+            </div>
+          </div>
+          <div class="media-grid two-col">
+            <div class="media-box">
+              <span class="media-label">Interior Cutaway 3D (y=78..114)</span>
+              <img src="media/ai_1_rung_xanh_3d.png" alt="ai_1_rung_xanh 3d" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">Interior Closeup</span>
+              <img src="media/ai_1_rung_xanh_closeup.png" alt="ai_1_rung_xanh closeup" loading="lazy">
+            </div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>-1276, 90, -149</code></span>
+            <span><strong>Altar:</strong> <code>-1253, 88, -152</code></span>
+            <span><strong>Dist:</strong> 23.2m</span>
+            <span><strong>SSW:</strong> 0.0284</span>
+          </div>
+        </article>
+        
+        <article class="card compact">
+          <div class="card-head">
+            <div>
+              <span class="tag">SFTP Baseline (Read-Only)</span>
+              <h4>Ai #2 - Hoa Diem</h4>
+            </div>
+          </div>
+          <div class="media-grid two-col">
+            <div class="media-box">
+              <span class="media-label">Interior Cutaway 3D (y=78..114)</span>
+              <img src="media/ai_2_hoa_diem_3d.png" alt="ai_2_hoa_diem 3d" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">Interior Closeup</span>
+              <img src="media/ai_2_hoa_diem_closeup.png" alt="ai_2_hoa_diem closeup" loading="lazy">
+            </div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>-1402, 87, -309</code></span>
+            <span><strong>Altar:</strong> <code>-1402, 84, -341</code></span>
+            <span><strong>Dist:</strong> 32.0m</span>
+            <span><strong>SSW:</strong> 0.0228</span>
+          </div>
+        </article>
+        
+        <article class="card compact">
+          <div class="card-head">
+            <div>
+              <span class="tag">SFTP Baseline (Read-Only)</span>
+              <h4>Ai #3 - Thuy Than</h4>
+            </div>
+          </div>
+          <div class="media-grid two-col">
+            <div class="media-box">
+              <span class="media-label">Interior Cutaway 3D (y=78..114)</span>
+              <img src="media/ai_3_thuy_than_3d.png" alt="ai_3_thuy_than 3d" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">Interior Closeup</span>
+              <img src="media/ai_3_thuy_than_closeup.png" alt="ai_3_thuy_than closeup" loading="lazy">
+            </div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>-1552, 89, -295</code></span>
+            <span><strong>Altar:</strong> <code>-1574, 86, -295</code></span>
+            <span><strong>Dist:</strong> 22.0m</span>
+            <span><strong>SSW:</strong> 0.0192</span>
+          </div>
+        </article>
+        
+        <article class="card compact">
+          <div class="card-head">
+            <div>
+              <span class="tag">SFTP Baseline (Read-Only)</span>
+              <h4>Ai #4 - Loi Quang</h4>
+            </div>
+          </div>
+          <div class="media-grid two-col">
+            <div class="media-box">
+              <span class="media-label">Interior Cutaway 3D (y=78..114)</span>
+              <img src="media/ai_4_loi_quang_3d.png" alt="ai_4_loi_quang 3d" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">Interior Closeup</span>
+              <img src="media/ai_4_loi_quang_closeup.png" alt="ai_4_loi_quang closeup" loading="lazy">
+            </div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>-1552, 88, -159</code></span>
+            <span><strong>Altar:</strong> <code>-1576, 84, -158</code></span>
+            <span><strong>Dist:</strong> 24.0m</span>
+            <span><strong>SSW:</strong> 0.0384</span>
+          </div>
+        </article>
+        
+        <article class="card compact">
+          <div class="card-head">
+            <div>
+              <span class="tag">SFTP Baseline (Read-Only)</span>
+              <h4>Ai #5 - Hac Than</h4>
+            </div>
+          </div>
+          <div class="media-grid two-col">
+            <div class="media-box">
+              <span class="media-label">Interior Cutaway 3D (y=78..114)</span>
+              <img src="media/ai_5_hac_than_3d.png" alt="ai_5_hac_than 3d" loading="lazy">
+            </div>
+            <div class="media-box">
+              <span class="media-label">Interior Closeup</span>
+              <img src="media/ai_5_hac_than_closeup.png" alt="ai_5_hac_than closeup" loading="lazy">
+            </div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Spawn:</strong> <code>-1274, 86, -306</code></span>
+            <span><strong>Altar:</strong> <code>-1275, 83, -338</code></span>
+            <span><strong>Dist:</strong> 32.0m</span>
+            <span><strong>SSW:</strong> 0.019</span>
+          </div>
+        </article>
+        
+  </div>
+
+  <h2>3. Ready-to-Deploy Local World Regions &amp; Coordinates Table</h2>
+  <div class="card" style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Dungeon</th><th>Region File (New)</th><th>Player Spawn (zMenu)</th><th>Stage Altar (LeDatStages)</th><th>Boss Summon</th><th>MythicMobs Spawners (8/zone)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Ải #6 · Băng Vực</strong></td><td><code>r.5.0.mca</code></td><td><code>Dungeon, 2652, 90, 256</code></td><td><code>2684, 86, 256</code></td><td><code>2684, 87, 256</code></td><td><code>FRG_1..6</code> (FROST_GOLEM), <code>FRE_1..2</code> (FROST_ELITE)</td></tr><tr><td><strong>Ải #7 · Huyết Ma</strong></td><td><code>r.7.0.mca</code></td><td><code>Dungeon, 3676, 90, 256</code></td><td><code>3708, 86, 256</code></td><td><code>3708, 87, 256</code></td><td><code>CRG_1..6</code> (CRIMSON_GOLEM), <code>CRE_1..2</code> (CRIMSON_ELITE)</td></tr><tr><td><strong>Ải #8 · Thái Dương</strong></td><td><code>r.9.0.mca</code></td><td><code>Dungeon, 4700, 90, 256</code></td><td><code>4732, 86, 256</code></td><td><code>4732, 87, 256</code></td><td><code>SLG_1..6</code> (SOLAR_GOLEM), <code>SLE_1..2</code> (SOLAR_ELITE)</td></tr><tr><td><strong>Ải #9 · Hư Không</strong></td><td><code>r.11.0.mca</code></td><td><code>Dungeon, 5724, 90, 256</code></td><td><code>5756, 86, 256</code></td><td><code>5756, 87, 256</code></td><td><code>VDG_1..6</code> (VOID_GOLEM), <code>VDE_1..2</code> (VOID_ELITE)</td></tr><tr><td><strong>Ải #10 · Thiên Đỉnh</strong></td><td><code>r.13.0.mca</code></td><td><code>Dungeon, 6748, 90, 256</code></td><td><code>6780, 86, 256</code></td><td><code>6780, 87, 256</code></td><td><code>CLG_1..6</code> (CELESTIAL_GOLEM), <code>CLE_1..2</code> (CELESTIAL_ELITE)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>4. Prepared Local Config Diffs (Not Uploaded - Pending User Approval)</h2>
+  <div class="card">
+    <h4>plugins/zMenu/inventories/dm/dungeonmenu.yml (&amp;0&amp;lIS7MC &amp;8&amp;l| &amp;0Pho Ban)</h4>
+    <pre>--- sftp/plugins/zMenu/inventories/dm/dungeonmenu.yml
++++ ready_to_deploy/plugins/zMenu/inventories/dm/dungeonmenu.yml
+@@ -267,10 +267,14 @@
+     actions:
+     - type: message
+       messages:
+-      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn đến khu vực Phó Bản...&#x27;
+-    - type: console_command
+-      commands:
+-      - essentials:warp dungeon %player%
++      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn vào &amp;#74E8FFẢi #6 · Băng Vực&amp;f...&#x27;
++    - type: teleport
++      world: Dungeon
++      x: 2652
++      y: 90
++      z: 256
++      yaw: -90.0
++      pitch: 0.0
+     - type: sound
+       sound: ENTITY_CHICKEN_EGG
+     - type: close
+@@ -301,10 +305,14 @@
+     actions:
+     - type: message
+       messages:
+-      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn đến khu vực Phó Bản...&#x27;
+-    - type: console_command
+-      commands:
+-      - essentials:warp dungeon %player%
++      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn vào &amp;#FF3E5EẢi #7 · Huyết Ma&amp;f...&#x27;
++    - type: teleport
++      world: Dungeon
++      x: 3676
++      y: 90
++      z: 256
++      yaw: -90.0
++      pitch: 0.0
+     - type: sound
+       sound: ENTITY_CHICKEN_EGG
+     - type: close
+@@ -335,10 +343,14 @@
+     actions:
+     - type: message
+       messages:
+-      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn đến khu vực Phó Bản...&#x27;
+-    - type: console_command
+-      commands:
+-      - essentials:warp dungeon %player%
++      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn vào &amp;#FFD95EẢi #8 · Thái Dương&amp;f...&#x27;
++    - type: teleport
++      world: Dungeon
++      x: 4700
++      y: 90
++      z: 256
++      yaw: -90.0
++      pitch: 0.0
+     - type: sound
+       sound: ENTITY_CHICKEN_EGG
+     - type: close
+@@ -369,10 +381,14 @@
+     actions:
+     - type: message
+       messages:
+-      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn đến khu vực Phó Bản...&#x27;
+-    - type: console_command
+-      commands:
+-      - essentials:warp dungeon %player%
++      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn vào &amp;#B469FFẢi #9 · Hư Không&amp;f...&#x27;
++    - type: teleport
++      world: Dungeon
++      x: 5724
++      y: 90
++      z: 256
++      yaw: -90.0
++      pitch: 0.0
+     - type: sound
+       sound: ENTITY_CHICKEN_EGG
+     - type: close
+@@ -403,10 +419,14 @@
+     actions:
+     - type: message
+       messages:
+-      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn đến khu vực Phó Bản...&#x27;
+-    - type: console_command
+-      commands:
+-      - essentials:warp dungeon %player%
++      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn vào &amp;#7CFFE0Ải #10 · Thiên Đỉnh&amp;f...&#x27;
++    - type: teleport
++      world: Dungeon
++      x: 6748
++      y: 90
++      z: 256
++      yaw: -90.0
++      pitch: 0.0
+     - type: sound
+       sound: ENTITY_CHICKEN_EGG
+     - type: close
+@@ -434,53 +454,17 @@
+     actions:
+     - type: message
+       messages:
+-      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn đến khu vực phó bản...&#x27;
+-    - type: console_command
+-      commands:
+-      - essentials:warp dungeon %player%
+-    - type: sound
+-      sound: ENTITY_CHICKEN_EGG
+-    - type: close
+-    else:
+-      item:
+-        url: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODJjY2YxYTFhNmY0YjE4MDU0YmY0ZWM2NmJjZDM3OWYxMjE1YjA2ZjM3NTk4YmE3OWUwZGUyMDkyODIzZmI1In19fQ==
+-        name: &lt;dark_gray&gt;[&lt;white&gt;Khóa&lt;/white&gt;] [&lt;#FB4C3D&gt;&lt;b&gt;Chúa Tể Địa Ngục&lt;/b&gt;&lt;/#FB4C3D&gt;]&lt;/dark_gray&gt;
+-        lore:
+-        - &#x27; &#x27;
+-        - &lt;gray&gt; Boss ngoài bãi Phó Bản.
+-        - &#x27; &#x27;
+-        - &lt;dark_gray&gt; ❙ &lt;#ADF3FD&gt;Boss
+-        - &#x27; &lt;dark_gray&gt;○ &lt;white&gt;Tên: &lt;yellow&gt;Heo Chúa Tể&lt;/yellow&gt;&#x27;
+-        - &#x27; &lt;dark_gray&gt;○ &lt;white&gt;Chỉ số: &lt;aqua&gt;20,000 ❤ · 500 DMG&lt;/aqua&gt;&#x27;
+-        - &#x27; &#x27;
+-        - &lt;dark_gray&gt; ❙ &lt;#ADF3FD&gt;Thông tin
+-        - &#x27; &lt;dark_gray&gt;○ &lt;white&gt;Yêu cầu: &lt;yellow&gt;Cấp bậc Expert+&lt;/yellow&gt;&#x27;
+-        - &#x27; &#x27;
+-        - &#x27; &lt;dark_gray&gt;○ &lt;#FF6B6B&gt;Đạt Expert &lt;white&gt;để mở khóa&#x27;
+-      click-requirement:
+-        click_rule:
+-          clicks:
+-          - ALL
+-          requirements:
+-          - type: permission
+-            permission: rank.expert
+-          deny:
+-          - type: message
+-            messages:
+-            - &#x27;&amp;8[&amp;#FF4231&amp;l✘&amp;8] &amp;fBạn chưa đủ yêu cầu (&amp;eExpert+&amp;f) để đến khu Boss này.&#x27;
+-          - type: sound
+-            sound: BLOCK_ANVIL_LAND
+-          - type: close
+-          success:
+-          - type: message
+-            messages:
+-            - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn đến khu vực phó bản...&#x27;
+-          - type: console_command
+-            commands:
+-            - essentials:warp dungeon %player%
+-          - type: sound
+-            sound: ENTITY_CHICKEN_EGG
+-          - type: close
++      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn vào &amp;#7CFFE0Ải #10 · Thiên Đỉnh&amp;f...&#x27;
++    - type: teleport
++      world: Dungeon
++      x: 6748
++      y: 90
++      z: 256
++      yaw: -90.0
++      pitch: 0.0
++    - type: sound
++      sound: ENTITY_CHICKEN_EGG
++    - type: close
+     slot: 29
+   trade_dungeon:
+     item:
+@@ -496,11 +480,18 @@
+       - &#x27; &#x27;
+       - &#x27; &lt;dark_gray&gt;○ &lt;#ABFF78&gt;Nhấn &lt;white&gt;để tới TradeDungeon&#x27;
+     actions:
+-    - type: console_command
+-      commands:
+-      - essentials:warp TradeDungeon %player%
+-    - type: sound
+-      sound: UI_BUTTON_CLICK
++    - type: message
++      messages:
++      - &#x27;&amp;8[&amp;#C797FF&amp;lDỊCH CHUYỂN&amp;8] &amp;fĐang đưa bạn vào &amp;#7CFFE0Ải #10 · Thiên Đỉnh&amp;f...&#x27;
++    - type: teleport
++      world: Dungeon
++      x: 6748
++      y: 90
++      z: 256
++      yaw: -90.0
++      pitch: 0.0
++    - type: sound
++      sound: ENTITY_CHICKEN_EGG
+   </pre>
+    <h4 style="margin-top:16px;">Sample Stage Config: plugins/LeDatStages/modules/stages/sf_frost_warden.yml</h4>
+    <pre>--- sftp/plugins/LeDatStages/modules/stages/sf_frost_warden.yml
++++ ready_to_deploy/plugins/LeDatStages/modules/stages/sf_frost_warden.yml
+@@ -112,6 +112,17 @@
+   - &#x27;%progress_bar%&#x27;
+   - &#x27; &#x27;
+   - &lt;dark_gray&gt;━━━━━━━━━━━━━━━━━━━&lt;/dark_gray&gt;
+-locations: []
++locations:
++- world: Dungeon
++  x: 2684
++  y: 86
++  z: 256
++warp:
++  world: Dungeon
++  x: 2684.0
++  y: 86.0
++  z: 256.0
++  yaw: -90.0
++  pitch: 0.0
+ leaderboard:
+   enabled: false
+</pre>
+  </div>
+
+  <h2>5. Continuous Build-Compare-Judge Scoreboard</h2>
+  <div class="card" style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr><th>Round</th><th>Dungeon</th><th>Prev</th><th>Score</th><th>Delta</th><th>Axes (C/M/S/R/T)</th><th>Verdict</th><th>Audit Summary</th></tr>
+      </thead>
+      <tbody>
+        <tr><td colspan='8'>Round 1 independent judge audit in progress...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
