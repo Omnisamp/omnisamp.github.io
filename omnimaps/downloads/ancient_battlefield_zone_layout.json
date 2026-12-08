@@ -67,24 +67,19 @@
       ],
       "spawn_points": [
         {
-          "x": 91,
-          "y": 15,
-          "z": 43
-        },
-        {
-          "x": 102,
-          "y": 15,
-          "z": 32
-        },
-        {
-          "x": 111,
+          "x": 110,
           "y": 16,
           "z": 35
         },
         {
-          "x": 108,
-          "y": 16,
-          "z": 31
+          "x": 109,
+          "y": 17,
+          "z": 28
+        },
+        {
+          "x": 111,
+          "y": 17,
+          "z": 40
         },
         {
           "x": 112,
@@ -92,39 +87,44 @@
           "z": 48
         },
         {
-          "x": 96,
+          "x": 106,
           "y": 17,
-          "z": 44
+          "z": 24
         },
         {
-          "x": 104,
-          "y": 16,
-          "z": 25
+          "x": 91,
+          "y": 15,
+          "z": 39
         },
         {
-          "x": 114,
-          "y": 18,
-          "z": 43
-        },
-        {
-          "x": 94,
-          "y": 16,
-          "z": 26
-        },
-        {
-          "x": 109,
+          "x": 91,
           "y": 17,
-          "z": 40
+          "z": 28
         },
         {
-          "x": 104,
+          "x": 103,
           "y": 16,
+          "z": 49
+        },
+        {
+          "x": 99,
+          "y": 17,
           "z": 37
         },
         {
           "x": 94,
-          "y": 17,
-          "z": 34
+          "y": 16,
+          "z": 46
+        },
+        {
+          "x": 101,
+          "y": 15,
+          "z": 29
+        },
+        {
+          "x": 114,
+          "y": 22,
+          "z": 29
         }
       ]
     },
@@ -295,6 +295,7 @@
       "minecraft:granite",
       "minecraft:mud_bricks",
       "minecraft:packed_mud",
+      "minecraft:podzol",
       "minecraft:polished_basalt",
       "minecraft:resin_bricks",
       "minecraft:smooth_basalt",
@@ -405,9 +406,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 85.39,
-      "secondary_pct": 13.09,
-      "accent_pct": 1.53,
+      "dominant_pct": 84.89,
+      "secondary_pct": 13.66,
+      "accent_pct": 1.45,
       "concrete_wool_glazed_pct": 0.0
     }
   }

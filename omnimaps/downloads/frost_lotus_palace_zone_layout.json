@@ -293,6 +293,7 @@
       "minecraft:calcite",
       "minecraft:chiseled_tuff_bricks",
       "minecraft:diorite",
+      "minecraft:light_gray_terracotta",
       "minecraft:packed_ice",
       "minecraft:polished_diorite",
       "minecraft:polished_tuff",
@@ -406,9 +407,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 83.27,
-      "secondary_pct": 13.59,
-      "accent_pct": 3.14,
+      "dominant_pct": 83.06,
+      "secondary_pct": 13.75,
+      "accent_pct": 3.18,
       "concrete_wool_glazed_pct": 0.0
     }
   }

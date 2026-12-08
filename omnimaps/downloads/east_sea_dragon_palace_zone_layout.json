@@ -293,9 +293,8 @@
       "minecraft:chiseled_sandstone",
       "minecraft:cut_sandstone",
       "minecraft:dark_prismarine",
-      "minecraft:dead_brain_coral_block",
       "minecraft:dead_horn_coral_block",
-      "minecraft:dead_tube_coral_block",
+      "minecraft:prismarine",
       "minecraft:prismarine_bricks",
       "minecraft:sand",
       "minecraft:smooth_sandstone",
@@ -408,9 +407,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 80.11,
-      "secondary_pct": 18.48,
-      "accent_pct": 1.41,
+      "dominant_pct": 81.28,
+      "secondary_pct": 17.24,
+      "accent_pct": 1.48,
       "concrete_wool_glazed_pct": 0.0
     }
   }
