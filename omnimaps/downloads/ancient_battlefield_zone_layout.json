@@ -295,7 +295,6 @@
       "minecraft:granite",
       "minecraft:mud_bricks",
       "minecraft:packed_mud",
-      "minecraft:podzol",
       "minecraft:polished_basalt",
       "minecraft:resin_bricks",
       "minecraft:smooth_basalt",
@@ -406,9 +405,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 84.89,
-      "secondary_pct": 13.66,
-      "accent_pct": 1.45,
+      "dominant_pct": 84.6,
+      "secondary_pct": 13.93,
+      "accent_pct": 1.47,
       "concrete_wool_glazed_pct": 0.0
     }
   }
