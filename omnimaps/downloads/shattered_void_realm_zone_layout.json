@@ -296,6 +296,7 @@
       "minecraft:end_stone",
       "minecraft:end_stone_bricks",
       "minecraft:polished_blackstone_bricks",
+      "minecraft:polished_deepslate",
       "minecraft:purple_terracotta",
       "minecraft:purpur_block"
     ],
@@ -403,9 +404,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 94.55,
-      "secondary_pct": 2.11,
-      "accent_pct": 3.34,
+      "dominant_pct": 94.46,
+      "secondary_pct": 2.19,
+      "accent_pct": 3.35,
       "concrete_wool_glazed_pct": 0.0
     }
   }
