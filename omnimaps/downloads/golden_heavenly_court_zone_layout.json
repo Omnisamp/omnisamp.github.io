@@ -88,7 +88,7 @@
         },
         {
           "x": 112,
-          "y": 15,
+          "y": 17,
           "z": 48
         },
         {
@@ -185,7 +185,7 @@
         },
         {
           "x": 35,
-          "y": 17,
+          "y": 16,
           "z": 29
         },
         {
@@ -405,9 +405,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 73.79,
-      "secondary_pct": 22.36,
-      "accent_pct": 3.84,
+      "dominant_pct": 74.35,
+      "secondary_pct": 21.68,
+      "accent_pct": 3.97,
       "concrete_wool_glazed_pct": 0.0
     }
   }
