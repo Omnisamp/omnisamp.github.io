@@ -411,9 +411,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 57.92,
-      "secondary_pct": 41.65,
-      "accent_pct": 0.43,
+      "dominant_pct": 57.55,
+      "secondary_pct": 42.0,
+      "accent_pct": 0.45,
       "concrete_wool_glazed_pct": 0.0
     }
   }
