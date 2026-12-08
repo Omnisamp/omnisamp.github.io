@@ -185,7 +185,7 @@
         },
         {
           "x": 35,
-          "y": 17,
+          "y": 16,
           "z": 29
         },
         {
@@ -292,7 +292,6 @@
     "surface_blocks": [
       "minecraft:calcite",
       "minecraft:chiseled_tuff_bricks",
-      "minecraft:diorite",
       "minecraft:packed_ice",
       "minecraft:polished_andesite",
       "minecraft:polished_diorite",
@@ -407,9 +406,9 @@
       }
     },
     "color_metrics": {
-      "dominant_pct": 82.63,
-      "secondary_pct": 14.06,
-      "accent_pct": 3.31,
+      "dominant_pct": 82.76,
+      "secondary_pct": 13.95,
+      "accent_pct": 3.29,
       "concrete_wool_glazed_pct": 0.0
     }
   }
