@@ -65,3 +65,23 @@ nav a{min-height:39px;padding-block:7px}
 .lab video{width:100%;aspect-ratio:1604/600;background:#102123;display:block;border-radius:10px;object-fit:contain}
 #guide{margin:16px 0;line-height:1.5}
 @media(max-width:500px){.lab .row>*{flex-basis:100%}.walk .row .btn{flex:1 1 44%;padding:10px}.walkhead{font-size:.93em}}
+.docs .coverpage.brief{min-height:240px;padding:clamp(20px,3vw,32px)}
+.docs .coverpage.brief:after{background:linear-gradient(90deg,#061b20f7 0%,#0b2529ce 43%,#0e222935)}
+.docs .coverpage.brief h1{font:750 clamp(29px,3.5vw,48px)/1.15 system-ui;max-width:100%;margin:.22em 0}
+.docs .coverpage.brief p{max-width:45ch;color:white}
+.docs h1,.docs h2{font-family:system-ui,sans-serif;letter-spacing:-.025em;line-height:1.24}
+.docs h1{font-size:clamp(28px,3.2vw,44px)}.docs section h2{font-size:1.43em}
+.docs section{padding:23px 0}.docs .lead{font-size:1.02em}
+.docs table{margin:16px 0 8px}.docs td,.docs th{padding:11px 13px}
+.docs code{font:600 .94em ui-monospace,monospace;color:var(--act)}
+.docs :is(#commands,#morecmd,#planned) td:nth-child(2){width:29%}
+.lookup{margin:12px 0;font-size:.91em}.lookup label{display:block;font-weight:620}.lookup output{margin-left:10px;color:var(--muted)}
+.lookup input{width:min(100%,460px);display:inline-block;font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:var(--rule);padding:9px 12px;border-radius:8px;margin-top:5px}
+@media(max-width:720px){
+ .docs .coverpage.brief:after{background:linear-gradient(90deg,#051c22f5,#051c22af)}
+ .docs :is(#commands,#morecmd,#planned) td:nth-child(2){width:auto}
+ .docs :is(#commands,#morecmd,#planned) tr:not([hidden]){display:grid;grid-template-columns:1fr 1.25fr}
+ .docs :is(#commands,#morecmd,#planned) td+td:before{display:none}
+ .docs :is(#commands,#morecmd,#planned) td:nth-child(2){background:var(--wash);text-align:right}
+ .docs :is(#commands,#morecmd,#planned) td:last-child{grid-column:1/-1;padding-top:10px}
+}
