@@ -135,3 +135,9 @@ footer{max-width:none;margin:36px 0 0;padding:18px 0 0;border-top:var(--rule);ju
 @media(max-width:800px){.sheetlab{grid-template-columns:1fr;gap:12px}#sheets{max-height:210px}#sheets img{width:36px;height:36px}}
 
 main section[id] {scroll-margin-top:84px}
+.fabric{background:#1c2b3b;position:relative;isolation:isolate;max-width:540px;margin:16px auto;border-radius:14px;overflow:hidden;aspect-ratio:2}
+.fabric img{position:absolute;inset:0;width:100%;height:auto;image-rendering:pixelated}
+.fabric img[hidden]{display:none}
+.fabric-options{display:flex;gap:.6em 1em;flex-wrap:wrap;align-items:center;justify-content:center}
+.fabric-options label{cursor:pointer;display:inline-flex;gap:.35em;align-items:center}
+.fabric-options input{accent-color:var(--act);width:1.08em;height:1.08em}

@@ -12,3 +12,8 @@
  el('restart').onclick=()=>{inputs.forEach(x=>x.value=x.defaultValue);calculate()}
  calculate()
 })()
+document.querySelectorAll('[data-price]').forEach(button=>button.onclick=()=>{
+ const input=document.getElementById('price')
+ input.value=button.dataset.price
+ input.dispatchEvent(new Event('input'))
+})

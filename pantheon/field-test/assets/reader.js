@@ -29,3 +29,8 @@ for(let b of document.querySelectorAll('[data-half]')){
 }
 document.addEventListener('play',e=>document.querySelectorAll('video').forEach(x=>{if(e.target!==x)x.pause()}),true)
 })();
+for (const check of document.querySelectorAll('[data-layer]')){
+  const render=()=>{document.getElementById(check.dataset.layer).hidden=!check.checked}
+  check.addEventListener('change',render)
+  render()
+}

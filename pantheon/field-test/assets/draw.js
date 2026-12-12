@@ -24,8 +24,9 @@ function display(msg){
  for(let id in totals){
  let d=relics[id],b=s.bag.find(q=>q.id===+id),node=document.createElement('div')
  node.innerHTML='<b>'+d.name+' × '+totals[id]+'</b><br><span class="mini">'+(d.t===2?'Số thử #'+String(b.serial).padStart(3,'0')+' · ':'')+(d.t===1?'Không giới hạn · mất khi chết':'Bản đang cầm còn '+b.left+' lượt')+'</span>'
- let btn=document.createElement('button');btn.textContent='Dùng 1 lần'
+ let btn=document.createElement('button');btn.textContent=d.id==='sontinh'?'Thử nhận đòn':'Dùng 1 lần'
  btn.onclick=()=>{
+ if(d.id==='sontinh'){display('Nón Tản Viên · '+(Math.random()<.25?'Núi dựng lên.':'Chưa kích hoạt.')+' Mỗi lần thử giả định đã hồi xong.');return}
  let used=d.t!==1&&--b.left===0
  if(used)s.bag.splice(s.bag.indexOf(b),1)
  display(d.name+(used?' đã hết lượt.':d.t===1?' vẫn còn vì nhân vật chưa chết.':' còn '+b.left+' lượt.'))
