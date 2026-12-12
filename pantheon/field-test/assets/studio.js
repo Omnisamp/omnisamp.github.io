@@ -108,7 +108,21 @@ async function openMap(){
 }
 
 async function openItem(d){
- const c=$('model'),s=studio(c),obj=await bb(await fetch('models/'+d.id+'.bbmodel').then(r=>r.json()))
+ const c=$('model'),s=studio(c),path=id=>(d.fx?'effects/':'models/')+id+'.bbmodel'
+ let obj=await bb(await fetch(path(d.id)).then(r=>r.json())),seq=0
+ if(d.fx)$('effect').onchange=async e=>{
+  const id=e.target.value, n=++seq
+  try{
+   const next=await bb(await fetch(path(id)).then(r=>r.json()))
+   if(n!==seq)return
+   s.scene.remove(obj.root)
+   obj.root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){o.material.map?.dispose();o.material.dispose()}})
+   obj=next;s.scene.add(obj.root)
+   $('sourcefx').href=path(id);$('fail').hidden=true
+   document.body.dataset.effect=id
+   zoom=1;a=-.38;b=.14
+  }catch(err){$('fail').hidden=false}
+ }
  s.scene.add(obj.root)
  let a=-.38,b=.14,zoom=1,rot=!matchMedia('(prefers-reduced-motion: reduce)').matches
  function spin(v){rot=v;$('spin').textContent=v?'Dừng xoay':'Tự xoay'}
