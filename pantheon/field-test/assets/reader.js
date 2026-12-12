@@ -20,7 +20,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$('closeMenu').click();if(e.k
 addEventListener('scroll',()=>{$('progress').style.width=100*scrollY/Math.max(1,root.scrollHeight-innerHeight)+'%'},{passive:true})
 document.querySelector('nav [aria-current]')?.scrollIntoView({block:'nearest'})
 for(let b of document.querySelectorAll('[data-film]')){
- b.onclick=()=>{let v=$(b.dataset.target);v.src=b.dataset.film;v.poster='';v.play().catch(()=>{});for(let f of b.parentElement.querySelectorAll('button')) f.classList.toggle('primary',b===f)}
+ b.onclick=()=>{let v=$(b.dataset.target);v.src=b.dataset.film;v.poster='';v.playbackRate=v.defaultPlaybackRate;v.play().catch(()=>{});for(let f of b.parentElement.querySelectorAll('[data-film]')) f.classList.toggle('primary',b===f)}
+}
+for(let b of document.querySelectorAll('[data-half]')){
+ b.onclick=()=>{let v=$(b.dataset.half),slow=v.defaultPlaybackRate===1
+ v.playbackRate=v.defaultPlaybackRate=slow ? 0.5 : 1;b.setAttribute('aria-pressed',slow)
+ b.classList.toggle('primary',slow);v.play().catch(()=>{})}
 }
 document.addEventListener('play',e=>document.querySelectorAll('video').forEach(x=>{if(e.target!==x)x.pause()}),true)
 })();
