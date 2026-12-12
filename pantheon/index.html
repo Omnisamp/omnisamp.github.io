@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="Kế hoạch OmniSMP với tám thần khí Ai Cập, bốn đền thử thách và công cụ tính cân bằng.">
+<title>Pantheon of Egypt · OmniSMP</title><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='38' height='38' aria-hidden='true'><rect width='40' height='40' rx='10' fill='%23103f45'/><circle cx='20' cy='14' r='7' fill='%23ffd386'/><path d='M4 30 15 15l7 10 5-7 10 12Z' fill='%23e69844'/><path d='m15 15-1 15h12Zm12 3-1 12h11Z' fill='%23ad582d'/><path d='M4 31h32' stroke='%23fdd58a' stroke-width='2'/></svg>">
+<style>*{box-sizing:border-box}
+:root{--bg:#fffefa;--panel:#f6f6f1;--line:#dfE4dd;--ink:#243636;--muted:#576b69;--head:#123c40;--act:#04665f;--wash:#e3f1eb;--gold:#915514;--paper:#fff5df;--rail:292px;--bar:66px;--gap:clamp(24px,5vw,80px);--reading:18px;--radius:12px;--content:868px;--rule:1px solid var(--line);color-scheme:light}
+:root.night{--bg:#112124;--panel:#172b2e;--line:#32494b;--ink:#d7e5e4;--muted:#adc2bf;--head:#f5f4e8;--act:#8fdfd1;--wash:#1d403f;--gold:#f3c17b;--paper:#353228;color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a{color:var(--act);text-underline-offset:.2em}button,a{touch-action:manipulation}button,input{font:inherit;color:inherit}button,aside a,.jump a,footer a,#matches a{display:flex;align-items:center;gap:10px;min-height:44px;min-width:44px;border-radius:8px;text-decoration:none}button{justify-content:center;background:none;border:none;cursor:pointer;padding:0 10px}button:hover,nav a:hover,#matches a:hover,#matches a:focus-visible,.jump a:hover,footer a:hover{background:var(--wash);color:var(--act)}button:disabled{opacity:.38;cursor:default}
+.skip{position:fixed;top:-100px;z-index:10;background:var(--bg);padding:12px}.skip:focus{top:0}
+aside{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--panel);border-right:var(--rule);display:flex;flex-direction:column;padding:0 16px;z-index:6}
+.brand{display:flex;align-items:center;justify-content:space-between;min-height:80px;padding-left:6px}.brand a{font-weight:750;letter-spacing:-.8px;font-size:23px;color:var(--head)}
+#find{justify-content:start;border:var(--rule);background:var(--bg);font-size:14px;color:var(--muted);margin:3px 4px 16px;padding:0 12px}#find:hover{border-color:var(--act)}
+kbd{margin-left:auto;padding:1px 7px;border-radius:5px;border:var(--rule);font:14px system-ui}
+nav{overflow-y:auto;scrollbar-width:thin;padding:0 4px 40px;margin:0 -5px;overscroll-behavior:contain}nav a{color:var(--ink);font-size:14px;line-height:1.4;padding:8px 10px;font-weight:500}nav a[aria-current]{color:var(--act);background:var(--wash);font-weight:700}nav a span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;width:20px;flex-shrink:0}
+.group,.label,.eyebrow{text-transform:uppercase;font-size:12px;font-weight:750;letter-spacing:1.35px;color:var(--gold)}
+.group{margin:22px 10px 7px;font-size:11px}
+#shell{margin-left:var(--rail)}header{position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:var(--rule)}.bar,main{margin:auto;max-width:var(--content);width:calc(100% - 2 * var(--gap))}.bar{height:var(--bar);display:flex;align-items:center;gap:10px}
+#where{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:14px;font-weight:550}
+#progress{position:absolute;bottom:-1px;left:0;background:var(--act);height:3px;width:0}
+.size{display:flex;position:relative;padding-right:10px;font-weight:600}.size:after{content:"";position:absolute;right:0;top:12px;bottom:12px;border-right:var(--rule)}
+#openMenu,#closeMenu,#mobileSearch,.i-sun,.night .i-moon{display:none}.night .i-sun{display:block}
+main{font-size:var(--reading);line-height:1.78;overflow-wrap:anywhere}
+section{padding:42px 0;border-bottom:var(--rule);scroll-margin-top:var(--bar);outline:0!important}
+section :is(h2,h3,p,ol,ul,pre,blockquote,.label){max-width:720px;margin:1.1em auto 0}
+section>:first-child{margin-top:0}
+#s0{padding-top:30px}.cover{position:relative;border-radius:16px;overflow:hidden;isolation:isolate;background:#092e37;color:#fff7dd;min-height:262px;display:flex;align-items:center}
+.nile{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.covertext{padding:30px 5%}.eyebrow{color:#ffdb95;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:26px;height:2px;background:currentColor}
+h1,h2{font-family:Georgia,"Liberation Serif",serif;letter-spacing:-.025em;text-wrap:balance;line-height:1.17}
+h1{margin:15px 0 22px;font-size:clamp(48px,4.65vw,70px);line-height:.98;letter-spacing:-.035em}
+.edition{font-size:13px;font-weight:500;color:#f2efe3}
+.jump{display:flex;gap:6px;justify-content:space-between;padding:10px 0;border-bottom:var(--rule);margin-bottom:32px}
+.jump a,footer a{font-size:15px;font-weight:620;padding:0 10px}.jump svg{width:16px}
+.label{display:flex;align-items:center;gap:10px}.label span{width:14px;border-top:1px solid}
+section h2{font-size:2em;margin-top:.45em;color:var(--head)}
+section h3{font-size:1.23em;color:var(--head);line-height:1.42;margin:1.6em auto 0;text-wrap:balance}
+h3 em{font-weight:500;font-style:normal;color:var(--act)}h3 small{display:block;font-size:.72em;color:var(--gold);margin-top:4px}
+section h3+p,section h3+ul{margin-top:.55em}strong{color:var(--head)}section :is(ul,ol){padding-left:1.45em}li+li{margin-top:.78em}li::marker{color:var(--act);font-weight:650}
+blockquote{border-left:3px solid var(--gold);padding:5px 0 5px 22px;color:var(--head);font-size:1.04em;line-height:1.6;font-weight:500}blockquote p{margin:0!important}
+pre,.map{background:var(--panel);padding:18px;border:var(--rule);border-radius:var(--radius);white-space:pre-wrap;word-break:break-word;font:inherit}code{font-size:.86em;white-space:pre-wrap;background:var(--panel);color:var(--act)}
+.scroll,.map,fieldset,.out{margin:24px auto}
+table{width:100%;border:var(--rule);border-spacing:0;border-radius:var(--radius);overflow:hidden;text-align:left;font-size:.9em;line-height:1.63}
+td,th{vertical-align:top;padding:15px 17px}td{border-top:var(--rule)}th{color:var(--head);background:var(--wash);font-weight:680}
+td:first-child{width:23%;font-weight:620;color:var(--head)}tbody tr:nth-child(even){background:var(--panel)}
+.map{background:var(--wash);display:grid;gap:16px;position:relative;text-align:center;font-size:.85em;isolation:isolate}.map:before{content:"";position:absolute;inset:40px 50%;width:2px;background:var(--act);z-index:-1}
+.map div{display:flex;justify-content:space-evenly;gap:6px;align-items:center}.map b{background:var(--bg);border-radius:8px;padding:8px;justify-self:center}.map small{display:block}
+fieldset{padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;min-width:0}label{font-weight:550;font-size:.9em}output{float:right;color:var(--act);font-weight:bold}input[type=range]{width:100%;margin:0;height:44px;display:block;accent-color:var(--act);cursor:pointer}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.out div{background:var(--wash);padding:18px;font-size:.85em;border-radius:var(--radius)}.out b{color:var(--act);font-size:1.7em;display:block;line-height:1.3}
+#reset{border:1px solid var(--act);color:var(--act);padding:0 18px;margin:24px auto 0;font-size:.9em}
+footer{display:flex;justify-content:center;padding:25px 0 70px}
+dialog{width:min(600px,94vw);padding:0;color:var(--ink);background:var(--bg);border:var(--rule);border-radius:14px;position:fixed;margin:10vh auto auto;max-height:77dvh}
+dialog::backdrop,#shade{background:#081c22a8}#shade{inset:0;position:fixed;z-index:5}body:has(dialog[open]),body.drawer{overflow:hidden}
+form{display:flex;gap:12px;align-items:center;padding:8px 12px 8px 20px;border-bottom:var(--rule)}form input{width:100%;min-width:0;font-size:16px;background:none;border:none;height:44px}form input:focus{outline:none}form:focus-within{border-color:var(--act)}
+#matches{max-height:58dvh;overflow:auto;padding:12px}#matches a{display:block;padding:12px;font-size:16px;font-weight:600}#matches small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:5px;line-height:1.55}#matches p{padding:8px;color:var(--muted)}
+@media(max-width:1100px){:root{--gap:28px;--rail:268px}}
+@media(max-width:960px){:root{--bar:58px;--rail:min(320px,90vw)}#shell{margin:0}aside{display:none}.drawer aside,#openMenu,#closeMenu,#mobileSearch{display:flex}.bar{gap:3px;width:calc(100% - 24px)}.size{padding-right:4px}.size button{padding:0 6px}.cover{min-height:235px}}
+@media(max-width:720px){
+:root{--gap:20px;--reading:17px}
+#s0{padding-top:16px}.cover{min-height:198px}.covertext{padding:23px 18px}.nile{width:116%;left:-10%}.eyebrow{font-size:10px;letter-spacing:1px}.eyebrow:before{display:none}h1{font-size:clamp(34px,8.3vw,48px)}.edition{font-size:12px}.cover:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#082f38a6,transparent 25%)}
+section{padding:32px 0}section h2{font-size:1.72em}.label{font-size:10px;letter-spacing:.8px;gap:6px;flex-wrap:wrap}.jump{margin-bottom:24px;padding:5px 0}.jump a{font-size:13px;padding:0 3px;text-align:center;line-height:1.4;justify-content:center}.jump svg{display:none}
+blockquote{padding-left:16px}
+table,tbody,tr,td{display:block}table{border:0;font-size:.95em;border-radius:0}tr{border:var(--rule);border-radius:var(--radius);overflow:hidden}tr+tr{margin-top:15px}tbody tr:nth-child(even){background:var(--bg)}td,td:first-child{width:auto;border:0;padding:14px 16px}td:first-child{background:var(--wash);font-weight:700}td+td:before{content:attr(data-name);display:block;font-weight:650;color:var(--gold);font-size:.88em;margin-bottom:3px}td+td+td{padding-top:0}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}fieldset,.out{grid-template-columns:1fr;gap:8px}.out div{display:flex;align-items:center;gap:10px;padding:14px}.map{padding:8px;font-size:.8em}.map b{padding:5px}
+}
+@media(max-width:420px){#where{font-size:13px}.nile{width:138%;left:-25%}.covertext{padding-left:14px}.size button{font-size:15px}.bar{width:calc(100% - 8px);gap:0}.jump a{font-size:12.5px}}
+@media print{aside,header,.jump,dialog,footer,#reset{display:none!important}#shell{margin:0}main{width:100%;font-size:11pt}section{break-before:page;padding:0;border:0}#s0{break-before:auto}tr,blockquote,li,.map{break-inside:avoid}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+
+main section [id]{scroll-margin-top:calc(var(--bar) + 20px)}
+main section :target{background-color:var(--paper);outline:4px solid var(--paper)}
+section .label + h2{margin-top:12px}
+section > h3:first-of-type,section > h3{margin-top:1.55em}
+section > h3 + p,section > h3 + ul{margin-top:10px}
+@media(max-width:720px){
+.cover:before{background:linear-gradient(0deg,#082f38 0%,#082f38d9 15%,transparent 32%),linear-gradient(90deg,#082f38 0%,#082f38b0 36%,transparent 62%)}
+.covertext{padding-bottom:14px}
+.edition{position:absolute;bottom:13px;left:18px}
+.nile{width:130%;left:-16%}
+h1{margin:12px 0 34px}
+}
+@media(max-width:420px){
+.nile{width:148%;left:-29%;height:88%}
+.cover{min-height:189px}
+.cover:before{background:linear-gradient(0deg,#082f38 0%,#082f38ed 13%,transparent 32%),linear-gradient(90deg,#082f38 0%,#082f38bf 38%,transparent 66%)}
+.edition{left:14px}
+}
+</style></head>
+<body><a href="#s0" class="skip">Đến nội dung</a>
+<div id="shade" hidden></div>
+<aside id="drawer" aria-label="Mục lục">
+<div class="brand"><a href="#s0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#103f45"/><circle cx="20" cy="14" r="7" fill="#ffd386"/><path d="M4 30 15 15l7 10 5-7 10 12Z" fill="#e69844"/><path d="m15 15-1 15h12Zm12 3-1 12h11Z" fill="#ad582d"/><path d="M4 31h32" stroke="#fdd58a" stroke-width="2"/></svg>OmniSMP</a><button type="button" id="closeMenu" title="Đóng mục lục" aria-label="Đóng mục lục" ><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<button id="find"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg>Tìm trong tài liệu <kbd>/</kbd></button>
+<nav><a href="#s0"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-book"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Giới thiệu</a><a href="#calc"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-calc"><path d="M5 2h14v20H5zM8 6h8M8 11h1m3 0h1m3 0h.1M8 15h1m3 0h1m3 0h.1M8 19h1m3 0h1m3 0h.1"/></svg>Thử cân bằng</a><div class="group">Tổng quan</div><a href="#s1"><span>01</span>Định hướng SMP</a><a href="#s2"><span>02</span>Tâm lý người chơi</a><a href="#s3"><span>03</span>Core Horizon</a><a href="#s4"><span>04</span>Thay đổi trên core</a><div class="group">Hành trình người chơi</div><a href="#s5"><span>05</span>30 phút đầu tiên</a><a href="#s6"><span>06</span>Các mốc phát triển</a><a href="#s7"><span>07</span>Mở khóa và tinh thông</a><div class="group">Thần khí và đền</div><a href="#s8"><span>08</span>Ra, Sobek, Horus và Seth</a><a href="#s9"><span>09</span>Anubis, Osiris, Isis và Thoth</a><a href="#s10"><span>10</span>Thần khí trong sinh tồn</a><a href="#s11"><span>11</span>Cảng và đền thử nghiệm</a><a href="#s12"><span>12</span>Thủ lĩnh và bốn tuyến đền</a><div class="group">Thế giới SMP</div><a href="#s13"><span>13</span>Kinh tế và cân bằng</a><a href="#s14"><span>14</span>Làng và công trình chung</a><a href="#s15"><span>15</span>Luật chơi và tổ đội</a><a href="#s16"><span>16</span>Giao diện và âm thanh</a><div class="group">Triển khai</div><a href="#s17"><span>17</span>Tích hợp với core</a><a href="#s18"><span>18</span>Vận hành đền</a><a href="#s19"><span>19</span>Kế hoạch sản xuất</a><a href="#s20"><span>20</span>Kiểm thử và đánh giá</a></nav></aside>
+<div id="shell"><header><div class="bar">
+<button type="button" id="openMenu" title="Mở mục lục" aria-label="Mở mục lục" aria-controls="drawer" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-menu"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<span id="where">Pantheon of Egypt</span>
+<button type="button" id="mobileSearch" title="Tìm kiếm" aria-label="Tìm kiếm" ><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg></button>
+<div class="size"><button type="button" id="less" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ" >A−</button><button type="button" id="more" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ" >A+</button></div>
+<button type="button" id="dark" title="Chuyển sang nền tối" aria-label="Chuyển sang nền tối" ><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-moon"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-sun"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+</div><div id="progress"></div></header>
+<main><section id="s0" tabindex="-1">
+<div class="cover"><svg class="nile" viewBox="0 0 320 100" aria-hidden="true" preserveAspectRatio="none" shape-rendering="crispEdges"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#123b4b"/><stop offset=".26" stop-color="#548787"/><stop offset=".47" stop-color="#f4ae64"/><stop offset=".63" stop-color="#ffce71"/></linearGradient>
+<linearGradient id="river" x2="0" y2="1"><stop stop-color="#f9af64"/><stop offset=".3" stop-color="#50958d"/><stop offset="1" stop-color="#0a3540"/></linearGradient>
+<linearGradient id="veil"><stop offset=".15" stop-color="#082f38"/><stop offset=".37" stop-color="#082f38" stop-opacity=".93"/><stop offset=".61" stop-color="#082f38" stop-opacity="0"/></linearGradient>
+</defs><rect x="0" y="0" width="320" height="100" fill="url(#sky)"/><rect x="46" y="16" width="1" height="1" fill="#d1dbc4"/><rect x="97" y="25" width="1" height="1" fill="#609999"/><rect x="241" y="5" width="1" height="1" fill="#609999"/><rect x="62" y="5" width="1" height="1" fill="#609999"/><rect x="97" y="18" width="1" height="1" fill="#d1dbc4"/><rect x="158" y="23" width="1" height="1" fill="#609999"/><rect x="111" y="5" width="1" height="1" fill="#609999"/><rect x="56" y="22" width="1" height="1" fill="#609999"/><rect x="71" y="5" width="1" height="1" fill="#d1dbc4"/><rect x="158" y="18" width="1" height="1" fill="#609999"/><rect x="269" y="17" width="1" height="1" fill="#609999"/><rect x="251" y="7" width="1" height="1" fill="#609999"/><rect x="87" y="4" width="1" height="1" fill="#d1dbc4"/><rect x="50" y="25" width="1" height="1" fill="#609999"/><rect x="246" y="11" width="1" height="1" fill="#609999"/><rect x="141" y="7" width="1" height="1" fill="#609999"/><rect x="209" y="13" width="1" height="1" fill="#d1dbc4"/><rect x="226" y="20" width="1" height="1" fill="#609999"/><rect x="166" y="7" width="1" height="1" fill="#609999"/><rect x="151" y="14" width="1" height="1" fill="#609999"/><rect x="70" y="2" width="1" height="1" fill="#d1dbc4"/><rect x="132" y="12" width="1" height="1" fill="#609999"/><rect x="108" y="7" width="1" height="1" fill="#609999"/><rect x="115" y="27" width="1" height="1" fill="#609999"/><rect x="232" y="1" width="1" height="1" fill="#d1dbc4"/><rect x="84" y="24" width="1" height="1" fill="#609999"/><rect x="311" y="28" width="1" height="1" fill="#609999"/><rect x="264" y="21" width="1" height="1" fill="#609999"/><rect x="151" y="7" width="1" height="1" fill="#d1dbc4"/><rect x="261" y="24" width="1" height="1" fill="#609999"/><rect x="228" y="7" width="1" height="1" fill="#609999"/><rect x="209" y="21" width="1" height="1" fill="#609999"/><rect x="152" y="16" width="1" height="1" fill="#d1dbc4"/><rect x="61" y="9" width="1" height="1" fill="#609999"/><rect x="212" y="10" width="1" height="1" fill="#609999"/><rect x="211" y="19" width="1" height="1" fill="#609999"/><rect x="242" y="16" width="1" height="1" fill="#d1dbc4"/><rect x="201" y="7" width="1" height="1" fill="#609999"/><rect x="88" y="26" width="1" height="1" fill="#609999"/><rect x="196" y="29" width="1" height="1" fill="#609999"/><rect x="130" y="18" width="1" height="1" fill="#d1dbc4"/><rect x="319" y="27" width="1" height="1" fill="#609999"/><rect x="191" y="3" width="1" height="1" fill="#609999"/><rect x="128" y="7" width="1" height="1" fill="#609999"/><rect x="54" y="26" width="1" height="1" fill="#d1dbc4"/><rect x="231" y="23" width="1" height="1" fill="#609999"/><rect x="88" y="22" width="1" height="1" fill="#609999"/><rect x="244" y="10" width="1" height="1" fill="#609999"/><rect x="196" y="21" width="1" height="1" fill="#d1dbc4"/><rect x="140" y="4" width="1" height="1" fill="#609999"/><rect x="272" y="7" width="1" height="1" fill="#609999"/><rect x="210" y="15" width="1" height="1" fill="#609999"/><rect x="246" y="26" width="1" height="1" fill="#d1dbc4"/><rect x="64" y="18" width="1" height="1" fill="#609999"/><rect x="100" y="9" width="1" height="1" fill="#609999"/><rect x="90" y="28" width="1" height="1" fill="#609999"/><rect x="101" y="7" width="1" height="1" fill="#d1dbc4"/><rect x="142" y="11" width="1" height="1" fill="#609999"/><rect x="123" y="23" width="1" height="1" fill="#609999"/><rect x="117" y="16" width="1" height="1" fill="#609999"/><rect x="184" y="32" width="38" height="1" fill="#e4ae75"/><rect x="196" y="31" width="12" height="1" fill="#ecc884"/><rect x="251" y="38" width="48" height="1" fill="#e4ae75"/><rect x="267" y="37" width="16" height="1" fill="#ecc884"/><rect x="295" y="26" width="30" height="1" fill="#e4ae75"/><rect x="305" y="25" width="10" height="1" fill="#ecc884"/><rect x="210" y="22" width="20" height="1" fill="#e4ae75"/><rect x="216" y="21" width="6" height="1" fill="#ecc884"/><rect x="166" y="43" width="60" height="1" fill="#e4ae75"/><rect x="186" y="42" width="20" height="1" fill="#ecc884"/><rect x="224" y="23" width="1" height="1" fill="#fff3b0"/><rect x="218" y="24" width="13" height="1" fill="#fff3b0"/><rect x="216" y="25" width="17" height="1" fill="#fff3b0"/><rect x="214" y="26" width="21" height="1" fill="#fff3b0"/><rect x="213" y="27" width="23" height="1" fill="#fff3b0"/><rect x="212" y="28" width="25" height="1" fill="#fff3b0"/><rect x="211" y="29" width="27" height="1" fill="#fff3b0"/><rect x="210" y="30" width="29" height="1" fill="#fff3b0"/><rect x="210" y="31" width="29" height="1" fill="#fff3b0"/><rect x="209" y="32" width="31" height="1" fill="#fff3b0"/><rect x="209" y="33" width="31" height="1" fill="#fff3b0"/><rect x="208" y="34" width="33" height="1" fill="#fff3b0"/><rect x="208" y="35" width="33" height="1" fill="#fff3b0"/><rect x="207" y="36" width="35" height="1" fill="#fff3b0"/><rect x="207" y="37" width="35" height="1" fill="#fff3b0"/><rect x="207" y="38" width="35" height="1" fill="#fff3b0"/><rect x="207" y="39" width="35" height="1" fill="#fff3b0"/><rect x="207" y="40" width="35" height="1" fill="#fff3b0"/><rect x="207" y="41" width="35" height="1" fill="#fff3b0"/><rect x="207" y="42" width="35" height="1" fill="#fff3b0"/><rect x="207" y="43" width="35" height="1" fill="#fff3b0"/><rect x="207" y="44" width="35" height="1" fill="#fff3b0"/><rect x="208" y="45" width="33" height="1" fill="#ffdf8d"/><rect x="208" y="46" width="33" height="1" fill="#ffdf8d"/><rect x="209" y="47" width="31" height="1" fill="#ffdf8d"/><rect x="209" y="48" width="31" height="1" fill="#ffdf8d"/><rect x="210" y="49" width="29" height="1" fill="#ffdf8d"/><rect x="210" y="50" width="29" height="1" fill="#ffdf8d"/><rect x="211" y="51" width="27" height="1" fill="#ffdf8d"/><rect x="212" y="52" width="25" height="1" fill="#ffdf8d"/><rect x="213" y="53" width="23" height="1" fill="#ffdf8d"/><rect x="214" y="54" width="21" height="1" fill="#ffdf8d"/><rect x="216" y="55" width="17" height="1" fill="#ffdf8d"/><rect x="218" y="56" width="13" height="1" fill="#ffdf8d"/><rect x="224" y="57" width="1" height="1" fill="#ffdf8d"/><path d="M247 22h2v1h1v-1h2v1h-1v1h-3v-1h-1Z" fill="#1b4448"/><path d="M254 25h2v1h1v-1h2v1h-1v1h-3v-1h-1Z" fill="#1b4448"/><path d="M243 28h2v1h1v-1h2v1h-1v1h-3v-1h-1Z" fill="#1b4448"/><path d="M0 54H134v-4h26v2h9v2h14v1h7v2h50v-4h29v-3h42v5h9v19H0Z" fill="#bb7852"/><rect x="188" y="43" width="1" height="1" fill="#97574c"/><rect x="188" y="43" width="1" height="1" fill="#e4a75f"/><rect x="187" y="44" width="3" height="1" fill="#97574c"/><rect x="187" y="44" width="2" height="1" fill="#e4a75f"/><rect x="186" y="45" width="5" height="1" fill="#97574c"/><rect x="186" y="45" width="4" height="1" fill="#e4a75f"/><rect x="185" y="46" width="7" height="1" fill="#97574c"/><rect x="185" y="46" width="5" height="1" fill="#e4a75f"/><rect x="184" y="47" width="9" height="1" fill="#97574c"/><rect x="184" y="47" width="6" height="1" fill="#e4a75f"/><rect x="182" y="48" width="13" height="1" fill="#97574c"/><rect x="182" y="48" width="9" height="1" fill="#e4a75f"/><rect x="181" y="49" width="15" height="1" fill="#97574c"/><rect x="181" y="49" width="10" height="1" fill="#e4a75f"/><rect x="181" y="49" width="1" height="1" fill="#ffd388"/><rect x="189" y="49" width="3" height="1" fill="#ffd388"/><rect x="180" y="50" width="17" height="1" fill="#97574c"/><rect x="180" y="50" width="11" height="1" fill="#e4a75f"/><rect x="179" y="51" width="19" height="1" fill="#97574c"/><rect x="179" y="51" width="13" height="1" fill="#e4a75f"/><rect x="178" y="52" width="21" height="1" fill="#97574c"/><rect x="178" y="52" width="14" height="1" fill="#e4a75f"/><rect x="178" y="52" width="3" height="1" fill="#ffd388"/><rect x="188" y="52" width="4" height="1" fill="#ffd388"/><rect x="177" y="53" width="23" height="1" fill="#97574c"/><rect x="177" y="53" width="15" height="1" fill="#e4a75f"/><rect x="176" y="54" width="25" height="1" fill="#97574c"/><rect x="176" y="54" width="17" height="1" fill="#e4a75f"/><rect x="175" y="55" width="27" height="1" fill="#97574c"/><rect x="175" y="55" width="18" height="1" fill="#e4a75f"/><rect x="175" y="55" width="5" height="1" fill="#ffd388"/><rect x="177" y="55" width="1" height="1" fill="#ffd388"/><rect x="173" y="56" width="31" height="1" fill="#97574c"/><rect x="173" y="56" width="20" height="1" fill="#e4a75f"/><rect x="172" y="57" width="33" height="1" fill="#97574c"/><rect x="172" y="57" width="22" height="1" fill="#e4a75f"/><rect x="171" y="58" width="35" height="1" fill="#97574c"/><rect x="171" y="58" width="23" height="1" fill="#e4a75f"/><rect x="171" y="58" width="4" height="1" fill="#ffd388"/><rect x="176" y="58" width="4" height="1" fill="#ffd388"/><rect x="170" y="59" width="37" height="1" fill="#97574c"/><rect x="170" y="59" width="24" height="1" fill="#e4a75f"/><rect x="169" y="60" width="39" height="1" fill="#97574c"/><rect x="169" y="60" width="26" height="1" fill="#e4a75f"/><rect x="168" y="61" width="41" height="1" fill="#97574c"/><rect x="168" y="61" width="27" height="1" fill="#e4a75f"/><rect x="168" y="61" width="1" height="1" fill="#ffd388"/><rect x="177" y="61" width="4" height="1" fill="#ffd388"/><rect x="167" y="62" width="43" height="1" fill="#97574c"/><rect x="167" y="62" width="28" height="1" fill="#e4a75f"/><rect x="166" y="63" width="45" height="1" fill="#97574c"/><rect x="166" y="63" width="30" height="1" fill="#e4a75f"/><rect x="164" y="64" width="49" height="1" fill="#97574c"/><rect x="164" y="64" width="32" height="1" fill="#e4a75f"/><rect x="164" y="64" width="4" height="1" fill="#ffd388"/><rect x="176" y="64" width="2" height="1" fill="#ffd388"/><rect x="163" y="65" width="51" height="1" fill="#97574c"/><rect x="163" y="65" width="33" height="1" fill="#e4a75f"/><rect x="286" y="32" width="1" height="1" fill="#874644"/><rect x="286" y="32" width="1" height="1" fill="#dda161"/><rect x="285" y="33" width="3" height="1" fill="#874644"/><rect x="285" y="33" width="2" height="1" fill="#dda161"/><rect x="284" y="34" width="5" height="1" fill="#874644"/><rect x="284" y="34" width="4" height="1" fill="#dda161"/><rect x="283" y="35" width="7" height="1" fill="#874644"/><rect x="283" y="35" width="5" height="1" fill="#dda161"/><rect x="282" y="36" width="9" height="1" fill="#874644"/><rect x="282" y="36" width="6" height="1" fill="#dda161"/><rect x="280" y="37" width="13" height="1" fill="#874644"/><rect x="280" y="37" width="9" height="1" fill="#dda161"/><rect x="279" y="38" width="15" height="1" fill="#874644"/><rect x="279" y="38" width="10" height="1" fill="#dda161"/><rect x="279" y="38" width="1" height="1" fill="#fac479"/><rect x="281" y="38" width="4" height="1" fill="#fac479"/><rect x="278" y="39" width="17" height="1" fill="#874644"/><rect x="278" y="39" width="11" height="1" fill="#dda161"/><rect x="277" y="40" width="19" height="1" fill="#874644"/><rect x="277" y="40" width="13" height="1" fill="#dda161"/><rect x="276" y="41" width="21" height="1" fill="#874644"/><rect x="276" y="41" width="14" height="1" fill="#dda161"/><rect x="276" y="41" width="5" height="1" fill="#fac479"/><rect x="281" y="41" width="4" height="1" fill="#fac479"/><rect x="275" y="42" width="23" height="1" fill="#874644"/><rect x="275" y="42" width="15" height="1" fill="#dda161"/><rect x="274" y="43" width="25" height="1" fill="#874644"/><rect x="274" y="43" width="17" height="1" fill="#dda161"/><rect x="273" y="44" width="27" height="1" fill="#874644"/><rect x="273" y="44" width="18" height="1" fill="#dda161"/><rect x="273" y="44" width="2" height="1" fill="#fac479"/><rect x="275" y="44" width="2" height="1" fill="#fac479"/><rect x="271" y="45" width="31" height="1" fill="#874644"/><rect x="271" y="45" width="20" height="1" fill="#dda161"/><rect x="270" y="46" width="33" height="1" fill="#874644"/><rect x="270" y="46" width="22" height="1" fill="#dda161"/><rect x="269" y="47" width="35" height="1" fill="#874644"/><rect x="269" y="47" width="23" height="1" fill="#dda161"/><rect x="269" y="47" width="1" height="1" fill="#fac479"/><rect x="288" y="47" width="1" height="1" fill="#fac479"/><rect x="268" y="48" width="37" height="1" fill="#874644"/><rect x="268" y="48" width="24" height="1" fill="#dda161"/><rect x="267" y="49" width="39" height="1" fill="#874644"/><rect x="267" y="49" width="26" height="1" fill="#dda161"/><rect x="266" y="50" width="41" height="1" fill="#874644"/><rect x="266" y="50" width="27" height="1" fill="#dda161"/><rect x="266" y="50" width="5" height="1" fill="#fac479"/><rect x="273" y="50" width="2" height="1" fill="#fac479"/><rect x="265" y="51" width="43" height="1" fill="#874644"/><rect x="265" y="51" width="28" height="1" fill="#dda161"/><rect x="264" y="52" width="45" height="1" fill="#874644"/><rect x="264" y="52" width="30" height="1" fill="#dda161"/><rect x="262" y="53" width="49" height="1" fill="#874644"/><rect x="262" y="53" width="32" height="1" fill="#dda161"/><rect x="262" y="53" width="3" height="1" fill="#fac479"/><rect x="285" y="53" width="2" height="1" fill="#fac479"/><rect x="261" y="54" width="51" height="1" fill="#874644"/><rect x="261" y="54" width="33" height="1" fill="#dda161"/><rect x="260" y="55" width="53" height="1" fill="#874644"/><rect x="260" y="55" width="35" height="1" fill="#dda161"/><rect x="259" y="56" width="55" height="1" fill="#874644"/><rect x="259" y="56" width="36" height="1" fill="#dda161"/><rect x="259" y="56" width="5" height="1" fill="#fac479"/><rect x="289" y="56" width="4" height="1" fill="#fac479"/><rect x="258" y="57" width="57" height="1" fill="#874644"/><rect x="258" y="57" width="37" height="1" fill="#dda161"/><rect x="257" y="58" width="59" height="1" fill="#874644"/><rect x="257" y="58" width="39" height="1" fill="#dda161"/><rect x="256" y="59" width="61" height="1" fill="#874644"/><rect x="256" y="59" width="40" height="1" fill="#dda161"/><rect x="256" y="59" width="2" height="1" fill="#fac479"/><rect x="290" y="59" width="2" height="1" fill="#fac479"/><rect x="255" y="60" width="63" height="1" fill="#874644"/><rect x="255" y="60" width="42" height="1" fill="#dda161"/><rect x="254" y="61" width="65" height="1" fill="#874644"/><rect x="254" y="61" width="43" height="1" fill="#dda161"/><rect x="252" y="62" width="69" height="1" fill="#874644"/><rect x="252" y="62" width="45" height="1" fill="#dda161"/><rect x="252" y="62" width="5" height="1" fill="#fac479"/><rect x="282" y="62" width="3" height="1" fill="#fac479"/><rect x="251" y="63" width="71" height="1" fill="#874644"/><rect x="251" y="63" width="47" height="1" fill="#dda161"/><rect x="250" y="64" width="73" height="1" fill="#874644"/><rect x="250" y="64" width="48" height="1" fill="#dda161"/><rect x="249" y="65" width="75" height="1" fill="#874644"/><rect x="249" y="65" width="49" height="1" fill="#dda161"/><rect x="249" y="65" width="4" height="1" fill="#fac479"/><rect x="270" y="65" width="2" height="1" fill="#fac479"/><rect x="252" y="24" width="1" height="1" fill="#713e3b"/><rect x="252" y="24" width="1" height="1" fill="#ffc665"/><rect x="251" y="25" width="3" height="1" fill="#713e3b"/><rect x="251" y="25" width="2" height="1" fill="#ffc665"/><rect x="250" y="26" width="5" height="1" fill="#713e3b"/><rect x="250" y="26" width="4" height="1" fill="#ffc665"/><rect x="249" y="27" width="7" height="1" fill="#713e3b"/><rect x="249" y="27" width="5" height="1" fill="#ffc665"/><rect x="248" y="28" width="9" height="1" fill="#713e3b"/><rect x="248" y="28" width="6" height="1" fill="#ffc665"/><rect x="246" y="29" width="13" height="1" fill="#713e3b"/><rect x="246" y="29" width="9" height="1" fill="#ffc665"/><rect x="245" y="30" width="15" height="1" fill="#713e3b"/><rect x="245" y="30" width="10" height="1" fill="#ffc665"/><rect x="245" y="30" width="3" height="1" fill="#e59a4b"/><rect x="247" y="30" width="3" height="1" fill="#e59a4b"/><rect x="244" y="31" width="17" height="1" fill="#713e3b"/><rect x="244" y="31" width="11" height="1" fill="#ffc665"/><rect x="243" y="32" width="19" height="1" fill="#713e3b"/><rect x="243" y="32" width="13" height="1" fill="#ffc665"/><rect x="242" y="33" width="21" height="1" fill="#713e3b"/><rect x="242" y="33" width="14" height="1" fill="#ffc665"/><rect x="242" y="33" width="2" height="1" fill="#e59a4b"/><rect x="247" y="33" width="4" height="1" fill="#e59a4b"/><rect x="241" y="34" width="23" height="1" fill="#713e3b"/><rect x="241" y="34" width="15" height="1" fill="#ffc665"/><rect x="240" y="35" width="25" height="1" fill="#713e3b"/><rect x="240" y="35" width="17" height="1" fill="#ffc665"/><rect x="239" y="36" width="27" height="1" fill="#713e3b"/><rect x="239" y="36" width="18" height="1" fill="#ffc665"/><rect x="239" y="36" width="5" height="1" fill="#e59a4b"/><rect x="245" y="36" width="1" height="1" fill="#e59a4b"/><rect x="237" y="37" width="31" height="1" fill="#713e3b"/><rect x="237" y="37" width="20" height="1" fill="#ffc665"/><rect x="236" y="38" width="33" height="1" fill="#713e3b"/><rect x="236" y="38" width="22" height="1" fill="#ffc665"/><rect x="235" y="39" width="35" height="1" fill="#713e3b"/><rect x="235" y="39" width="23" height="1" fill="#ffc665"/><rect x="235" y="39" width="1" height="1" fill="#e59a4b"/><rect x="249" y="39" width="2" height="1" fill="#e59a4b"/><rect x="234" y="40" width="37" height="1" fill="#713e3b"/><rect x="234" y="40" width="24" height="1" fill="#ffc665"/><rect x="233" y="41" width="39" height="1" fill="#713e3b"/><rect x="233" y="41" width="26" height="1" fill="#ffc665"/><rect x="232" y="42" width="41" height="1" fill="#713e3b"/><rect x="232" y="42" width="27" height="1" fill="#ffc665"/><rect x="232" y="42" width="2" height="1" fill="#e59a4b"/><rect x="240" y="42" width="4" height="1" fill="#e59a4b"/><rect x="231" y="43" width="43" height="1" fill="#713e3b"/><rect x="231" y="43" width="28" height="1" fill="#ffc665"/><rect x="230" y="44" width="45" height="1" fill="#713e3b"/><rect x="230" y="44" width="30" height="1" fill="#ffc665"/><rect x="228" y="45" width="49" height="1" fill="#713e3b"/><rect x="228" y="45" width="32" height="1" fill="#ffc665"/><rect x="228" y="45" width="3" height="1" fill="#e59a4b"/><rect x="235" y="45" width="4" height="1" fill="#e59a4b"/><rect x="227" y="46" width="51" height="1" fill="#713e3b"/><rect x="227" y="46" width="33" height="1" fill="#ffc665"/><rect x="226" y="47" width="53" height="1" fill="#713e3b"/><rect x="226" y="47" width="35" height="1" fill="#ffc665"/><rect x="225" y="48" width="55" height="1" fill="#713e3b"/><rect x="225" y="48" width="36" height="1" fill="#ffc665"/><rect x="225" y="48" width="3" height="1" fill="#e59a4b"/><rect x="241" y="48" width="3" height="1" fill="#e59a4b"/><rect x="224" y="49" width="57" height="1" fill="#713e3b"/><rect x="224" y="49" width="37" height="1" fill="#ffc665"/><rect x="223" y="50" width="59" height="1" fill="#713e3b"/><rect x="223" y="50" width="39" height="1" fill="#ffc665"/><rect x="222" y="51" width="61" height="1" fill="#713e3b"/><rect x="222" y="51" width="40" height="1" fill="#ffc665"/><rect x="222" y="51" width="1" height="1" fill="#e59a4b"/><rect x="225" y="51" width="4" height="1" fill="#e59a4b"/><rect x="221" y="52" width="63" height="1" fill="#713e3b"/><rect x="221" y="52" width="42" height="1" fill="#ffc665"/><rect x="220" y="53" width="65" height="1" fill="#713e3b"/><rect x="220" y="53" width="43" height="1" fill="#ffc665"/><rect x="218" y="54" width="69" height="1" fill="#713e3b"/><rect x="218" y="54" width="45" height="1" fill="#ffc665"/><rect x="218" y="54" width="5" height="1" fill="#e59a4b"/><rect x="236" y="54" width="3" height="1" fill="#e59a4b"/><rect x="217" y="55" width="71" height="1" fill="#713e3b"/><rect x="217" y="55" width="47" height="1" fill="#ffc665"/><rect x="216" y="56" width="73" height="1" fill="#713e3b"/><rect x="216" y="56" width="48" height="1" fill="#ffc665"/><rect x="215" y="57" width="75" height="1" fill="#713e3b"/><rect x="215" y="57" width="49" height="1" fill="#ffc665"/><rect x="215" y="57" width="5" height="1" fill="#e59a4b"/><rect x="228" y="57" width="4" height="1" fill="#e59a4b"/><rect x="214" y="58" width="77" height="1" fill="#713e3b"/><rect x="214" y="58" width="51" height="1" fill="#ffc665"/><rect x="213" y="59" width="79" height="1" fill="#713e3b"/><rect x="213" y="59" width="52" height="1" fill="#ffc665"/><rect x="212" y="60" width="81" height="1" fill="#713e3b"/><rect x="212" y="60" width="53" height="1" fill="#ffc665"/><rect x="212" y="60" width="3" height="1" fill="#e59a4b"/><rect x="226" y="60" width="4" height="1" fill="#e59a4b"/><rect x="211" y="61" width="83" height="1" fill="#713e3b"/><rect x="211" y="61" width="55" height="1" fill="#ffc665"/><rect x="209" y="62" width="87" height="1" fill="#713e3b"/><rect x="209" y="62" width="57" height="1" fill="#ffc665"/><rect x="208" y="63" width="89" height="1" fill="#713e3b"/><rect x="208" y="63" width="58" height="1" fill="#ffc665"/><rect x="208" y="63" width="1" height="1" fill="#e59a4b"/><rect x="261" y="63" width="4" height="1" fill="#e59a4b"/><rect x="207" y="64" width="91" height="1" fill="#713e3b"/><rect x="207" y="64" width="60" height="1" fill="#ffc665"/><rect x="206" y="65" width="93" height="1" fill="#713e3b"/><rect x="206" y="65" width="61" height="1" fill="#ffc665"/><rect x="205" y="66" width="95" height="1" fill="#713e3b"/><rect x="205" y="66" width="62" height="1" fill="#ffc665"/><rect x="205" y="66" width="4" height="1" fill="#e59a4b"/><rect x="251" y="66" width="2" height="1" fill="#e59a4b"/><rect x="207" y="67" width="4" height="2" fill="#623e38"/><rect x="234" y="66" width="7" height="3" fill="#623e38"/><rect x="240" y="68" width="3" height="1" fill="#623e38"/><rect x="162" y="67" width="6" height="2" fill="#623e38"/><rect x="268" y="65" width="5" height="4" fill="#623e38"/><rect x="312" y="66" width="7" height="3" fill="#623e38"/><rect x="192" y="65" width="2" height="4" fill="#623e38"/><rect x="163" y="65" width="3" height="4" fill="#623e38"/><rect x="222" y="65" width="2" height="4" fill="#623e38"/><rect x="146" y="66" width="5" height="3" fill="#623e38"/><rect x="215" y="66" width="4" height="3" fill="#623e38"/><rect x="208" y="64" width="4" height="5" fill="#623e38"/><rect x="249" y="67" width="3" height="2" fill="#623e38"/><rect x="300" y="67" width="7" height="2" fill="#623e38"/><rect x="284" y="66" width="2" height="3" fill="#623e38"/><rect x="317" y="64" width="7" height="5" fill="#623e38"/><rect x="194" y="68" width="4" height="1" fill="#623e38"/><rect x="284" y="65" width="4" height="4" fill="#623e38"/><rect x="318" y="65" width="6" height="4" fill="#623e38"/><rect x="212" y="66" width="5" height="3" fill="#623e38"/><rect x="247" y="67" width="6" height="2" fill="#623e38"/><rect x="202" y="65" width="2" height="4" fill="#623e38"/><rect x="292" y="67" width="7" height="2" fill="#623e38"/><rect x="207" y="68" width="5" height="1" fill="#623e38"/><rect x="228" y="66" width="2" height="3" fill="#623e38"/><rect x="286" y="68" width="4" height="1" fill="#623e38"/><rect x="209" y="65" width="5" height="4" fill="#623e38"/><rect x="182" y="68" width="4" height="1" fill="#623e38"/><rect x="226" y="68" width="5" height="1" fill="#623e38"/><rect x="203" y="64" width="5" height="5" fill="#623e38"/><rect x="285" y="67" width="2" height="2" fill="#623e38"/><rect x="151" y="65" width="5" height="4" fill="#623e38"/><rect x="258" y="66" width="5" height="3" fill="#623e38"/><rect x="268" y="68" width="7" height="1" fill="#623e38"/><rect x="312" y="66" width="3" height="3" fill="#623e38"/><rect x="189" y="68" width="5" height="1" fill="#623e38"/><rect x="237" y="68" width="6" height="1" fill="#623e38"/><rect x="246" y="66" width="6" height="3" fill="#623e38"/><rect x="245" y="67" width="5" height="2" fill="#623e38"/><rect x="202" y="68" width="7" height="1" fill="#623e38"/><rect x="260" y="68" width="7" height="1" fill="#623e38"/><rect x="251" y="65" width="5" height="4" fill="#623e38"/><rect x="180" y="64" width="4" height="5" fill="#623e38"/><rect x="255" y="67" width="6" height="2" fill="#623e38"/><rect x="211" y="68" width="5" height="1" fill="#623e38"/><rect x="160" y="67" width="6" height="2" fill="#623e38"/><rect x="224" y="67" width="3" height="2" fill="#623e38"/><rect x="311" y="65" width="5" height="4" fill="#623e38"/><rect x="204" y="66" width="4" height="3" fill="#623e38"/><rect x="233" y="65" width="4" height="4" fill="#623e38"/><rect x="215" y="64" width="5" height="5" fill="#623e38"/><rect x="317" y="65" width="4" height="4" fill="#623e38"/><rect x="163" y="67" width="7" height="2" fill="#623e38"/><rect x="203" y="66" width="3" height="3" fill="#623e38"/><rect x="175" y="68" width="7" height="1" fill="#623e38"/><rect x="225" y="66" width="7" height="3" fill="#623e38"/><rect x="261" y="65" width="3" height="4" fill="#623e38"/><rect x="166" y="64" width="2" height="5" fill="#623e38"/><rect x="231" y="64" width="5" height="5" fill="#623e38"/><rect x="268" y="66" width="3" height="3" fill="#623e38"/><rect x="257" y="65" width="3" height="4" fill="#623e38"/><rect x="161" y="66" width="6" height="3" fill="#623e38"/><rect x="228" y="66" width="4" height="3" fill="#623e38"/><rect x="286" y="68" width="4" height="1" fill="#623e38"/><rect x="176" y="64" width="7" height="5" fill="#623e38"/><g transform="translate(182 70) scale(0.43)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#43383a"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/></g></g><g transform="translate(188 70) scale(0.30)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#43383a"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/></g></g><g transform="translate(270 69) scale(0.30)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#43383a"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/></g></g><g transform="translate(285 69) scale(0.37)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#43383a"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/></g></g><g transform="translate(291 69) scale(0.47)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#43383a"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/></g></g><g transform="translate(177 69) scale(0.37)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#43383a"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#43383a"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#43383a"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#43383a"/></g></g><rect x="0" y="68" width="320" height="32" fill="url(#river)"/><rect x="193" y="86" width="9" height="1" fill="#356869"/><rect x="170" y="86" width="5" height="1" fill="#f5ac67"/><rect x="273" y="79" width="10" height="1" fill="#68a69a"/><rect x="300" y="88" width="3" height="1" fill="#517c79"/><rect x="256" y="99" width="9" height="1" fill="#f5ac67"/><rect x="251" y="99" width="3" height="1" fill="#f5ac67"/><rect x="266" y="73" width="10" height="1" fill="#f5ac67"/><rect x="259" y="97" width="4" height="1" fill="#356869"/><rect x="138" y="84" width="6" height="1" fill="#517c79"/><rect x="258" y="96" width="5" height="1" fill="#517c79"/><rect x="159" y="92" width="8" height="1" fill="#356869"/><rect x="169" y="94" width="2" height="1" fill="#517c79"/><rect x="151" y="72" width="1" height="1" fill="#356869"/><rect x="280" y="74" width="4" height="1" fill="#356869"/><rect x="240" y="82" width="5" height="1" fill="#68a69a"/><rect x="211" y="81" width="2" height="1" fill="#68a69a"/><rect x="238" y="74" width="9" height="1" fill="#517c79"/><rect x="301" y="70" width="6" height="1" fill="#517c79"/><rect x="236" y="78" width="2" height="1" fill="#517c79"/><rect x="198" y="96" width="10" height="1" fill="#356869"/><rect x="268" y="82" width="7" height="1" fill="#356869"/><rect x="138" y="89" width="9" height="1" fill="#517c79"/><rect x="280" y="69" width="3" height="1" fill="#356869"/><rect x="303" y="75" width="8" height="1" fill="#356869"/><rect x="251" y="74" width="5" height="1" fill="#356869"/><rect x="194" y="77" width="6" height="1" fill="#f5ac67"/><rect x="222" y="91" width="7" height="1" fill="#ffe098"/><rect x="245" y="82" width="10" height="1" fill="#68a69a"/><rect x="253" y="86" width="6" height="1" fill="#f5ac67"/><rect x="242" y="71" width="9" height="1" fill="#f5ac67"/><rect x="275" y="85" width="9" height="1" fill="#68a69a"/><rect x="196" y="85" width="1" height="1" fill="#356869"/><rect x="236" y="77" width="2" height="1" fill="#ffe098"/><rect x="197" y="74" width="8" height="1" fill="#f5ac67"/><rect x="182" y="90" width="8" height="1" fill="#517c79"/><rect x="288" y="90" width="10" height="1" fill="#356869"/><rect x="144" y="77" width="5" height="1" fill="#68a69a"/><rect x="236" y="81" width="1" height="1" fill="#ffe098"/><rect x="306" y="86" width="2" height="1" fill="#68a69a"/><rect x="264" y="83" width="7" height="1" fill="#517c79"/><rect x="153" y="79" width="6" height="1" fill="#356869"/><rect x="230" y="77" width="3" height="1" fill="#517c79"/><rect x="199" y="87" width="2" height="1" fill="#517c79"/><rect x="259" y="70" width="5" height="1" fill="#517c79"/><rect x="199" y="72" width="1" height="1" fill="#68a69a"/><rect x="146" y="70" width="10" height="1" fill="#517c79"/><rect x="200" y="72" width="8" height="1" fill="#68a69a"/><rect x="151" y="71" width="3" height="1" fill="#f5ac67"/><rect x="208" y="79" width="2" height="1" fill="#68a69a"/><rect x="177" y="97" width="7" height="1" fill="#517c79"/><rect x="302" y="84" width="4" height="1" fill="#68a69a"/><rect x="149" y="91" width="10" height="1" fill="#517c79"/><rect x="294" y="76" width="3" height="1" fill="#f5ac67"/><rect x="172" y="87" width="10" height="1" fill="#f5ac67"/><rect x="295" y="87" width="6" height="1" fill="#356869"/><rect x="258" y="79" width="9" height="1" fill="#f5ac67"/><rect x="264" y="80" width="2" height="1" fill="#68a69a"/><rect x="173" y="80" width="1" height="1" fill="#517c79"/><rect x="164" y="84" width="3" height="1" fill="#356869"/><rect x="285" y="94" width="4" height="1" fill="#68a69a"/><rect x="201" y="90" width="5" height="1" fill="#f5ac67"/><rect x="208" y="94" width="9" height="1" fill="#517c79"/><rect x="216" y="75" width="2" height="1" fill="#ffe098"/><rect x="282" y="79" width="5" height="1" fill="#517c79"/><rect x="278" y="83" width="2" height="1" fill="#356869"/><rect x="226" y="91" width="9" height="1" fill="#ffe098"/><rect x="287" y="93" width="5" height="1" fill="#356869"/><rect x="264" y="82" width="10" height="1" fill="#517c79"/><rect x="247" y="98" width="10" height="1" fill="#68a69a"/><rect x="268" y="95" width="5" height="1" fill="#356869"/><rect x="238" y="99" width="1" height="1" fill="#68a69a"/><rect x="314" y="89" width="1" height="1" fill="#356869"/><rect x="190" y="82" width="7" height="1" fill="#f5ac67"/><rect x="291" y="79" width="3" height="1" fill="#68a69a"/><rect x="193" y="88" width="2" height="1" fill="#f5ac67"/><rect x="157" y="82" width="10" height="1" fill="#f5ac67"/><rect x="308" y="77" width="9" height="1" fill="#68a69a"/><rect x="274" y="89" width="4" height="1" fill="#356869"/><rect x="242" y="90" width="1" height="1" fill="#356869"/><rect x="199" y="95" width="3" height="1" fill="#356869"/><rect x="282" y="92" width="2" height="1" fill="#f5ac67"/><rect x="277" y="85" width="3" height="1" fill="#517c79"/><rect x="207" y="89" width="1" height="1" fill="#517c79"/><rect x="247" y="87" width="3" height="1" fill="#356869"/><rect x="186" y="83" width="2" height="1" fill="#68a69a"/><rect x="312" y="83" width="9" height="1" fill="#356869"/><rect x="181" y="95" width="5" height="1" fill="#f5ac67"/><rect x="161" y="98" width="3" height="1" fill="#68a69a"/><rect x="183" y="90" width="8" height="1" fill="#68a69a"/><rect x="230" y="84" width="1" height="1" fill="#ffe098"/><rect x="208" y="84" width="3" height="1" fill="#68a69a"/><rect x="194" y="99" width="4" height="1" fill="#f5ac67"/><rect x="256" y="95" width="4" height="1" fill="#356869"/><rect x="204" y="81" width="3" height="1" fill="#f5ac67"/><rect x="217" y="73" width="6" height="1" fill="#ffe098"/><rect x="184" y="76" width="6" height="1" fill="#356869"/><rect x="200" y="85" width="5" height="1" fill="#356869"/><rect x="204" y="76" width="2" height="1" fill="#517c79"/><rect x="226" y="94" width="10" height="1" fill="#ffe098"/><rect x="147" y="83" width="1" height="1" fill="#517c79"/><rect x="137" y="80" width="7" height="1" fill="#f5ac67"/><rect x="231" y="74" width="8" height="1" fill="#ffe098"/><rect x="293" y="77" width="5" height="1" fill="#356869"/><rect x="170" y="93" width="3" height="1" fill="#517c79"/><rect x="168" y="90" width="10" height="1" fill="#f5ac67"/><rect x="137" y="81" width="9" height="1" fill="#356869"/><rect x="271" y="89" width="10" height="1" fill="#356869"/><rect x="315" y="85" width="1" height="1" fill="#f5ac67"/><rect x="301" y="97" width="2" height="1" fill="#356869"/><rect x="251" y="77" width="3" height="1" fill="#356869"/><rect x="239" y="69" width="10" height="1" fill="#68a69a"/><rect x="305" y="99" width="7" height="1" fill="#356869"/><rect x="264" y="75" width="3" height="1" fill="#f5ac67"/><rect x="182" y="83" width="4" height="1" fill="#517c79"/><rect x="194" y="70" width="2" height="1" fill="#517c79"/><rect x="181" y="93" width="2" height="1" fill="#f5ac67"/><rect x="169" y="84" width="3" height="1" fill="#356869"/><rect x="140" y="85" width="5" height="1" fill="#517c79"/><rect x="150" y="81" width="9" height="1" fill="#f5ac67"/><rect x="291" y="92" width="8" height="1" fill="#356869"/><rect x="260" y="89" width="10" height="1" fill="#68a69a"/><rect x="273" y="73" width="6" height="1" fill="#68a69a"/><rect x="234" y="83" width="2" height="1" fill="#517c79"/><rect x="233" y="87" width="2" height="1" fill="#517c79"/><rect x="233" y="72" width="7" height="1" fill="#356869"/><rect x="309" y="88" width="2" height="1" fill="#356869"/><rect x="268" y="72" width="8" height="1" fill="#f5ac67"/><rect x="311" y="98" width="1" height="1" fill="#517c79"/><rect x="297" y="81" width="10" height="1" fill="#f5ac67"/><rect x="286" y="96" width="5" height="1" fill="#68a69a"/><rect x="145" y="69" width="8" height="1" fill="#356869"/><rect x="199" y="96" width="1" height="1" fill="#68a69a"/><rect x="222" y="78" width="1" height="1" fill="#ffc271"/><rect x="216" y="91" width="5" height="1" fill="#ffc271"/><rect x="227" y="86" width="7" height="1" fill="#ffc271"/><rect x="214" y="70" width="6" height="1" fill="#ffc271"/><rect x="220" y="78" width="6" height="1" fill="#ffc271"/><rect x="216" y="79" width="6" height="1" fill="#ffc271"/><rect x="218" y="87" width="1" height="1" fill="#ffc271"/><rect x="220" y="89" width="1" height="1" fill="#ffc271"/><rect x="227" y="88" width="5" height="1" fill="#ffc271"/><rect x="220" y="83" width="8" height="1" fill="#ffc271"/><rect x="225" y="92" width="7" height="1" fill="#ffc271"/><rect x="215" y="91" width="4" height="1" fill="#ffc271"/><rect x="217" y="88" width="2" height="1" fill="#ffc271"/><rect x="217" y="86" width="4" height="1" fill="#ffc271"/><rect x="224" y="81" width="6" height="1" fill="#ffc271"/><rect x="215" y="90" width="8" height="1" fill="#ffc271"/><rect x="221" y="70" width="3" height="1" fill="#ffc271"/><rect x="219" y="83" width="8" height="1" fill="#ffc271"/><rect x="228" y="88" width="5" height="1" fill="#ffc271"/><rect x="219" y="73" width="7" height="1" fill="#ffc271"/><path d="M198 80h17v-1h3v-1h2v2h-2v2h-3v1h-14v-1h-2v-1h-1Z M207 80V61h1v19Z" fill="#173f43"/><path d="M209 63v14h8v-2h-1v-3h-2v-3h-2v-3h-1v-3Z M206 67v11h-6v-2h2v-4h2v-3h1v-2Z" fill="#fff2be"/><path d="M0 61h128v3h11v2h24v4h8v2h9v3h-22v6h13v3h8v2h10v4h13v3h14v3h28v4H0ZM320 61h-16v5h-8v2h-10v3h-7v2h18v3h23ZM320 79h-25v2h-5v3h-11v2h-6v2h-16v2h-9v3h-14v3h-16v4h102Z" fill="#0a353b"/><g transform="translate(151 70) scale(0.83)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#0a353b"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/></g></g><g transform="translate(139 69) scale(1.23)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#0a353b"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/></g></g><g transform="translate(168 86) scale(0.63)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#0a353b"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/></g></g><g transform="translate(284 88) scale(0.67)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#0a353b"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/></g></g><g transform="translate(300 84) scale(1.27)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#0a353b"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/></g></g><g transform="translate(316 85) scale(1.77)"><path d="M-2 0v-12h1v-10h1v-9h2v14H1v10H2v7Z" fill="#0a353b"/><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-4v-2h-5v-1h-4v2h-3v3h5v-1h6v1h5Z" fill="#0a353b"/></g><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M0 -29h-5v1h-3v2h-3v3h-1v4h2v-2h2v-2h2v-2h5Z" fill="#0a353b"/></g><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/><g transform="scale(-1 1) translate(-1 -1)"><path d="M1 -29v-5h-2v-3h-3v-2h-4v3h2v2h3v3Z" fill="#0a353b"/></g></g><rect x="279" y="92" width="1" height="1" fill="#10434a"/><rect x="285" y="94" width="4" height="1" fill="#10434a"/><rect x="255" y="95" width="1" height="1" fill="#10434a"/><rect x="294" y="91" width="4" height="1" fill="#10434a"/><rect x="309" y="98" width="2" height="1" fill="#10434a"/><rect x="292" y="98" width="2" height="1" fill="#10434a"/><rect x="262" y="91" width="2" height="1" fill="#10434a"/><rect x="266" y="90" width="3" height="1" fill="#10434a"/><rect x="316" y="97" width="1" height="1" fill="#10434a"/><rect x="278" y="93" width="4" height="1" fill="#10434a"/><rect x="254" y="96" width="4" height="1" fill="#10434a"/><rect x="268" y="90" width="2" height="1" fill="#10434a"/><rect x="253" y="96" width="2" height="1" fill="#10434a"/><rect x="253" y="92" width="2" height="1" fill="#10434a"/><rect x="300" y="92" width="2" height="1" fill="#10434a"/><rect x="295" y="97" width="3" height="1" fill="#10434a"/><rect x="304" y="98" width="4" height="1" fill="#10434a"/><rect x="276" y="96" width="3" height="1" fill="#10434a"/><rect x="318" y="95" width="1" height="1" fill="#10434a"/><rect x="312" y="96" width="1" height="1" fill="#10434a"/><rect x="255" y="93" width="3" height="1" fill="#10434a"/><rect x="316" y="97" width="3" height="1" fill="#10434a"/><rect x="270" y="90" width="3" height="1" fill="#10434a"/><rect x="255" y="93" width="3" height="1" fill="#10434a"/><rect x="300" y="93" width="2" height="1" fill="#10434a"/><rect x="302" y="90" width="3" height="1" fill="#10434a"/><rect x="314" y="96" width="3" height="1" fill="#10434a"/><rect x="285" y="95" width="1" height="1" fill="#10434a"/><rect x="254" y="98" width="1" height="1" fill="#10434a"/><rect x="270" y="90" width="4" height="1" fill="#10434a"/><rect x="283" y="91" width="2" height="1" fill="#10434a"/><rect x="307" y="94" width="2" height="1" fill="#10434a"/><rect x="283" y="92" width="4" height="1" fill="#10434a"/><rect x="305" y="99" width="2" height="1" fill="#10434a"/><rect x="295" y="95" width="2" height="1" fill="#10434a"/><rect x="259" y="94" width="4" height="1" fill="#10434a"/><rect x="260" y="96" width="1" height="1" fill="#10434a"/><rect x="318" y="94" width="2" height="1" fill="#10434a"/><rect x="278" y="98" width="2" height="1" fill="#10434a"/><rect x="278" y="90" width="1" height="1" fill="#10434a"/><rect x="289" y="99" width="2" height="1" fill="#10434a"/><rect x="296" y="92" width="1" height="1" fill="#10434a"/><rect x="275" y="97" width="4" height="1" fill="#10434a"/><rect x="262" y="92" width="2" height="1" fill="#10434a"/><rect x="313" y="96" width="1" height="1" fill="#10434a"/><rect x="269" y="93" width="3" height="1" fill="#10434a"/><rect x="258" y="90" width="1" height="1" fill="#10434a"/><rect x="314" y="95" width="4" height="1" fill="#10434a"/><rect x="254" y="94" width="2" height="1" fill="#10434a"/><rect x="270" y="91" width="1" height="1" fill="#10434a"/><rect x="253" y="94" width="4" height="1" fill="#10434a"/><rect x="260" y="92" width="2" height="1" fill="#10434a"/><rect x="307" y="99" width="4" height="1" fill="#10434a"/><rect x="277" y="96" width="3" height="1" fill="#10434a"/><rect x="293" y="95" width="4" height="1" fill="#10434a"/><rect x="270" y="96" width="4" height="1" fill="#10434a"/><rect x="313" y="96" width="2" height="1" fill="#10434a"/><rect x="271" y="92" width="4" height="1" fill="#10434a"/><rect x="299" y="93" width="4" height="1" fill="#10434a"/><rect x="292" y="91" width="1" height="1" fill="#10434a"/><rect x="267" y="92" width="4" height="1" fill="#10434a"/><rect x="288" y="91" width="3" height="1" fill="#10434a"/><rect x="316" y="96" width="4" height="1" fill="#10434a"/><rect x="296" y="94" width="2" height="1" fill="#10434a"/><rect x="281" y="96" width="3" height="1" fill="#10434a"/><rect x="289" y="91" width="1" height="1" fill="#10434a"/><rect x="316" y="92" width="3" height="1" fill="#10434a"/><rect x="275" y="95" width="2" height="1" fill="#10434a"/><rect x="277" y="96" width="1" height="1" fill="#10434a"/><rect x="309" y="97" width="1" height="1" fill="#10434a"/><rect x="0" y="0" width="320" height="100" fill="url(#veil)"/></svg><div class="covertext"><div class="eyebrow">Thiết kế gameplay</div><h1>Pantheon<br>of Egypt</h1><div class="edition">OmniSMP &nbsp; · &nbsp; Bản 0.1 &nbsp; · &nbsp; 12.12.2026</div></div></div>
+<div class="jump"><a href="#s5">Buổi chơi đầu <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-arrow"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a href="#s8">Tám thần khí <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-arrow"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a href="#calc">Thử cân bằng <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-arrow"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+<h2>Ngôi nhà bên sông Nile</h2>
+<p>Một buổi tối, bạn bán lúa cho người đang trùng tu bến cảng. Bạn ấy dẫn bạn xuống hầm mộ. Hai người giải được câu đố chiếc cân, trở về với ấn thần điện và thắp sáng ngọn đèn đầu tiên của làng. Hôm sau bạn ấy nghỉ chơi. Bạn vẫn có thể một mình dựng tiếp bến cảng, đổi thần khí hoặc nhận đơn hàng của làng bên.</p>
+<blockquote>
+<p>Người chơi đến vì muốn sở hữu một thần khí. Lý do để quay lại là căn cứ mình đã xây, những người mình đã gặp và những thay đổi mình để lại trên thế giới.</p>
+</blockquote></section>
+<section id="s1" tabindex="-1"><div class="label">Chương 01 <span></span> Tổng quan</div><h2>Những điều cần chốt trước khi xây</h2>
+<p><strong>Hướng đề xuất</strong> là một SMP sinh tồn lâu dài. Giữ xây nhà, khai khoáng, redstone, Nether, End và chợ người chơi. Dành các đền riêng cho thử thách có luật đặc biệt. Không xóa thế giới theo mùa. Người chỉ muốn chơi Minecraft sinh tồn có thể bỏ qua toàn bộ cốt truyện.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Quyết định đề xuất</th>
+<th>Lý do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Câu hỏi">Mỗi server chỉ có tám món?</td>
+<td data-name="Quyết định đề xuất">Ai vượt thử thách cũng có thể nhận. Mỗi người dùng một món tại một thời điểm.</td>
+<td data-name="Lý do">Người đến muộn vẫn có đường chơi. Sự hiếm có nằm ở danh hiệu và biến thể ngoại hình.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi">Điểm khác biệt nằm ở đâu?</td>
+<td data-name="Quyết định đề xuất">Mỗi thần khí thay đổi cả một việc lúc đi đền và một việc ở quê nhà.</td>
+<td data-name="Lý do">Người chọn Sobek vẫn có chuyện để làm khi bạn cùng đội nghỉ.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi">Solo hay lập bang?</td>
+<td data-name="Quyết định đề xuất">Một đến bốn người mỗi lượt. Quy mô lớn thể hiện ở cảng chung và các làng tự quản.</td>
+<td data-name="Lý do">Tránh phụ thuộc giờ đông người và đội hình cố định.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi">Có mất đồ?</td>
+<td data-name="Quyết định đề xuất">Sinh tồn theo luật world. Mở khóa thần khí vĩnh viễn. Đền và đấu trường dùng luật riêng.</td>
+<td data-name="Lý do">Thất bại vẫn có giá nhưng không xóa nhiều buổi chơi.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi">Làm gì trước?</td>
+<td data-name="Quyết định đề xuất">Một đoạn chơi hoàn chỉnh với Ra, Sobek, một đền và một công trình.</td>
+<td data-name="Lý do">So sánh hai phong cách trong cùng một cuộc thử nghiệm trước khi làm đủ tám món.</td>
+</tr>
+</tbody>
+</table></div>
+
+<p><strong>Phạm vi</strong> · Đây là kế hoạch thiết kế. Các tên, truyền thuyết trong game, con số cân bằng và thời lượng đều là đề xuất thử nghiệm. Bản nghiên cứu và kiểm tra file được lập ngày 12/12/2026, khoảng 15:22 UTC. Chưa chạy server mới.</p>
+</section><section id="s2" tabindex="-1"><div class="label">Chương 02 <span></span> Tổng quan</div><h2>Tâm lý người chơi và quyết định thiết kế</h2>
+<p><strong>Câu hỏi nghiên cứu</strong> là điều gì khiến một người muốn quay lại sau khi đã có món họ thích. Tách kết quả nghiên cứu khỏi giả thuyết cho Pantheon. Bấm vào tên từng bài để đọc nguồn.</p>
+<h3>Người chơi cần cả mục tiêu lẫn chỗ để nghỉ</h3>
+<p><a href="https://publikationen.bibliothek.kit.edu/en/1000179932">Doan và cộng sự, 2025 · Pixels and People</a> phỏng vấn nhóm 15 người chơi Minecraft multiplayer. Tiến bộ, khám phá và các mối quan hệ tạo hứng thú. Hoàn thành mục tiêu, thiếu bạn đồng hành, thất bại lớn và khác biệt trình độ có thể khiến họ dừng chơi. Mẫu định tính nhỏ, không cho biết tỷ lệ phổ biến.</p>
+<p><strong>Áp dụng</strong> · Sau lễ nhận thần khí, đưa ra ba lựa chọn có thể lưu lại. Khi trở về sau một tuần, hiện công việc đang dở, tên bạn đồng hành cũ nếu họ cho phép và lối về nhà. Đo người quay lại có tự tiếp tục được trong hai phút hay không.</p>
+<h3>Tự quyết, tiến bộ và quan hệ xã hội</h3>
+<p><a href="https://www.rochester.edu/warner/lida/wp-content/uploads/2022/11/02bfe513dd59366750000000.pdf">Ryan, Rigby và Przybylski, 2006 · The Motivational Pull of Video Games</a> trình bày bốn nghiên cứu. Trong khảo sát nhiều người chơi, cảm giác được lựa chọn, có năng lực và gắn kết đều góp phần dự báo niềm vui và ý định tiếp tục chơi. Đây không phải bằng chứng cho một thời gian hồi chiêu cụ thể.</p>
+<p><strong>Áp dụng</strong> · Cho thử và đổi lựa chọn, dạy một tín hiệu trước khi ghép hai cơ chế, ghi nhận người giải đố và hỗ trợ. Sau lượt đầu, hỏi người chơi có kể được mình vừa làm tốt hơn ở đâu hay không.</p>
+<h3>Phần thưởng có thể trở thành nghĩa vụ</h3>
+<p><a href="https://dspace.library.uu.nl/bitstream/handle/1874/424105/3549489.pdf?sequence=1">Frommel và Mandryk, 2022 · Daily Quests or Daily Pests?</a> khảo sát hỗn hợp 178 người. Phần thưởng định kỳ vừa tạo động lực vừa có thể gây cảm giác bị ép hoặc sợ bỏ lỡ.</p>
+<p><strong>Áp dụng</strong> · Bỏ chuỗi đăng nhập tăng sức mạnh. Thử thách tuần cũ vào thư viện, vật trang trí luôn có đường lấy lại. Hỏi trực tiếp lý do người chơi nhận việc, kể cả khi tỷ lệ hoàn thành rất cao.</p>
+<h3>Cạnh tranh và quản trị cần phù hợp cộng đồng</h3>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10839887/">Kang, Suh và Kim, 2024 · Match Experiences Affect Interest</a> ghi nhận liên hệ giữa chênh lệch trình độ và rời game trong một trò chơi bàn cờ trực tuyến. Khác thể loại, vì vậy chỉ dùng để đặt giả thuyết về trải nghiệm PvP đầu tiên.</p>
+<p><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0216335">Frey và Sumner, 2019 · Emergence of Integrated Institutions</a> nghiên cứu khoảng 5.000 cộng đồng Minecraft và nhận thấy mối quan hệ giữa quản trị và thành công thay đổi theo quy mô. Thử đấu trường tự nguyện, quyền đất đơn giản và nhật ký tranh chấp trước khi thêm hệ thống bang hội lớn.</p>
+</section><section id="s3" tabindex="-1"><div class="label">Chương 03 <span></span> Tổng quan</div><h2>Core nào thực sự dùng được?</h2>
+<p><strong>Căn cứ trực tiếp</strong> · Đã đọc ZIP Horizon, cấu hình trong gói, danh sách JAR và một phần mã nguồn local. Trong các setup tìm thấy, Horizon là bản SMP kinh tế khớp với phiên cũ. Obsidian là BoxPvP. Tên “core SMP” được hiểu là Horizon cùng OmniPlatform và thư viện omni-core-kit.</p>
+<pre><code class="language-text">releases/horizon-bundle/
+OmniSMP-Horizon-MC26.3-1.0.0.zip
+SHA-256  45cc71e6baa846d4e14f204e4f0a2ac4d5bd29ab09558b47260e48fc26114fb8
+packages/OmniPlatform   08af9e2
+packages/omni-core-kit  a7d27fd
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Đã thấy trong ZIP</th>
+<th>Khai thác ở Pantheon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Đã thấy trong ZIP">OmniPlatform 1.0.0 · SQLite, kinh tế Vault, kit, home, TPA, 11 NPC và 5 hologram</td>
+<td data-name="Khai thác ở Pantheon">Giữ tài khoản, lệnh và giao diện. Đổi tuyến dẫn người mới cùng vị trí NPC.</td>
+</tr>
+<tr>
+<td data-name="Đã thấy trong ZIP">OmniShop, OmniOrders, OmniAuctions 1.0.0</td>
+<td data-name="Khai thác ở Pantheon">Giữ chợ vật liệu, đơn hàng người chơi và đấu giá. Tách sổ đóng góp công trình.</td>
+</tr>
+<tr>
+<td data-name="Đã thấy trong ZIP">OmniGens, OmniAFK 1.0.0</td>
+<td data-name="Khai thác ở Pantheon">Tạm tắt máy phát trong thử nghiệm đầu. Nếu bật AFK chỉ đổi trang trí.</td>
+</tr>
+<tr>
+<td data-name="Đã thấy trong ZIP">OmniRTP, OmniBounty 1.0.0</td>
+<td data-name="Khai thác ở Pantheon">Giữ dịch chuyển khám phá. Tạm khóa hàng chờ PvP và truy nã mở cho đến khi cách ly đấu trường.</td>
+</tr>
+<tr>
+<td data-name="Đã thấy trong ZIP">LuckPerms 5.5.93, Vault 1.7.3, PlaceholderAPI 2.12.3</td>
+<td data-name="Khai thác ở Pantheon">Giữ quyền, cầu nối kinh tế, dữ liệu hiển thị. Kiểm thử lại trên bản đóng gói.</td>
+</tr>
+<tr>
+<td data-name="Đã thấy trong ZIP">ViaVersion 5.12.4-SNAPSHOT, ViaBackwards 5.12.3</td>
+<td data-name="Khai thác ở Pantheon">Thử riêng client khác phiên bản sau khi client gốc qua kiểm thử.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Khoảng trống</strong> · Danh sách 13 JAR không có plugin độc lập phụ trách nhiệm vụ, bảo vệ đất cá nhân, tổ đội, đền hoặc kỹ năng thần khí. Sanctuary chỉ bảo vệ thế giới được cấu hình. Cần bổ sung các chức năng trên. Không giả định bản premium trong kho thử nghiệm sẽ được đóng kèm.</p>
+<p><strong>Điểm cần giữ khi build</strong> · JAR OmniPlatform trong ZIP có SHA-256 bắt đầu bằng <code>b021215c</code>, bản rời ở <code>releases/</code> bắt đầu bằng <code>ee532f5a</code>. Đối chiếu cả tám cặp JAR Omni cùng tên thấy có file class khác nhau. Chưa xác định khác biệt hành vi. Dùng bản trong ZIP làm mốc, lưu manifest rồi mới thử bản biên dịch lại.</p>
+<p><strong>Môi trường đề xuất</strong> · Minecraft Java Edition, Paper 26.3, Java 25 theo README trong ZIP, client cùng phiên bản, không bắt mod. Chưa chốt build Paper cụ thể. Các ZIP 1.21.11 và 1.21.4 là ứng viên kiểm thử sau. Chưa xác nhận tính tương thích của nội dung mới với Folia hoặc client dịch giao thức.</p>
+</section><section id="s4" tabindex="-1"><div class="label">Chương 04 <span></span> Tổng quan</div><h2>Những thay đổi phải làm trên Horizon</h2>
+<p>Đường dẫn dưới đây tính từ thư mục gốc của ZIP. Sao chép sang cấu hình Pantheon riêng. Cột cuối là công việc cần thực hiện.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Điểm kiểm tra</th>
+<th>Hiện trạng trong gói</th>
+<th>Đề xuất và cách nghiệm thu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Điểm kiểm tra"><code>plugins/OmniPlatform/config.yml</code></td>
+<td data-name="Hiện trạng trong gói">Spawn ở lobby (634.5, 15, −388.5). Cả hai cờ teleport khi vào đều bật. Có 5 home mặc định.</td>
+<td data-name="Đề xuất và cách nghiệm thu">Chỉ đưa đến cảng lần đầu. Đăng nhập lại tại nhà giữ nguyên vị trí an toàn. Lượt đền dở do bộ quản lý đền tiếp nhận.</td>
+</tr>
+<tr>
+<td data-name="Điểm kiểm tra"><code>server.properties</code> và <code>OmniRTP/config.yml</code></td>
+<td data-name="Hiện trạng trong gói">PvP bật. Queue ghép 2 người ở kênh overworld.</td>
+<td data-name="Đề xuất và cách nghiệm thu">Khóa queue cũ ở quyền, lệnh, NPC và UI. Chặn PvP ở world thường bằng luật vùng riêng. Hai người đi RTP ngẫu nhiên không thể gây sát thương cho nhau.</td>
+</tr>
+<tr>
+<td data-name="Điểm kiểm tra"><code>OmniRTP/channels.yml</code></td>
+<td data-name="Hiện trạng trong gói">Overworld miễn phí, 500–5.000 block. Nether $150, End $300, resource $50.</td>
+<td data-name="Đề xuất và cách nghiệm thu">Giữ RTP miễn phí. Chỉ hiện kênh đã có world. Kiểm tra riêng world_resource vì auto-load của Platform chỉ liệt kê lobby.</td>
+</tr>
+<tr>
+<td data-name="Điểm kiểm tra"><code>OmniPlatform/npcs.yml</code>, <code>holograms.yml</code></td>
+<td data-name="Hiện trạng trong gói">11 điểm chức năng, bảng tài sản và cổng chiến đấu.</td>
+<td data-name="Đề xuất và cách nghiệm thu">Giữ bốn điểm ở tầm nhìn đầu. Dời tiện ích phụ vào chợ. Xóa biển hướng dẫn cũ, kiểm tra cả tọa độ AFK và Warzone.</td>
+</tr>
+<tr>
+<td data-name="Điểm kiểm tra"><code>menus/navigator.yml</code> và <code>dialogs/navigator.yml</code></td>
+<td data-name="Hiện trạng trong gói">Menu rương dùng hành động CMD. Dialog có danh sách đích riêng.</td>
+<td data-name="Đề xuất và cách nghiệm thu">Thêm <code>pantheon</code> ở cả hai, đồng bộ bản dịch. Thử chuột, phím và đường lệnh khi từ chối pack.</td>
+</tr>
+<tr>
+<td data-name="Điểm kiểm tra"><code>LuckPerms/yaml-storage/groups/default.yml</code></td>
+<td data-name="Hiện trạng trong gói">Member có quyền kit daily, generator, bounty, queue.</td>
+<td data-name="Đề xuất và cách nghiệm thu">Chặn từ dịch vụ và quyền. Kiểm tra quyền kế thừa của mọi rank và alias.</td>
+</tr>
+<tr>
+<td data-name="Điểm kiểm tra"><code>OmniPlatform/kits.yml</code></td>
+<td data-name="Hiện trạng trong gói">Starter có bộ sắt, Daily có táo vàng, XP, sắt.</td>
+<td data-name="Đề xuất và cách nghiệm thu">Giữ Starter làm tùy chọn. Dỡ vật phẩm tạo lợi thế đăng nhập hằng ngày. Không dùng Daily làm điều kiện vào đền.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mã nguồn tham chiếu</strong> · Trong OmniPlatform, đối chiếu <code>PlatformListener.onPlayerJoin</code>, <code>isInSanctuaryWorld</code>, <code>isInsideWarzone</code>, <code>PlatformUiCoordinator.handleNavigatorDestination</code> và <code>WorldAndSpawnService</code>. Bản nguồn có nhánh riêng cho Folia khi nạp world. Cần kiểm tra runtime trước khi cam kết mở đền trên nền đó.</p>
+<p><strong>Kiểm thử di chuyển</strong> · Tạo hai tài khoản mới, một tài khoản cũ có nhà và số dư thử. So sánh trước/sau với cả UI rương lẫn dialog. Giữ nguyên ID world và UUID của người cũ nếu chuyển dữ liệu. Không nhập cơ sở dữ liệu thật vào gói bán.</p>
+</section><section id="s5" tabindex="-1"><div class="label">Chương 05 <span></span> Hành trình người chơi</div><h2>Ba mươi phút đầu ở bến sông</h2>
+<p><strong>Cảnh mở</strong> · Phía trước là một con thuyền đậu trên lòng kênh cạn. Trên bờ có đĩa mặt trời đang xoay và một cột đo nước. Chạm một trong hai sẽ cho mượn thần khí tương ứng. Nâng nước hoặc xoay gương đều đưa được thuyền qua cửa. Không bật menu toàn màn hình lúc đăng nhập.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Phút mục tiêu</th>
+<th>Hành động thực tế</th>
+<th>Phản hồi và đường thoát</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Phút mục tiêu">0–2</td>
+<td data-name="Hành động thực tế">Chọn “Chơi sinh tồn” hoặc “Cứu con thuyền”. Có thể đi thẳng đến cổng RTP.</td>
+<td data-name="Phản hồi và đường thoát">Hiện một dòng chỉ đường. Thoát hướng dẫn lưu bước. Dùng <code>/pantheon</code> để quay lại.</td>
+</tr>
+<tr>
+<td data-name="Phút mục tiêu">2–5</td>
+<td data-name="Hành động thực tế">Thử Ra chiếu vào đĩa đồng, sau đó thử Sobek nâng phao.</td>
+<td data-name="Phản hồi và đường thoát">Dòng nước đổi hướng, thuyền cập bờ. Cả hai lựa chọn mở cùng lối. Hiệu ứng riêng từng người ở khu hướng dẫn.</td>
+</tr>
+<tr>
+<td data-name="Phút mục tiêu">5–10</td>
+<td data-name="Hành động thực tế">Nhận Starter nếu muốn. Dùng RTP và cắm mốc đất thử đầu tiên.</td>
+<td data-name="Phản hồi và đường thoát">Xem biên 3D, xác nhận rồi lưu home. Nếu vùng bị trùng, chỉ hướng còn trống và miễn hồi RTP lần thử lại.</td>
+</tr>
+<tr>
+<td data-name="Phút mục tiêu">10–18</td>
+<td data-name="Hành động thực tế">Giao một lô tiếp tế bất kỳ cho bến, hoặc hoàn thành bài quan sát tuyến nước miễn vật liệu.</td>
+<td data-name="Phản hồi và đường thoát">Nhận dấu <strong>Bến</strong>. Chỉ ghi một lần. Có nút dùng đồ sẵn trong túi, báo rõ số bị lấy.</td>
+</tr>
+<tr>
+<td data-name="Phút mục tiêu">18–26</td>
+<td data-name="Hành động thực tế">Vào gian hướng dẫn đền, tự làm hoặc mời bạn. Chọn cơ quan ánh sáng hoặc nước.</td>
+<td data-name="Phản hồi và đường thoát">Nhận dấu <strong>Đền</strong>. Nếu thua, quay lại ngay cửa phòng. Có gợi ý sau hai lần sai.</td>
+</tr>
+<tr>
+<td data-name="Phút mục tiêu">26–30</td>
+<td data-name="Hành động thực tế">Chạm bàn thờ, xem lại hai kỹ năng rồi chọn một bản thức tỉnh.</td>
+<td data-name="Phản hồi và đường thoát">Mở vĩnh viễn miễn phí. Bấm “Về nhà”, “Xem chợ” hoặc “Rủ bạn đi đền đầy đủ”.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Người chơi được phép đi lệch kịch bản</h3>
+<ul>
+<li><strong>Chỉ muốn dựng nhà</strong> · Cổng RTP, quyền đất và chợ mở ngay. Khi muốn lấy dấu Đền, chọn phiên giải đố yên tĩnh, không phải đấu quái. Người này có thể tham gia mọi giai đoạn của công trình chung.</li>
+<li><strong>Được bạn rủ vào</strong> · Lời mời có nút vào gian học chung. Người cũ dùng bộ dụng cụ tập, mỗi người thao tác ít nhất một cơ quan để nhận dấu. Không thể bấm hộ toàn bộ.</li>
+<li><strong>Chỉ có mười phút</strong> · Lưu từng dấu ngay khi hoàn thành. Lần sau có nút tiếp tục. Không cần giữ vật phẩm nhiệm vụ trong túi.</li>
+</ul>
+<p><strong>Một câu thoại đủ dùng</strong> · “Nước chưa tới bến. Con có thể gọi dòng sông, hoặc đánh thức mặt trời trên cổng đá.” Sau thao tác đầu tiên, nhân vật chỉ ra hệ quả ngay trên bản đồ.</p>
+<p><strong>Tiêu chí</strong> · Người mới không cần đọc wiki để tìm đường về nhà. Mục tiêu thời gian tính trên người chọn hướng dẫn. Ghi riêng người chủ động bỏ qua và người bị kẹt.</p>
+</section><section id="s6" tabindex="-1"><div class="label">Chương 06 <span></span> Hành trình người chơi</div><h2>Chơi gì sau buổi đầu?</h2>
+<p>Mỗi phiên nên có một điểm dừng sau khi hoàn thành công việc. Người chơi tự ghim tối đa một mục tiêu tiếp theo. Không có thanh năng lượng bắt chờ qua ngày.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Thời gian đang có</th>
+<th>Một phiên mẫu</th>
+<th>Thứ mang về</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Thời gian đang có">10 phút</td>
+<td data-name="Một phiên mẫu">Thu hoạch ở nhà, xem ai cần giấy, giao một đơn hoặc hoàn tất một việc tại bến.</td>
+<td data-name="Thứ mang về">Tiền từ người mua hoặc một dấu công trình.</td>
+</tr>
+<tr>
+<td data-name="Thời gian đang có">25 phút</td>
+<td data-name="Một phiên mẫu">Chọn đền, chuẩn bị đồ, giải hai phòng, hạ thủ lĩnh và về nhà.</td>
+<td data-name="Thứ mang về">Hai ấn cá nhân khi hoàn thành trọn lượt tiêu chuẩn, cùng một kỷ vật nếu đạt điều kiện.</td>
+</tr>
+<tr>
+<td data-name="Thời gian đang có">60 phút</td>
+<td data-name="Một phiên mẫu">Một người xây kênh trong làng, một người lo vật liệu, sau đó cả hai vào đền và trưng bày chiến tích.</td>
+<td data-name="Thứ mang về">Công trình thật, tiến độ đền riêng từng người và câu chuyện chung.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Các mốc phát triển dự kiến</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mốc</th>
+<th>Mục tiêu</th>
+<th>Lựa chọn kế tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Mốc">Buổi đầu</td>
+<td data-name="Mục tiêu">Có nhà hoặc vị trí an toàn, thử hai thần khí, đủ hai dấu để nhận một món.</td>
+<td data-name="Lựa chọn kế tiếp">Tạo đơn vật liệu, khám phá biome hoặc thử đền.</td>
+</tr>
+<tr>
+<td data-name="Mốc">Buổi 2–3</td>
+<td data-name="Mục tiêu">Dùng tiện ích ở nhà, học một đền và mở nhánh kỹ năng đầu.</td>
+<td data-name="Lựa chọn kế tiếp">Chuyên sâu hoặc đổi phong cách.</td>
+</tr>
+<tr>
+<td data-name="Mốc">Tuần đầu tùy nhịp chơi</td>
+<td data-name="Mục tiêu">Giúp cảng thay đổi một giai đoạn. Mở món thứ hai nếu muốn.</td>
+<td data-name="Lựa chọn kế tiếp">Trưng bày kỷ vật, thử vai hỗ trợ hoặc thử thách tự chọn.</td>
+</tr>
+<tr>
+<td data-name="Mốc">Về lâu dài</td>
+<td data-name="Mục tiêu">Lập làng, hoàn thành bộ sưu tập, tham gia chuyến thuyền cuối hành trình.</td>
+<td data-name="Lựa chọn kế tiếp">Thi công trình, hướng dẫn người mới, thử biến thể đền, đua thời gian.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Một câu chuyện có chỗ cho cả người đến muộn</h3>
+<p>Cảng bị cạn do bốn đoạn sông bị khóa. Mỗi tuyến đền khôi phục một phần bản đồ cá nhân. Khi có đủ bốn ký hiệu tuyến, người chơi tự mở chuyến thuyền cuối. Người khác mở trước không làm mất cơ hội. Tiến độ cảng được tính riêng cho toàn cộng đồng.</p>
+<p><strong>Khi một người nghỉ hai tuần</strong> · Không thu hồi thần khí, không hạ cấp nhà và không đặt lại dấu. Lúc trở lại, một tấm bảng ghi “Bạn đã tìm được đường vào Hầm Cân. Còn thiếu dấu vượt phòng. Về nhà / Đi tiếp / Đổi mục tiêu”. Cho xem lại cảnh trùng tu bị lỡ.</p>
+<p><strong>Kết thúc hợp lệ</strong> · Khi người chơi thỏa mãn và nghỉ, giữ một bản tóm tắt cột mốc. Khảo sát tách nhóm đã hoàn thành điều họ muốn khỏi nhóm bỏ do vướng lỗi, mất nhà hoặc không có bạn.</p>
+</section><section id="s7" tabindex="-1"><div class="label">Chương 07 <span></span> Hành trình người chơi</div><h2>Sở hữu, mở khóa và thành thạo</h2>
+<p><strong>Một hồ sơ, một thần khí đang trang bị.</strong> Người chơi có thể sưu tập tám món. Mỗi món là quyền đã mở trong sổ thần điện. Mô hình cầm tay chỉ thể hiện quyền ấy. Không giao dịch, không vỡ vĩnh viễn, không tự cộng chỉ số khi nằm trong bộ sưu tập.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Điều kiện đề xuất</th>
+<th>Quyền nhận được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Bước">Thử</td>
+<td data-name="Điều kiện đề xuất">Vào sân tập hoặc phòng học của tuyến.</td>
+<td data-name="Quyền nhận được">Đổi tự do trong khu tập. Không mang bản mượn ra ngoài.</td>
+</tr>
+<tr>
+<td data-name="Bước">Thức tỉnh đầu</td>
+<td data-name="Điều kiện đề xuất">Đủ dấu Bến và Đền. Chọn Ra hoặc Sobek.</td>
+<td data-name="Quyền nhận được">Một kỹ năng chủ động và một tiện ích sinh tồn. Lần đầu miễn phí và không dùng ấn.</td>
+</tr>
+<tr>
+<td data-name="Bước">Mở thêm</td>
+<td data-name="Điều kiện đề xuất">Qua phòng chứng nhận của thần muốn chọn và chi 6 ấn chung.</td>
+<td data-name="Quyền nhận được">Thêm một lựa chọn ngang sức mạnh. Phòng chứng nhận cho mượn đúng món còn thiếu.</td>
+</tr>
+<tr>
+<td data-name="Bước">Tinh thông</td>
+<td data-name="Điều kiện đề xuất">Một lần giải cơ quan đặc trưng ở đền đầy đủ và một lần dùng tiện ích đúng ngữ cảnh ở nhà hoặc khu mẫu.</td>
+<td data-name="Quyền nhận được">Chọn biến thể A hoặc B. Đổi miễn phí ở bàn thờ. Không cộng dồn hai biến thể.</td>
+</tr>
+<tr>
+<td data-name="Bước">Huyền thoại</td>
+<td data-name="Điều kiện đề xuất">Qua thử thách riêng của món đó, trọn một lượt không dùng gợi ý.</td>
+<td data-name="Quyền nhận được">Dáng trưng bày, hiệu ứng và tên khắc. Không nhân sát thương.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Số lượt và giới hạn thời gian</h3>
+<ul>
+<li><strong>Ấn chung</strong> là tiến độ trong hồ sơ. Mỗi lượt chuẩn có hai mốc, qua phòng giữa nhận 1, kết thúc nhận 1. Một mốc chỉ trả một lần trên cùng lượt. Lặp lại cùng đền vẫn có thưởng ở lượt mới. Phòng học và sân tập không sinh ấn.</li>
+<li>Có thể tiếp tục từ mốc giữa. Nếu bỏ lượt, vẫn giữ ấn đã nhận. Nhịp dự kiến của phòng đầu 9–11 phút, phần cuối 7–9 phút. Theo dõi nếu người chơi chỉ lặp nửa đầu.</li>
+<li>Mở món thứ hai sau 3 lượt trọn vẹn. Đủ 7 món còn lại tốn 42 ấn, tương đương 21 lượt. Với 18 phút/lượt là 378 phút, chưa tính di chuyển, chứng nhận và thất bại. Đây là phép tính, không phải dự báo số ngày giữ chân.</li>
+</ul>
+<h3>Thao tác và hậu quả</h3>
+<p>Kích hoạt bằng cúi người và nhấp phải khi cầm món chính. Ưu tiên tương tác vanilla với rương, cửa và khối chức năng khi không cúi. Chỉ bắt đầu hồi chiêu khi kích hoạt hợp lệ. Đổi món ở đền hoặc nhà đã đăng ký, ngoài giao tranh 15 giây, giữ thời điểm hồi của từng món và khóa dùng chung 5 giây. Không cho đổi giữa lượt đã bắt đầu.</p>
+<p>Chết ở thế giới thường giữ quyền sở hữu, đồ thường theo luật sinh tồn. Về nhà hoặc điện thờ có thể gọi lại hình chiếu mới miễn phí. Túi đầy thì lưu sẵn để nhận sau. Hình chiếu cũ bị vô hiệu khi gọi lại.</p>
+</section><section id="calc" tabindex="-1"><div class="label">Công cụ <span></span> Mô phỏng</div><h2>Thử cân bằng</h2><p>Kéo thanh để ước tính số lượt cần cho bộ sưu tập và khả năng phục vụ của đền. Món đầu miễn phí. Mỗi lượt trọn vẹn trao hai ấn.</p><fieldset aria-label="Thông số thử nghiệm"><label>Số món muốn sở hữu<output id="oitems"></output><input type="range" id="items" min="1" max="8" value="8"></label><label>Ấn cho mỗi món thêm<output id="ocost"></output><input type="range" id="cost" min="2" max="12" value="6"></label><label>Phút mỗi lượt<output id="ominutes"></output><input type="range" id="minutes" min="10" max="35" value="18"></label><label>Số sân mở cùng lúc<output id="oslots"></output><input type="range" id="slots" min="1" max="12" value="2"></label><label>Người mỗi nhóm<output id="osize"></output><input type="range" id="size" min="1" max="4" value="2"></label><label>Phút dọn sân<output id="oclean"></output><input type="range" id="clean" min="1" max="8" value="2"></label></fieldset><div class="out" aria-live="polite"><div><b id="runs"></b>lượt trọn vẹn</div><div><b id="time"></b>phút trong đền</div><div><b id="cap"></b>lượt người/giờ</div></div><p id="note"></p><p>Ước tính ở tải kín, mọi nhóm cùng quy mô. Chưa tính lượt dang dở, xếp hàng, học kỹ năng, chứng nhận hoặc các hoạt động khác. Không thay đổi cấu hình server.</p><button id="reset">Đặt lại thông số</button></section><section id="s8" tabindex="-1"><div class="label">Chương 08 <span></span> Thần khí và đền</div><h2>Bốn thần khí của sông và mặt trời</h2>
+<p>Tên gọi và công năng là sáng tác cho trò chơi. Các số dưới đây chỉ áp dụng trong đền PvE. Một khối là một block Minecraft. Mỗi kỹ năng có dấu hiệu bằng hình và âm thanh, kèm chữ thay thế. Mọi phòng đều có cơ quan phổ thông để vượt nếu thiếu món phù hợp.</p>
+<h3>Ra <em>· Solar Scepter</em><small>Người dẫn sáng</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Giữ hướng ngắm 1 giây để rọi sáng đường dài 8 khối trong 4 giây. Kích hoạt một gương hoặc làm lộ điểm yếu của lính canh. Hồi 16 giây. Đổi góc sai làm tia lệch, có vệt chỉ hướng trước lúc xác nhận.</li>
+<li><strong>Ở nhà</strong> · Xem trước vùng còn tối trong phạm vi 8 khối suốt 12 giây, không tự đặt đuốc. Chỉ hoạt động trên đất được phép.</li>
+<li><strong>Biến thể</strong> · A tăng thời gian sáng lên 6 giây nhưng chỉ dài 6 khối. B rọi xa 12 khối trong 2 giây. Thử huyền thoại là dẫn sáng qua ba gương trong một chu kỳ.</li>
+</ul>
+<h3>Sobek <em>· Nilebreaker</em><small>Người mở dòng</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Tạo dải nước ảo dài 6 khối trong 4 giây, kéo phao về trục hoặc đẩy lính thường tối đa 2 khối. Hồi 18 giây. Không đặt nước thật, không dịch chuyển người chơi khác.</li>
+<li><strong>Ở nhà</strong> · Hiện ô đất canh tác thiếu nước và vị trí dự kiến của nguồn tưới trong khu của mình. Không tạo cây trồng hay tăng sản lượng trực tiếp.</li>
+<li><strong>Biến thể</strong> · A tăng bề rộng từ 1 lên 3 khối và giảm chiều dài còn 4. B tập trung vào một phao ở xa 9 khối. Thử huyền thoại là mở hết ba cửa trước khi nước rút.</li>
+</ul>
+<h3>Horus <em>· Eye of Heaven</em><small>Người quan sát</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Đánh dấu bệ an toàn kế tiếp trong tầm nhìn 12 khối cho nhóm trong 5 giây. Hồi 20 giây. Chỉ đọc các điểm do bản đồ quy định, không phát hiện quặng hay người ẩn.</li>
+<li><strong>Ở nhà</strong> · Ngắm một mốc công trình đã lưu để đo chênh lệch độ cao và khoảng cách. Chia sẻ mốc khi chủ đất đồng ý.</li>
+<li><strong>Biến thể</strong> · A hiển thị hai bệ trong 3 giây. B giữ một bệ trong 8 giây. Thử huyền thoại là dẫn đúng ba nhịp qua cầu gió mà không chạm bệ sai.</li>
+</ul>
+<h3>Seth <em>· Chaos Khopesh</em><small>Người đổi gió</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Đảo hướng một luồng cát đã đánh dấu trong 3 giây, có thể làm lộ công tắc phía sau. Hồi 14 giây. Không phá khối hoặc hất đồng đội.</li>
+<li><strong>Ở nhà</strong> · Soi đường viền và các khoảng hở của mẫu tường, hữu ích cho người xây đối xứng. Không tự sao chép công trình.</li>
+<li><strong>Biến thể</strong> · A giữ 5 giây, hồi 20 giây. B đổi nhanh 2 giây, hồi 10 giây. Thử huyền thoại là chuyển ba luồng cát đúng thứ tự không cần đặt lại.</li>
+</ul>
+</section><section id="s9" tabindex="-1"><div class="label">Chương 09 <span></span> Thần khí và đền</div><h2>Bốn thần khí của ký ức và sự sống</h2>
+<h3>Anubis <em>· Judgment Scythe</em><small>Người giữ cân</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Đánh dấu một bóng hộ vệ trong 6 giây. Khi nó bước lên đĩa cân được chỉ định, khóa đĩa đó trong 4 giây. Hồi 16 giây. Với quái thường ngoài phòng cân, dấu báo trước hướng di chuyển tiếp theo nếu quái thuộc hệ đền.</li>
+<li><strong>Ở nhà</strong> · Hiện hướng về lần chết gần nhất của chính mình trong cùng thế giới. Không giữ hộ hoặc kéo vật phẩm từ xa.</li>
+<li><strong>Biến thể</strong> · A cho 9 giây dẫn bóng nhưng khóa 3 giây. B cho 4 giây dẫn và khóa 6 giây. Thử huyền thoại là cân đúng hai lần liên tiếp.</li>
+</ul>
+<h3>Osiris <em>· Staff of Rebirth</em><small>Người giữ mầm</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Gieo một hạt sống 8 giây tại vị trí an toàn. Lần kế tiếp một người chạm hạt, họ hồi 4 điểm máu trong 4 giây. Hồi 26 giây. Không kích hoạt khi mục tiêu đầy máu.</li>
+<li><strong>Ở nhà</strong> · Soi luống cây đã chín bằng ký hiệu trong 8 giây. Không thu hoạch từ xa. Bài học mẫu có vườn riêng cho người không sở hữu ruộng.</li>
+<li><strong>Biến thể</strong> · A một hạt 6 điểm trong 6 giây, hồi 34 giây. B hai hạt 2 điểm, mỗi người một hạt. Thử huyền thoại là giữ cây thiêng qua ba đợt khô hạn.</li>
+</ul>
+<h3>Isis <em>· Wings of Magic</em><small>Người che chở</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Dựng vùng bán kính 3 khối trong 3 giây, giảm 30% sát thương từ một nhịp bão phép đã báo trước. Hồi 24 giây. Hai vùng chồng chỉ nhận mức cao nhất. Không áp dụng cho cú ngã hoặc PvP.</li>
+<li><strong>Ở nhà</strong> · Chiếu biên khu đất và các lối đi đã chia sẻ cho thành viên được cấp quyền. Mọi người vẫn có công cụ xem ranh giới cơ bản miễn phí.</li>
+<li><strong>Biến thể</strong> · A bán kính 5 khối, giảm 15%. B bán kính 2 khối, giảm 40%. Thử huyền thoại là giữ cả ba đèn nghi lễ qua hai nhịp bão.</li>
+</ul>
+<h3>Thoth <em>· Tome of Eternity</em><small>Người ghi nhớ</small></h3>
+<ul>
+<li><strong>Trong đền</strong> · Chiếu lại ba ký hiệu gần nhất của câu đố trong 4 giây hoặc nhắc lại dấu hiệu đòn vừa dùng của thủ lĩnh. Hồi 22 giây. Không tự giải và không đảo ngược trạng thái server.</li>
+<li><strong>Ở nhà</strong> · Đếm vật liệu còn thiếu cho một bản thiết kế được chọn, chỉ đọc số lượng trong túi của chủ nhân. Không quét rương người khác.</li>
+<li><strong>Biến thể</strong> · A chiếu bốn ký hiệu trong 3 giây. B chiếu hai ký hiệu trong 7 giây. Thử huyền thoại là hoàn thành hai dãy đảo thứ tự liên tiếp.</li>
+</ul>
+<p><strong>Quy tắc chung</strong> · Tiện ích nhà dùng lại sau 30 giây, chỉ hiển thị cho người gọi trừ khi đã chia sẻ. Đền không buộc có người hồi máu. Mọi nhóm có chỗ nghỉ sau phòng giữa. Món nào có lợi quá lớn chỉ vì một phòng thiếu đường thay thế thì sửa phòng trước khi giảm sức mạnh món đó.</p>
+</section><section id="s10" tabindex="-1"><div class="label">Chương 10 <span></span> Thần khí và đền</div><h2>Thần khí trong thế giới sinh tồn</h2>
+<p><strong>Đi hang lúc chưa có trang bị mạnh</strong> · Một người thấy đường hầm chia đôi. Ra làm sáng lối rẽ trong chốc lát, Horus giúp chọn điểm đáp, còn Thoth ghi dấu lối về. Nhóm chỉ mang được một lựa chọn mỗi người. Đuốc, khiên, đồ ăn và trang bị tự làm vẫn quan trọng suốt chuyến đi.</p>
+<h3>Cùng một thao tác, thay đổi theo ngữ cảnh</h3>
+<p>Trong world sinh tồn, mỗi món có thêm tác dụng bên dưới khi kích hoạt. Dùng chung hồi chiêu gốc với kỹ năng đền ở mục 08–09. Biến thể A/B chỉ áp dụng trong đền ở bản đầu. Tiện ích nhà nằm ở nút riêng trong sổ. Ngoài đền, hiệu ứng mặc định không nhắm người chơi khác.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Món và dáng cầm</th>
+<th>Tình huống đáng mang theo</th>
+<th>Giới hạn thử</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Món và dáng cầm">Ra · Quyền trượng</td>
+<td data-name="Tình huống đáng mang theo">Trong hang, soi sáng lối đi trước mặt bằng hiệu ứng nhìn đêm cá nhân 6 giây, viền sáng chỉ tới bề mặt thấy được.</td>
+<td data-name="Giới hạn thử">Không đặt nguồn sáng thật. Không soi xuyên đá.</td>
+</tr>
+<tr>
+<td data-name="Món và dáng cầm">Sobek · Đinh ba sông</td>
+<td data-name="Tình huống đáng mang theo">Khi bơi, tạo luồng nước trợ lực tiến về trước 3 giây. Hữu ích lúc lặn tìm đường ra.</td>
+<td data-name="Giới hạn thử">Chỉ bản thân, chỉ dưới nước. Không đi xuyên khối.</td>
+</tr>
+<tr>
+<td data-name="Món và dáng cầm">Horus · Cung trời</td>
+<td data-name="Tình huống đáng mang theo">Trên vách cao, đánh dấu điểm đáp đang nhìn và cho rơi chậm 3 giây.</td>
+<td data-name="Giới hạn thử">Kích hoạt khi còn đứng vững. Không cộng với bay.</td>
+</tr>
+<tr>
+<td data-name="Món và dáng cầm">Seth · Kiếm cong</td>
+<td data-name="Tình huống đáng mang theo">Khi bị vây, đẩy tối đa ba quái thường đang nhắm mình ra xa 2 khối.</td>
+<td data-name="Giới hạn thử">Không tác động dân làng, thú nuôi, boss hay mục tiêu trong đất người khác.</td>
+</tr>
+<tr>
+<td data-name="Món và dáng cầm">Anubis · Lưỡi hái</td>
+<td data-name="Tình huống đáng mang theo">Chọn một quái đang thấy. Hạ nó trong 6 giây để nhận 2 điểm hấp thụ trong 8 giây.</td>
+<td data-name="Giới hạn thử">Một dấu, không cộng dồn. Loại quái từ máy sinh và thú nuôi.</td>
+</tr>
+<tr>
+<td data-name="Món và dáng cầm">Osiris · Trượng mầm</td>
+<td data-name="Tình huống đáng mang theo">Đặt hạt hồi sức như trong đền cho bản thân hoặc thành viên nhóm đồng ý.</td>
+<td data-name="Giới hạn thử">Giữ mức 4 điểm máu. Không thay thức ăn và không kích hoạt trong PvP.</td>
+</tr>
+<tr>
+<td data-name="Món và dáng cầm">Isis · Cánh hộ mệnh</td>
+<td data-name="Tình huống đáng mang theo">Che người cùng nhóm khi bảo vệ làng. Giảm 25% sát thương từ quái trong bán kính 3 khối suốt 3 giây.</td>
+<td data-name="Giới hạn thử">Chỉ một vùng có hiệu lực. Hiện rõ lúc vùng kết thúc.</td>
+</tr>
+<tr>
+<td data-name="Món và dáng cầm">Thoth · Sách ký ức</td>
+<td data-name="Tình huống đáng mang theo">Ghi một mốc cá nhân. Kích hoạt lần nữa để thấy hướng về mốc trong 8 giây.</td>
+<td data-name="Giới hạn thử">Một mốc mỗi thế giới, không dịch chuyển, không tiết lộ vị trí người khác.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chi phí cơ hội</strong> · Thần khí chiếm ô tay chính khi dùng. Không tăng sát thương đánh thường vượt trang bị sinh tồn tương đương. Thử hai chuyến cùng tuyến, có và không có thần khí. Nếu nhóm nào cũng chọn cùng một món, hỏi vì sao và xem tình huống ít xuất hiện trước khi đổi chỉ số.</p>
+<p><strong>Ranh giới</strong> · Kỹ năng ảnh hưởng thực thể chỉ chạy ở vùng cho phép. Khi vào khu an toàn hoặc đấu trường, xóa hiệu ứng do Pantheon cấp, giữ hiệu ứng vanilla độc lập. Không thay đổi farm tự động, loot, tốc độ sinh quái hoặc địa hình vĩnh viễn.</p>
+</section><section id="s11" tabindex="-1"><div class="label">Chương 11 <span></span> Thần khí và đền</div><h2>Cảng chung và đền thử nghiệm</h2>
+<h3>Mặt bằng để người dựng map bắt đầu</h3>
+<p>Chọn tâm bến làm gốc tương đối (0, 0). Trục +Z trong sơ đồ hướng về đền. Đây là tọa độ thiết kế cho map mới. Khi ghép vào lobby phải xác định lại hướng nhìn, cao độ và biên bảo vệ.</p>
+<div class="map"><b>Điện thờ <small>0, 32</small></b><div><b>Chợ<small>−22, 16</small></b><b>Cầu xoay</b><b>Bến đền<small>22, 16</small></b></div><div><b>Bàn vật tư<small>−12, 6</small></b><b>Sân thử<small>12, 6</small></b></div><b>Điểm đến<small>0, 0</small></b><b>Cổng RTP<small>0, −9</small></b></div>
+<p>Dùng biển và đường dẫn nhìn được từ điểm đến, đặt thêm lối tắt RTP phía trước. Không chắn tầm nhìn bằng bảng top. Kênh nước dẫn mắt về đền. Dọc tuyến có dây neo, kho giấy, mái vải và bóng cọ. Đi bộ tới chức năng chính trong khoảng 10 giây khi không dừng. Kiểm tra bằng client ở góc nhìn người mới.</p>
+<h3>Đền I · Cửa Nước Bình Minh · 16–20 phút</h3>
+<p><strong>Khu thử 96 × 112 khối</strong> · Điểm vào (0,0), cơ quan trái (−18,18), cơ quan phải (18,18), cửa giữa (0,36), sân thủ lĩnh (0,62), kho lưu niệm (0,86). Chừa 3 khối cho lối đi, tầm nhìn tới cửa giữa từ cả hai phòng. Hai nhánh hội tụ vào cùng một cửa.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Nhịp</th>
+<th>Hành động</th>
+<th>Khi thất bại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Nhịp">Phút 0–3</td>
+<td data-name="Hành động">Chạm gương, nhìn tia đi qua bụi và thử cần kéo chỉnh phao.</td>
+<td data-name="Khi thất bại">Sai thì hiện đường đi cũ, không trừ máu.</td>
+</tr>
+<tr>
+<td data-name="Nhịp">Phút 3–10</td>
+<td data-name="Hành động">Chỉnh hai gương ở bờ tây và hai phao ở bờ đông. Solo làm tuần tự, nhóm chia việc. Cơ quan đã bật giữ trạng thái.</td>
+<td data-name="Khi thất bại">Xoay sai chỉ đặt lại cơ quan đó. Xong hai bờ ghi mốc giữa và trao 1 ấn.</td>
+</tr>
+<tr>
+<td data-name="Nhịp">Phút 10–16</td>
+<td data-name="Hành động">Người Giữ Đập mở ba chu kỳ. Đọc tín hiệu, chọn bệ, rồi dùng cửa sổ phản công.</td>
+<td data-name="Khi thất bại">Người còn sống có thể cứu đồng đội. Cả nhóm thua trở lại mốc giữa, không nhận lại ấn.</td>
+</tr>
+<tr>
+<td data-name="Nhịp">Phút 16–20</td>
+<td data-name="Hành động">Chọn ghim thử thách kế tiếp, nhận 1 ấn cuối, ra bến hoặc về nhà.</td>
+<td data-name="Khi thất bại">Hết chỗ trong túi thì vào hộp nhận. Lỗi hiển thị không được hủy quyền đã cấp.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Đường phổ thông</strong> · Ai cũng xoay gương bằng tay được trong 3 giây hoặc kéo phao bằng tời trong 4 giây. Ra và Sobek thao tác nhanh từ xa. Không yêu cầu hai người đứng trên hai nút cùng lúc. Xong phòng có thể dừng và tiếp tục sau.</p>
+</section><section id="s12" tabindex="-1"><div class="label">Chương 12 <span></span> Thần khí và đền</div><h2>Thủ lĩnh và bốn tuyến phiêu lưu</h2>
+<h3>Người Giữ Đập</h3>
+<ol>
+<li><strong>Mặt trời cao</strong> · Trước khi tia quét, đĩa đồng lóe hai lần và hiện mũi tên trong 2,5 giây. Đứng sau cột khắc cùng ký hiệu. Xoay đúng gương làm giáp đá mở trong 8 giây.</li>
+<li><strong>Nước dâng</strong> · Khi còn 65% máu, chuông trầm vang lên và ba bệ nổi lần lượt sáng. Nâng phao hoặc dùng tời để mở đường. Nước là hiệu ứng giới hạn trong sân, không tràn sang phòng bên.</li>
+<li><strong>Nhật thực</strong> · Dưới 30%, ghép hai tín hiệu theo thứ tự đã học, cách nhau ít nhất 4 giây. Không sinh thêm luật bất ngờ. Sau hai lần sai, cho xem hình minh họa. Người chơi có thể tắt gợi ý cho thử thách danh hiệu.</li>
+</ol>
+<p><strong>Thang thử</strong> · Máu thủ lĩnh = 240 × [1 + 0,65 × (số người − 1)], tương ứng 240, 396, 552, 708. Chốt số người khi đóng cửa. Không tăng sát thương theo số người. Mục tiêu bỏ lỡ một tín hiệu mất khoảng 20–30% máu với bộ đồ thử. Đo thực tế sau giáp và phù phép. Không để bỏ qua cả một pha bằng sát thương dồn.</p>
+<p><strong>Giảm chênh lệch trang bị</strong> · Mặc đồ sinh tồn của mình trong tuyến chuẩn, có bộ đồ mượn tối thiểu dùng trong đền. Đồ mượn hết hiệu lực khi ra. Tuyến đua thời gian dùng bộ cố định. Đo thời lượng theo từng bộ.</p>
+<h3>Bốn tuyến và một chuyến cuối</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tuyến</th>
+<th>Không gian và động từ</th>
+<th>Kết thúc riêng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Tuyến">I · Ra / Sobek</td>
+<td data-name="Không gian và động từ">Cảng đá vôi, gương đồng, cổng nước. Xoay và nâng.</td>
+<td data-name="Kết thúc riêng">Người Giữ Đập. Ký hiệu Mũi Thuyền.</td>
+</tr>
+<tr>
+<td data-name="Tuyến">II · Anubis / Osiris</td>
+<td data-name="Không gian và động từ">Hầm cân bằng bazan chuyển sang vườn mầm xanh. Dẫn bóng và gieo mầm.</td>
+<td data-name="Kết thúc riêng">Người Cân Bóng. Cân hai bờ, giữ một cây sống. Ký hiệu Mỏ Neo.</td>
+</tr>
+<tr>
+<td data-name="Tuyến">III · Horus / Seth</td>
+<td data-name="Không gian và động từ">Tháp lộng gió và các cầu gãy. Đọc bệ và đổi luồng cát.</td>
+<td data-name="Kết thúc riêng">Người Giữ Gió. Dẫn cánh buồm tới ba cột. Ký hiệu Cánh Buồm.</td>
+</tr>
+<tr>
+<td data-name="Tuyến">IV · Isis / Thoth</td>
+<td data-name="Không gian và động từ">Thư viện chìm trong ánh chàm. Nhớ chuỗi và che đèn.</td>
+<td data-name="Kết thúc riêng">Người Xóa Tên. Phục hồi bốn chữ trên bia. Ký hiệu Bánh Lái.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Thuyền Đêm</strong> · Hoàn tất bốn tuyến một lần để ghép thuyền cá nhân. Hành trình 12 phút tự khởi động, chọn hai trong bốn cơ chế đã học trước màn cuối do người chơi quyết định thứ tự. Nhận buồm khắc tên đặt tại nhà. Không bắt buộc sưu tập đủ tám món. Cảng chung chưa xây xong vẫn đi được.</p>
+<p><strong>Tái sử dụng có chủ đích</strong> · Mọi tuyến có một mục tiêu quang học, một vật thể dịch chuyển, một vùng bảo hộ và một chuỗi tín hiệu ngắn. Dùng chung quy tắc tương tác cho các thần khí ở tuyến khác. Phòng chính từng tuyến vẫn phải có bố cục, nhịp chơi và bài toán riêng.</p>
+</section><section id="s13" tabindex="-1"><div class="label">Chương 13 <span></span> Thế giới SMP</div><h2>Kinh tế sinh tồn và phép tính cân bằng</h2>
+<p><strong>Một ví tiền thông dụng</strong> do OmniPlatform cung cấp qua Vault. Số dư đầu $2.500 theo gói. Giữ tiền để mua hàng, thuê người và trang trí. Ấn và dấu tiến độ gắn tài khoản, không chuyển thành tiền hoặc đổi từ tiền. Hạn chế thêm tiền tệ phụ.</p>
+<h3>Chi phí có cơ sở từ bảng giá ZIP</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Lô tiếp tế tự chọn</th>
+<th>Giá worth gốc</th>
+<th>Giá trị tham khảo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Lô tiếp tế tự chọn">Lương thực</td>
+<td data-name="Giá worth gốc">32 lúa × $3</td>
+<td data-name="Giá trị tham khảo">$96</td>
+</tr>
+<tr>
+<td data-name="Lô tiếp tế tự chọn">Ghi chép</td>
+<td data-name="Giá worth gốc">32 giấy × $2,25 + 4 mảnh thạch anh tím × $5</td>
+<td data-name="Giá trị tham khảo">$92</td>
+</tr>
+<tr>
+<td data-name="Lô tiếp tế tự chọn">Sửa bến</td>
+<td data-name="Giá worth gốc">6 thỏi sắt × $12,50 + 4 thỏi đồng × $4,50</td>
+<td data-name="Giá trị tham khảo">$93</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dùng <code>plugins/OmniShop/worth.yml</code> để so giá trị bán cơ sở. Đây không phải giá mua hoặc chi phí thời gian tương đương. Shop có giảm giá động, giới hạn và hệ số rank. Lô quá khó ở biome đầu được thay bằng nhiệm vụ đo mực nước. Chấp nhận vật liệu mua từ người khác.</p>
+<p><strong>Tiền chạy như thế nào</strong> · Nếu một người mua đặt 100 vật phẩm giá $10/cái, ở phí niêm yết 1% và phí người bán 5% của Orders, mô hình đề xuất trừ $1.010 ở người mua và trả $950 khi giao đủ. $60 ra khỏi lưu thông. Với đấu giá giá cố định $1.000, nếu phí 2% tính trên giá niêm yết và 5% trên giá bán, người bán còn $930 sau hai phí. Xác minh cách làm tròn, hoàn tiền và bên chịu phí bằng số dư hai tài khoản trước khi dùng các ví dụ này trong wiki.</p>
+<h3>Ba lý do cần chỉnh core</h3>
+<ul>
+<li><strong>Generator</strong> · Coal có 1 vật phẩm mỗi 12 giây, giá cấu hình $8. Nếu thu và bán đủ theo giá này, một máy cho $2.400/giờ, 12 slot cho $28.800/giờ. Đây là trần lý thuyết, chưa trừ chi phí, điều kiện chunk và giới hạn bán. Tạm tắt để đo thu nhập chủ động trước.</li>
+<li><strong>AFK</strong> · 5 shard/phút ở hồ ×1. Cửa hàng gốc có thỏi netherite giá 400 shard, tương đương 80 phút ở mức cơ sở. Dỡ phần thưởng sức mạnh, giữ đồng bộ Vault tắt. Không cấp ấn từ AFK.</li>
+<li><strong>Ví dự phòng</strong> · Một số module tự dùng số dư riêng khi mất Vault. Chặn các giao dịch liên quan đến Pantheon khi mất nhà cung cấp, báo quản trị và kiểm tra đồng bộ trước khi mở lại.</li>
+</ul>
+<p><strong>Khoản tiêu tự chọn</strong> · Khung trưng bày $600, đổi họa tiết $250, cánh buồm làng $2.000. Không phí bắt buộc cho thử lại hoặc gọi lại món đã mở. Mỗi tuần đo tiền tạo mới, tiền bị rút và trung vị số dư theo tuổi tài khoản. Nếu thu nhập thụ động vượt 25% trung vị thu nhập chơi chủ động mỗi giờ, chưa bật Gens đại trà.</p>
+</section><section id="s14" tabindex="-1"><div class="label">Chương 14 <span></span> Thế giới SMP</div><h2>Làng, thương lái và bến cảng chung</h2>
+<h3>Người xây nhà có quyền gì?</h3>
+<p>Đề xuất một mảnh 32 × 32 miễn phí ở overworld, một lần xem trước trước khi xác nhận. Mở rộng theo các ô 16 × 16 liền kề bằng tiền, giá thử $1.000/ô, tối đa bốn ô thêm. Xem biên và giá trước khi xác nhận. Không bán quyền lấn đất. Server ít đất có thể điều chỉnh giới hạn.</p>
+<p>Khách được đi qua. Bạn được mời riêng quyền mở cửa, dùng rương hoặc xây. Chủ đất quản lý thành viên. Không tự cấp quyền chỉ vì cùng tổ đội. Bật nhật ký thay đổi quyền. Thử cả nước, lửa, piston, phễu, vụ nổ, vật nuôi và ranh chunk. Nếu lỗi bảo vệ đất, dừng mở world cho người chơi tới khi phục hồi.</p>
+<h3>Cùng xây một thứ nhìn thấy được</h3>
+<p><strong>Bến cảng có ba giai đoạn</strong> · Dựng cầu gỗ, khôi phục kho thóc, hạ thủy thuyền lễ. Mỗi giai đoạn mở một thay đổi hình ảnh và một tiện ích nhỏ như bảng công trình hoặc chỗ trưng bày. Chỉ thay khu do server quản lý.</p>
+<ul>
+<li>Đầu giai đoạn, lấy số người hoạt động thực trong bảy ngày trước là N. Người hoạt động cần có ít nhất một thao tác tiến độ hoặc giao dịch hợp lệ. Không tính thời gian đứng yên. Server mới dùng N = 1.</li>
+<li>Mục tiêu thử là số điểm bằng 4 × N, tối thiểu 4 và tối đa 160. Giữ cố định suốt giai đoạn. Với 12 người là 48 điểm. Nếu ba người mỗi người làm hai việc mỗi tối, cần 8 tối cho giai đoạn này.</li>
+<li>Một lô tiếp tế, một việc lắp ghép ở công trường hoặc một chuyến dẫn đường thành công cho người mới đều đáng 1 điểm. Không tính lặp một biên lai. Giao dịch chợ tự nó không tạo điểm. Cho dựng tiếp khi hết người mới. Không cấp tiền, ấn hoặc sức mạnh theo thứ hạng.</li>
+<li>Để một người giàu không quyết định toàn bộ công trình, sau 4 lô vật liệu của một người mỗi giai đoạn, họ vẫn có thể làm việc trực tiếp. Nếu không tăng điểm trong 7 ngày, mở phương án thủ công rút gọn công khai cho nhóm nhỏ. Không xóa điểm cũ.</li>
+</ul>
+<h3>Câu chuyện thật của một đơn hàng</h3>
+<p>Hà thiếu 32 giấy. Hà đặt mua qua Orders. Minh thu hoạch mía để giao và lấy tiền. Hà nộp giấy cùng bốn mảnh thạch anh tím. Kho thóc có thêm một tấm biển ghi chép. Minh tự chọn có công khai tên người cung ứng hay không. Khi vắng thương nhân, Hà có thể đổi sang lô sửa bến hoặc tự làm công việc tại bến.</p>
+<p><strong>Khi đã hoàn thành</strong> · Trưng bày ảnh chụp từng giai đoạn và danh sách tự nguyện theo thứ tự chữ cái. Mở bảng chọn dự án kế tiếp giữa vườn cọ và khu chợ đêm. Cho xem lại toàn bộ cảnh hạ thủy. Không xóa công trình chỉ để tạo lý do đăng nhập.</p>
+</section><section id="s15" tabindex="-1"><div class="label">Chương 15 <span></span> Thế giới SMP</div><h2>Quy tắc công bằng khi chơi chung</h2>
+<h3>Mỗi nơi một bộ luật dễ nhớ</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Khu</th>
+<th>Tương tác và hậu quả</th>
+<th>Lối ra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Khu">Cảng, sân tập</td>
+<td data-name="Tương tác và hậu quả">Không PvP, không xây tự do. Vật phẩm thử không có giá trị trao đổi.</td>
+<td data-name="Lối ra">Vào world, đền hoặc nhà.</td>
+</tr>
+<tr>
+<td data-name="Khu">Overworld, Nether, End</td>
+<td data-name="Tương tác và hậu quả">PvE mặc định. Đồ thường rơi khi chết theo cấu hình sinh tồn được công bố. Chỉ đất đã đăng ký ở overworld được bảo vệ riêng.</td>
+<td data-name="Lối ra">Home, TPA, spawn theo luật ngoài giao tranh.</td>
+</tr>
+<tr>
+<td data-name="Khu">Đền</td>
+<td data-name="Tương tác và hậu quả">PvE riêng từng tổ đội. Giữ đồ khi gục. Không mở lệnh chợ, TPA, đặt home hoặc kéo người ngoài vào giữa lượt.</td>
+<td data-name="Lối ra">Nút rời luôn có. Rời không tự cho thưởng cuối.</td>
+</tr>
+<tr>
+<td data-name="Khu">Đấu trường tùy chọn</td>
+<td data-name="Tương tác và hậu quả">Hai bên xác nhận, bộ đồ giống nhau, không đánh rơi đồ. Tắt kỹ năng thần khí trong thử nghiệm đầu.</td>
+<td data-name="Lối ra">Kết thúc, đầu hàng hoặc rời. Khôi phục bộ đồ và điểm về đã lưu.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PvP mở sau</strong> · Không đặt phần thưởng tiến độ độc quyền ở PvP. Vòng đầu chỉ đua danh hiệu. Nếu mở truy nã, chỉ nhận người tự đăng ký trong đấu trường, không theo dõi ngoài khu. Tắt la bàn cũ và giữ chặn nhận lặp. Nếu chưa giới hạn được toàn bộ đường vào thì giữ OmniBounty tắt.</p>
+<h3>Tổ đội không cần một người gánh hết</h3>
+<ul>
+<li>Nhóm 1–4 người. Từng thành viên bấm sẵn sàng. Mốc giữa cần một hành động hợp lệ ở nửa đầu. Mốc cuối cần một hành động ở nửa sau. Hành động gồm giải một cơ quan, cứu người, bảo hộ trúng đợt hoặc tham gia mục tiêu chiến đấu. Không dùng sát thương cao nhất hay đòn kết liễu.</li>
+<li>Hiển thị trạng thái đóng góp cá nhân trước khi đóng phòng. Luôn có một công tắc xác nhận cơ chế phụ cho người đến chậm. Khi đã đủ điều kiện, gục trước cú kết thúc vẫn nhận thưởng. Không cho đội trưởng đuổi người ngay trước lúc chia thưởng.</li>
+<li>Gục trong nhóm có 12 giây để được cứu bằng tương tác 3 giây. Solo có một lần đứng dậy mỗi phòng. Hết cơ hội thì về mốc gần nhất. Gợi ý bằng hình sau hai lần thất bại. Từ chối gợi ý không mất tài nguyên.</li>
+<li>Mất kết nối có 120 giây để trở lại lượt đang chạy. Quá hạn, lưu mốc cá nhân. Nếu đội vẫn hoàn thành trong thời gian chờ và người đó đã đủ điều kiện, gửi thưởng vào sổ. Đội trưởng rời thì chuyển quyền theo thứ tự tham gia.</li>
+</ul>
+<p><strong>Tình huống khó</strong> · Nếu không đủ người để ghép một trận cân sức, hiển thị thời gian chờ thực và cho chọn luyện tập. Không dịch chuyển người vào world ngẫu nhiên để tìm đối thủ. Khi có tranh chấp, cung cấp mã lượt cho quản trị cùng bản ghi kết quả từng mốc.</p>
+</section><section id="s16" tabindex="-1"><div class="label">Chương 16 <span></span> Thế giới SMP</div><h2>Giao diện, âm thanh và tài sản</h2>
+<p><strong>Nguyên tắc</strong> · Người chơi phải biết mình đang ở đâu, hành động nào khả dụng và hậu quả của lựa chọn. Đọc được ở độ phân giải thấp, khi tắt âm thanh và khi từ chối resource pack. Dành màu rực nhất cho trạng thái có thể tương tác.</p>
+<h3>Một màn hình thực tế khi chọn thần khí</h3>
+<pre><code class="language-text">ĐIỆN THỜ  /  SOBEK                                   4 / 6 ấn
+Đã qua phòng chứng nhận                        Còn 1 lượt chuẩn
+
+Gọi dòng nước       6 khối      4 giây       Hồi 18 giây
+Tại nhà             Xem vùng đất thiếu nước
+Sau khi mở          Dùng vĩnh viễn · Đổi món ở điện thờ
+
+[Thử tại sân]      [Đi đến đền]      [Ghim mục tiêu]      [Về]
+</code></pre>
+<p>Khi đủ ấn, nút mở ghi rõ “Dùng 6 ấn · Còn 0”. Chỉ hỏi xác nhận với lần tiêu ấn. Sau khi nhận, chuyển sang thao tác trang bị. Không bật nhiều hộp thoại liên tục. Hiện nguyên nhân khóa và hành động tiếp theo ngay trong ô bị khóa.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Bề mặt</th>
+<th>Thông tin giữ lại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Bề mặt"><code>/menu</code> và NPC cảng</td>
+<td data-name="Thông tin giữ lại">Sinh tồn, Thần điện, Chợ, Tổ đội. Chức năng phụ nằm ở trang sau.</td>
+</tr>
+<tr>
+<td data-name="Bề mặt"><code>/pantheon</code> và <code>/pantheon resume</code></td>
+<td data-name="Thông tin giữ lại">Mục tiêu đang ghim, ấn, thử món, đền, quay lại mốc gần nhất. Đây là lệnh mới đề xuất.</td>
+</tr>
+<tr>
+<td data-name="Bề mặt">Scoreboard</td>
+<td data-name="Thông tin giữ lại">Tên khu, tiền Vault, mục tiêu đang ghim. Ẩn được.</td>
+</tr>
+<tr>
+<td data-name="Bề mặt">Action bar và boss bar</td>
+<td data-name="Thông tin giữ lại">Trạng thái kỹ năng trong giao tranh và tín hiệu phòng. Điều phối để AFK, RTP và kỹ năng không ghi đè nhau.</td>
+</tr>
+<tr>
+<td data-name="Bề mặt">Chế độ không pack</td>
+<td data-name="Thông tin giữ lại">Tên, lore, vật liệu vanilla khác nhau, chữ và âm báo. Mỗi màu có hình hoặc số đi cùng.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bảng màu thử</strong> · Đá vôi #EAD8AF, xanh sông #187E80, lam đậm #162A46, vàng #E6AA40, đất nung #A74E38. Chữ sáng trên nền lam. Mỗi model dùng ba đến năm sắc độ theo vật liệu. Kiểm tra bóng dáng ở góc nhìn thứ nhất, thứ ba và icon 16 px. Không làm khuất tâm ngắm.</p>
+<p><strong>Khối lượng tài sản</strong> · Bản thử có một bến với ba trạng thái, một sân tập, hai mô hình cầm tay, hai icon, một bộ gương và phao, một thủ lĩnh có ba tín hiệu cùng bốn âm báo. Chọn hiệu ứng ít hạt trước. Bản đủ mở rộng lên tám bộ, bốn đền và thuyền cuối. Không phụ thuộc shader phía người chơi.</p>
+<p><strong>Ngôn ngữ</strong> · Soạn bản Việt cho đội thiết kế. Giữ EN/ES của Horizon khi làm gói thương mại, thêm VI đồng bộ nếu triển khai cho cộng đồng Việt. Mọi tên, lore, gợi ý và thông báo nằm trong tệp ngôn ngữ. Test bằng client thật, có cảnh hoàn thành trọn một cơ chế trước khi chuyển cảnh showcase.</p>
+</section><section id="s17" tabindex="-1"><div class="label">Chương 17 <span></span> Triển khai</div><h2>Cách ghép vào core và lưu trạng thái</h2>
+<p><strong>Thiết kế mới</strong> · Một plugin tạm đặt tên <code>OmniPantheon</code>, chia module nội bộ. Quyền đất tách thành dịch vụ riêng để bảo vệ nhà ngay cả khi tắt đền. Chưa chọn nhà cung cấp bảo vệ đất. Không yêu cầu MythicMobs, ModelEngine hoặc Nexo cho bản thử. Nếu bổ sung, chỉ coi đó là lớp hiển thị hoặc tích hợp đã kiểm thử riêng.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Chủ dữ liệu</th>
+<th>Dữ liệu có quyền quyết định</th>
+<th>Giao tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Chủ dữ liệu">OmniPlatform qua Vault</td>
+<td data-name="Dữ liệu có quyền quyết định">Tiền, home, ngôn ngữ, điểm spawn</td>
+<td data-name="Giao tiếp">Dùng dịch vụ được xác nhận hoặc lệnh người chơi. Không ghi chéo SQLite.</td>
+</tr>
+<tr>
+<td data-name="Chủ dữ liệu">Shop, Orders, Auctions</td>
+<td data-name="Dữ liệu có quyền quyết định">Giá và đơn hàng, ký quỹ</td>
+<td data-name="Giao tiếp">Chỉ cho phép hàng hợp lệ. Không cấp tiến độ từ một dòng chat giao dịch.</td>
+</tr>
+<tr>
+<td data-name="Chủ dữ liệu">Pantheon · Hồ sơ</td>
+<td data-name="Dữ liệu có quyền quyết định">UUID, dấu, món sở hữu, trang bị, biến thể, hạn hồi</td>
+<td data-name="Giao tiếp">Khóa theo UUID, phiên bản dữ liệu và lịch sử giao dịch ấn.</td>
+</tr>
+<tr>
+<td data-name="Chủ dữ liệu">Pantheon · Lượt</td>
+<td data-name="Dữ liệu có quyền quyết định">Mã lượt, phiên bản map, vai trò, mốc, người đủ điều kiện</td>
+<td data-name="Giao tiếp">Một chủ điều phối mỗi lượt. Cấp quyền theo khóa duy nhất.</td>
+</tr>
+<tr>
+<td data-name="Chủ dữ liệu">Pantheon · Cảng</td>
+<td data-name="Dữ liệu có quyền quyết định">Giai đoạn, điểm, lô đã nhận, phiên bản hình ảnh</td>
+<td data-name="Giao tiếp">Chỉ cập nhật map từ trạng thái đã lưu. Tên hiển thị có đồng ý.</td>
+</tr>
+<tr>
+<td data-name="Chủ dữ liệu">Dịch vụ đất</td>
+<td data-name="Dữ liệu có quyền quyết định">Biên đất, chủ sở hữu, quyền và nhật ký</td>
+<td data-name="Giao tiếp">Nếu không xác nhận được quyền, dừng thay đổi đất.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Một lần qua cửa, một phần thưởng</h3>
+<ol>
+<li>Trên luồng game phù hợp, xác nhận người, lượt, vị trí, thứ tự mốc và đóng góp. Chụp dữ liệu thuần, khóa thao tác đang chờ. Chuyển công việc cơ sở dữ liệu sang hàng đợi riêng.</li>
+<li>Trong một giao dịch SQLite, ghi <code>grant(run_id, player_uuid, milestone)</code> với khóa duy nhất và cộng ấn khi bản ghi mới. Cùng lượt, cùng mốc không thể cộng hai lần. Khi tiêu ấn kiểm tra đủ số dư và ghi quyền mở trong cùng giao dịch.</li>
+<li>Sau khi ghi thành công mới cập nhật giao diện và hình chiếu trên luồng phù hợp. Đăng nhập lại đọc từ sổ. Vật phẩm thường cần hộp nhận có biên lai. Thông báo lỗi nếu việc giao chưa rõ kết quả.</li>
+</ol>
+<p><strong>Tiền và vật liệu</strong> · Vault và túi người chơi không nằm trong giao dịch SQLite. Lưu ý định trước, xác minh kết quả từng bước rồi đánh dấu hoàn tất. Khi không biết tiền đã bị trừ hay chưa, giữ yêu cầu chờ đối soát, không tự trừ lại. Cho phép tiếp tục bằng tuyến miễn phí. Sổ lỗi có mã tra cứu.</p>
+<p><strong>Tương thích</strong> · Khởi đầu một tiến trình Paper. Không gọi API world trên luồng I/O. Nếu mở Folia, kiểm tra scheduler theo người và vùng, tách tác vụ liên vùng, nạp sẵn world thử. Không công bố hỗ trợ khi chưa có bằng chứng chạy.</p>
+</section><section id="s18" tabindex="-1"><div class="label">Chương 18 <span></span> Triển khai</div><h2>Vòng đời của đền và vận hành</h2>
+<h3>Một bản đồ, nhiều nhóm</h3>
+<p>Thử hai sân độc lập được dựng sẵn trong một world thử, đủ cho hai nhóm bốn người. Không tạo và xóa world theo từng lượt. Chỉ thay trạng thái các marker và thực thể đã đăng ký. Không dùng chung mục tiêu, boss bar, loot hay hệ thống tính điểm giữa hai sân.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Xử lý</th>
+<th>Bằng chứng qua bước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Trạng thái">Chờ và chuẩn bị</td>
+<td data-name="Xử lý">Cấp sân trống, lưu điểm về, thành viên và bản đồ. Xác nhận bộ mượn.</td>
+<td data-name="Bằng chứng qua bước">Hủy sẵn sàng trả sân và trả đồ.</td>
+</tr>
+<tr>
+<td data-name="Trạng thái">Đang chơi</td>
+<td data-name="Xử lý">Ghi từng cơ quan quan trọng và mốc đã nhận. Chỉ spawn thực thể có ID lượt.</td>
+<td data-name="Bằng chứng qua bước">Người ngoài không thể vào bằng home, TPA hoặc theo dõi đồng đội.</td>
+</tr>
+<tr>
+<td data-name="Trạng thái">Tạm dừng</td>
+<td data-name="Xử lý">Đóng lượt vật lý sau thời gian chờ. Giữ mã lượt và mốc trong sổ.</td>
+<td data-name="Bằng chứng qua bước">Tiếp tục từ mốc đã ghi trên sân khác. Nhóm tách ra vẫn giữ lịch sử thưởng từng người.</td>
+</tr>
+<tr>
+<td data-name="Trạng thái">Hoàn thành</td>
+<td data-name="Xử lý">Lưu trạng thái xong trước khi trả người về. Hết chỗ thì chờ nhận.</td>
+<td data-name="Bằng chứng qua bước">Mở lại sổ không sinh thưởng mới.</td>
+</tr>
+<tr>
+<td data-name="Trạng thái">Dọn sân</td>
+<td data-name="Xử lý">Hủy lịch, xóa thực thể của lượt, khôi phục marker, đếm lại.</td>
+<td data-name="Bằng chứng qua bước">Nếu sai số lượng, cô lập sân và báo quản trị. Không đưa nhóm kế tiếp vào.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Khi khởi động lại</strong> · Đánh dấu các lượt chưa đóng để phục hồi. Ưu tiên trạng thái đền hơn cờ teleport khi vào. Nếu phiên bản map thay đổi, đưa về bến và cho tiếp tục từ mốc hợp lệ gần nhất, giữ lịch sử cấp thưởng. Chụp bản sao dữ liệu trước migration. Diễn tập phục hồi trên bản sao tách biệt.</p>
+<p><strong>Tính sức chứa</strong> · Với 18 phút chơi và 2 phút dọn, hai sân phục vụ khoảng 6 nhóm/giờ, tương đương 6–24 lượt người/giờ khi kín lịch. Con số 150 trong server.properties chỉ là số slot kết nối. Nếu thời gian chờ p90 vượt 5 phút trong hai buổi thử, đo tài nguyên rồi thêm sân hoặc mở chế độ đặt lượt trong lúc người chơi vẫn xây nhà.</p>
+<h3>Những gì quản trị viên cần chỉnh được</h3>
+<ul>
+<li><strong>Tệp cấu hình</strong> · <code>relics.yml</code>, <code>trials.yml</code>, <code>ports.yml</code>, <code>ui/</code>, <code>lang/</code> và tập tin luật theo world. Mỗi trường có đơn vị, khoảng hợp lệ và bản mặc định. Không tải lại thông số vào giữa lượt.</li>
+<li><strong>Công cụ</strong> · Xem lượt và lịch sử thưởng, kiểm tra sân, dừng nhận nhóm, đưa người về bến, tắt từng kỹ năng, xem yêu cầu chờ xử lý. Mọi sửa số dư ấn cần lý do và biên lai.</li>
+<li><strong>Trạng thái khẩn</strong> · Nếu đền lỗi, khóa lối vào và giữ home, chợ, sổ thành tích. Nếu lỗi quyền đất, hạn chế truy cập world. Không tự chuyển sang ví dự phòng cho cùng giao dịch.</li>
+</ul>
+</section><section id="s19" tabindex="-1"><div class="label">Chương 19 <span></span> Triển khai</div><h2>Kế hoạch sản xuất và tiêu chuẩn qua vòng</h2>
+<p>Thứ tự dưới đây theo phụ thuộc. Ước lượng là ngày công cho bản thử kỹ thuật và nội dung, không phải cam kết ngày giao. Đo lại sau khi dựng xong một phòng và một mẫu thần khí.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Đợt</th>
+<th>Khối lượng và đầu ra</th>
+<th>Điều kiện chuyển tiếp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Đợt">0 · 1–2 ngày</td>
+<td data-name="Khối lượng và đầu ra">Sao chép ZIP, ghi hash và build, khởi động trên staging. Ghi lại trạng thái tiền, home, quyền, UI và lỗi nền.</td>
+<td data-name="Điều kiện chuyển tiếp">Hai tài khoản mới giao dịch được. Có bản phục hồi. Xác định được bản JAR và world đang chạy.</td>
+</tr>
+<tr>
+<td data-name="Đợt">1 · 3–5 ngày</td>
+<td data-name="Khối lượng và đầu ra">Bảo vệ đất và luật vùng, sửa join, menu và RTP. Dựng bến bằng khối thô.</td>
+<td data-name="Điều kiện chuyển tiếp">Người lạ không sửa nhà hoặc đánh người ở nơi an toàn. Hồi sinh và quay về đúng chỗ.</td>
+</tr>
+<tr>
+<td data-name="Đợt">2 · 4–6 ngày</td>
+<td data-name="Khối lượng và đầu ra">Sổ thần điện, ấn, hình chiếu, Ra và Sobek. Làm gian học và luồng nhận món đầu.</td>
+<td data-name="Điều kiện chuyển tiếp">Thử được cả hai, có đường bỏ qua. Mất kết nối và khởi động lại không mất hoặc nhân quyền.</td>
+</tr>
+<tr>
+<td data-name="Đợt">3 · 5–8 ngày</td>
+<td data-name="Khối lượng và đầu ra">Đền I đầy đủ, tổ đội, hai sân, điểm lưu, thủ lĩnh và bến ba trạng thái.</td>
+<td data-name="Điều kiện chuyển tiếp">Một người và bốn người đều qua được. Hai nhóm chạy đồng thời không ảnh hưởng nhau.</td>
+</tr>
+<tr>
+<td data-name="Đợt">4 · 3–5 ngày</td>
+<td data-name="Khối lượng và đầu ra">Chỉnh UX, hai model, bộ âm báo, đo cân bằng và thử với người thật.</td>
+<td data-name="Điều kiện chuyển tiếp">Đạt tiêu chí mục 20 hoặc có sửa và thử lại. Chốt làm tiếp hay thu gọn.</td>
+</tr>
+<tr>
+<td data-name="Đợt">5 · Sau quyết định</td>
+<td data-name="Khối lượng và đầu ra">Mỗi đợt thêm một cặp thần khí và một đền. Sau bốn tuyến làm Thuyền Đêm.</td>
+<td data-name="Điều kiện chuyển tiếp">Mỗi cặp có tiện ích nhà, bài học, đường phổ thông và ít nhất một lựa chọn đáng dùng ngoài đền gốc.</td>
+</tr>
+<tr>
+<td data-name="Đợt">6 · Phát hành</td>
+<td data-name="Khối lượng và đầu ra">Chỉ mở PvP, Folia, đa phiên bản và lớp hiển thị nâng cao sau các bài kiểm thử riêng.</td>
+<td data-name="Điều kiện chuyển tiếp">Wiki, hướng dẫn chuyển đổi, danh sách phụ thuộc, checksum và video gameplay thật cho từng cấu hình đã thử.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tổng thử nghiệm đầu</strong> · 16–26 ngày công cho đợt 0–4 nếu có thể tái sử dụng core và chọn được giải pháp đất phù hợp. Chưa gồm viết plugin bảo vệ đất hoàn chỉnh từ đầu, thời gian chờ tuyển người, quan sát D7, các tuyến II–IV hoặc phát hành đa phiên bản.</p>
+<p><strong>Cắt giảm nếu chậm</strong> · Giữ cơ chế chơi thật, sự an toàn của nhà, tính toàn vẹn phần thưởng và khả năng chơi solo. Có thể hoãn khán đài, bảng xếp hạng, hiệu ứng nâng cao, NPC phụ hoặc trang trí cảng. Không chi thời gian làm sáu model còn lại trước khi biết hai món đầu có tạo lựa chọn thú vị.</p>
+<p><strong>Gói đầu ra</strong> · Thư mục cấu hình riêng, world mẫu sạch dữ liệu người chơi, plugin tự phát triển, manifest nguồn và phiên bản, hướng dẫn cài đặt và phục hồi, bảng kiểm thử, bản ghi thay đổi. Đối chiếu quyền phân phối từng phụ thuộc. Không lấy JAR trả phí từ thư mục thử nghiệm để đóng gói.</p>
+</section><section id="s20" tabindex="-1"><div class="label">Chương 20 <span></span> Triển khai</div><h2>Đo điều gì để quyết định làm tiếp?</h2>
+<h3>Hai vòng thử độc lập</h3>
+<p><strong>Kỹ thuật</strong> · Dùng 8 bot đúng giao thức nếu hỗ trợ, chia hai đội. Thử giao dịch, home, đổi món, rời lượt, chết, túi đầy, mất Vault, hủy giữa lúc ghi, khởi động lại và 20 lần dọn sân. Dùng client thật để kiểm tra hình, âm và thao tác. Mục tiêu p95 thời gian mỗi tick dưới 45 ms trong 30 phút ở tải thử. Ghi CPU, RAM, cấu hình và số người thực tế. Không suy rộng tới 150 người.</p>
+<p><strong>Trải nghiệm</strong> · Mời 12 người mới gồm người thích xây, khám phá, hợp tác và cạnh tranh. Sáu người chơi solo và ba cặp bạn. Cho tự chọn đường đi. Quan sát 45 phút, thêm một phiên tùy chọn trong tuần. Phỏng vấn cả người bỏ giữa chừng khi họ đồng ý. Mẫu nhỏ dùng tìm vướng mắc, không suy diễn thành tỷ lệ của toàn bộ thị trường.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Câu hỏi quyết định</th>
+<th>Mốc thử nội bộ</th>
+<th>Nếu chưa đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-name="Câu hỏi quyết định">Tự tìm được việc đầu tiên?</td>
+<td data-name="Mốc thử nội bộ">Ít nhất 10/12 làm được một thao tác có ý nghĩa trong 5 phút, không nhờ admin.</td>
+<td data-name="Nếu chưa đạt">Xem lại đường nhìn, tên nút, biển và vị trí RTP.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi quyết định">Có hiểu và nhận được món đầu?</td>
+<td data-name="Mốc thử nội bộ">Trong nhóm tự chọn hướng dẫn, ít nhất 75% nhận trong 35 phút. Báo cả tử số và mẫu số.</td>
+<td data-name="Nếu chưa đạt">Xác định bước nghẽn cụ thể trước khi giảm độ khó.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi quyết định">Lựa chọn có đáng nhớ?</td>
+<td data-name="Mốc thử nội bộ">Ít nhất 8/12 kể được một việc muốn thử ở nhà hoặc trong đền.</td>
+<td data-name="Nếu chưa đạt">Nếu chỉ nhớ sát thương, thử lại tiện ích và phản hồi hình ảnh.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi quyết định">Solo có bị buộc tìm nhóm?</td>
+<td data-name="Mốc thử nội bộ">Ít nhất 4/6 người solo qua phòng giữa khi được mời thử riêng, không nhờ quản trị.</td>
+<td data-name="Nếu chưa đạt">Sửa thao tác đồng thời hoặc đường thay thế.</td>
+</tr>
+<tr>
+<td data-name="Câu hỏi quyết định">Có lỗi nghiêm trọng?</td>
+<td data-name="Mốc thử nội bộ">0 trường hợp mất nhà, sai số dư, cấp lặp, mất quyền sở hữu hoặc ảnh hưởng chéo sân.</td>
+<td data-name="Nếu chưa đạt">Dừng mở rộng cho tới khi tái hiện, sửa và thử lại được.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Đo dài hạn mà vẫn tôn trọng người chơi</h3>
+<p>Ghi sự kiện tối thiểu theo mã giả danh của người tham gia thử, gồm vào chơi, chọn hướng, thử món, lưu nhà, nhận dấu, mốc đền, mở món, đóng góp và lý do rời tự nguyện. Không lưu chat hoặc tọa độ nhà trong báo cáo. Tách AFK khỏi thời gian chủ động.</p>
+<p><strong>D1 và D7</strong> · Tỷ lệ người mới có hành động chơi thực vào ngày UTC thứ 1 hoặc 7 sau ngày đầu, tính trên nhóm đã qua đủ thời gian quan sát. Xem cùng số người hài lòng dù đã nghỉ, tỷ lệ quay lại với bạn, độ chênh solo/nhóm và số người nêu cảm giác bị ép. Không hứa tăng tỷ lệ quay lại từ dữ liệu nghiên cứu.</p>
+<p><strong>Việc đầu tiên</strong> · Khóa bản ZIP, kiểm thử quyền đất và dựng bến thô với một gương, một phao. Chỉ mở rộng khi quan sát được người mới tự tìm đường, tự chọn cách giải và hiểu vì sao muốn mang món đó về nhà.</p>
+<p><strong>Còn cần xác nhận qua thử nghiệm</strong> · Core thương mại có đúng là bản ZIP này, build Paper nào ổn định, giải pháp đất nào đáp ứng, người chơi có muốn bật PvP ngoài đấu trường và tỷ lệ sử dụng tiện ích nhà sau ba buổi.</p>
+</section><footer><a href="#s0"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-up"><path d="M5 12l7-7 7 7M12 5v15"/></svg>Trở về đầu trang</a></footer></main></div>
+<dialog aria-label="Tìm trong tài liệu" id="searchBox"><form method="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg><input type="search" autocomplete="off" id="query" aria-label="Từ khóa" placeholder="Tìm chương, thần khí, kỹ năng…"><button aria-label="Đóng tìm kiếm"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="i-close"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form><div id="matches"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+function update(){
+ const vals={}
+ document.querySelectorAll('#calc input').forEach(t=>{vals[t.id]=+t.value;$('o'+t.id).value=t.value})
+ let {items,cost,minutes,slots,size,clean}=vals,marks=(items-1)*cost,n=Math.ceil(marks/2),capacity=slots*60/(minutes+clean)
+ $('runs').textContent=n;$('time').textContent=n*minutes;$('cap').textContent=(capacity*size).toLocaleString('vi-VN',{maximumFractionDigits:1})
+ $('note').textContent='Cần '+marks+' ấn. Với '+slots+' sân, có thể phục vụ trung bình '+capacity.toLocaleString('vi-VN',{maximumFractionDigits:1})+' nhóm mỗi giờ.'
+}
+$('calc').oninput=update;$('reset').onclick=()=>{document.querySelectorAll('#calc input').forEach(t=>t.value=t.defaultValue);update()};update()
+
+const root=document.documentElement,sections=[...document.querySelectorAll('main section')],nav=document.querySelector('nav')
+const saved=(key,value)=>{try{if(value==null)return localStorage.getItem('pantheon-'+key);localStorage.setItem('pantheon-'+key,value)}catch{}}
+function theme(on) {
+ root.classList.toggle('night',on)
+ $('dark').title=on?'Chuyển sang nền sáng':'Chuyển sang nền tối'
+ $('dark').setAttribute('aria-label',$('dark').title)
+}
+theme(saved('dark')==='yes')
+$('dark').onclick=()=>{theme(!root.classList.contains('night'));saved('dark',root.classList.contains('night')?'yes':'no')}
+let delta=Number(saved('size'))||0
+const mobile=matchMedia('(max-width:960px)'),small=matchMedia('(max-width:720px)')
+function resize(by=0){
+ delta=Math.max(-2,Math.min(6,delta+by))
+ const ref=document.elementFromPoint(innerWidth*.55,innerHeight*.35)
+ const y=ref?.getBoundingClientRect().top
+ root.style.setProperty('--reading',(small.matches?17:18)+delta+'px')
+ $('less').disabled=delta<=-2;$('more').disabled=delta>=6
+ if(by && scrollY>0 && ref)scrollBy(0,ref.getBoundingClientRect().top-y)
+ saved('size',delta)
+}
+resize()
+small.onchange=()=>resize()
+$('more').onclick=()=>resize(2);$('less').onclick=()=>resize(-2)
+function drawer(open){
+ document.body.classList.toggle('drawer',open)
+ $('shade').hidden=!open
+ $('openMenu').setAttribute('aria-expanded',String(open))
+ $('shell').inert=open
+ if(open){$('closeMenu').focus();reveal()}
+ else if(mobile.matches)$('openMenu').focus({preventScroll:true})
+}
+$('openMenu').onclick=()=>drawer(true)
+$('closeMenu').onclick=$('shade').onclick=()=>drawer(false)
+mobile.onchange=()=>drawer(false)
+$('drawer').addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a'))drawer(false)})
+let current
+function reveal(){
+ if(!current)return
+ let {top,bottom}=current.getBoundingClientRect(),frame=nav.getBoundingClientRect()
+ if(top<frame.top+4||bottom>frame.bottom-4)nav.scrollTop+=top-frame.top-frame.height*.37
+}
+function track(){
+ let section=sections[0]
+ for(const s of sections){
+  if(s.getBoundingClientRect().top>innerHeight*.24)break
+  section=s
+ }
+ const next=nav.querySelector('a[href="#'+section.id+'"]')
+ if(next!==current){
+  current?.removeAttribute('aria-current')
+  current=next
+  current.setAttribute('aria-current','location')
+  $('where').textContent=section.id==='s0'?'Pantheon of Egypt':section.id==='calc'?'Thử cân bằng':section.id.slice(1).padStart(2,'0')+'  /  '+current.lastChild.textContent
+  if(!mobile.matches)reveal()
+ }
+ $('progress').style.width=Math.max(0,Math.min(100,100*scrollY/(root.scrollHeight-innerHeight)))+'%'
+}
+track();addEventListener('scroll',track,{passive:true});addEventListener('resize',track)
+const box=$('searchBox'),input=$('query'),results=$('matches')
+const clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')
+const idx=sections.map(s=>{
+ const chunks=[...s.querySelectorAll('h1,h2,h3,p,li,tr,pre,label')].map((item,j)=>{
+  const txt=(item.tagName==='TR'?[...item.cells].map(c=>c.textContent).join(' · '):item.textContent).trim().replace(/\s+/g,' ')
+  item.id=item.id||s.id+'-line-'+j
+  return {item,txt,flat:clean(txt)}
+ })
+ const title=nav.querySelector('a[href="#'+s.id+'"]').textContent.replace(/^(\d\d)/,'$1 · ')
+ return {s,chunks,title}
+})
+function search(){
+ const q=clean(input.value.trim())
+ results.replaceChildren()
+ for(const {s,chunks,title} of idx){
+  const chunk=q&&chunks.find(c=>c.flat.includes(q))
+  if(!chunk&&!clean(title).includes(q))continue
+  const a=document.createElement('a')
+  a.textContent=title
+  const target=chunk&&!clean(title).includes(q)?chunk.item:s
+  a.href='#'+target.id
+  if(chunk){
+   const offset=Math.max(0,chunk.flat.indexOf(q)-44)
+   const line=document.createElement('small')
+   line.textContent=(offset?'…':'')+chunk.txt.slice(offset,offset+124)+(chunk.txt.length>offset+124?'…':'')
+   a.append(line)
+  }
+  a.onclick=()=>{box.close();requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}
+  results.append(a)
+ }
+ if(!results.childElementCount){
+  const message=document.createElement('p')
+  message.textContent='Không có kết quả. Thử “Sobek”, “đền” hoặc “kinh tế”.'
+  results.append(message)
+ }
+ results.scrollTop=0
+}
+function openSearch(){
+ if(mobile.matches)drawer(false)
+ input.value='';search();box.showModal();input.focus()
+}
+$('find').onclick=$('mobileSearch').onclick=openSearch
+input.oninput=search
+input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();results.querySelector('a')?.click()}}
+box.onclick=e=>{if(e.target===box)box.close()}
+document.addEventListener('keydown',e=>{
+ if(box.open)return
+ if(e.key==='Escape'&&document.body.classList.contains('drawer'))drawer(false)
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();openSearch()}
+})
+
+</script></body></html>
