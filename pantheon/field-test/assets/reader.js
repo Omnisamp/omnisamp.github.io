@@ -16,7 +16,7 @@ $('find').oninput=e=>{
   a.hidden=!normal(a.innerText+a.textContent+(d?' '+d.god+' '+d.skills.map(x=>x.name).join(' '):'')).includes(normal(e.target.value.trim()))
  }
 }
-addEventListener('keydown',e=>{if(e.key==='Escape')$('closeMenu').click();if(e.key==='/'&&e.target!==$('find')){e.preventDefault();if(innerWidth<=960)$('openMenu').click();$('find').focus()}})
+addEventListener('keydown',e=>{if(e.key==='Escape')$('closeMenu').click();if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();if(innerWidth<=960)$('openMenu').click();$('find').focus()}})
 addEventListener('scroll',()=>{$('progress').style.width=100*scrollY/Math.max(1,root.scrollHeight-innerHeight)+'%'},{passive:true})
 document.querySelector('nav [aria-current]')?.scrollIntoView({block:'nearest'})
 for(let b of document.querySelectorAll('[data-film]')){
@@ -34,3 +34,5 @@ for (const check of document.querySelectorAll('[data-layer]')){
   check.addEventListener('change',render)
   render()
 }
+
+document.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('a'))document.body.classList.remove('drawer')})
