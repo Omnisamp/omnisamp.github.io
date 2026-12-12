@@ -1,0 +1,175 @@
+{
+  "version": 11,
+  "minecraft": "Java 26.3",
+  "status": "layout_only",
+  "units": "blocks",
+  "axis": "X Y Z",
+  "origin": [
+    0,
+    96,
+    0
+  ],
+  "yaw": 180,
+  "pitch": 0,
+  "bounds": [
+    [
+      -160,
+      56,
+      -160
+    ],
+    [
+      160,
+      222,
+      160
+    ]
+  ],
+  "waypoints": {
+    "spawn": [
+      0,
+      96,
+      0
+    ],
+    "rtp": [
+      0,
+      102,
+      -51
+    ],
+    "shop": [
+      -33,
+      96,
+      -33
+    ],
+    "ah_orders": [
+      33,
+      96,
+      -33
+    ],
+    "crate": [
+      -53,
+      96,
+      0
+    ],
+    "test": [
+      51,
+      96,
+      0
+    ],
+    "pvp_gate": [
+      0,
+      96,
+      49
+    ],
+    "stand_west": [
+      -8,
+      100,
+      58
+    ],
+    "stand_east": [
+      8,
+      100,
+      58
+    ],
+    "pvp_floor": [
+      0,
+      96,
+      86
+    ]
+  },
+  "chests": [
+    [
+      -60,
+      99,
+      10
+    ],
+    [
+      -57,
+      99,
+      0
+    ],
+    [
+      -60,
+      99,
+      -10
+    ]
+  ],
+  "targets": [
+    [
+      75,
+      101,
+      -12
+    ],
+    [
+      75,
+      101,
+      0
+    ],
+    [
+      75,
+      101,
+      12
+    ]
+  ],
+  "proposed_regions": {
+    "default": {
+      "pvp": false,
+      "build": false
+    },
+    "practice": {
+      "bounds": [
+        [
+          49,
+          96,
+          -17
+        ],
+        [
+          82,
+          120,
+          17
+        ]
+      ],
+      "remove_loan_items_on_exit": true
+    },
+    "arena": {
+      "polygon_xz": [
+        [
+          -8,
+          67
+        ],
+        [
+          8,
+          67
+        ],
+        [
+          19,
+          78
+        ],
+        [
+          19,
+          94
+        ],
+        [
+          8,
+          105
+        ],
+        [
+          -8,
+          105
+        ],
+        [
+          -19,
+          94
+        ],
+        [
+          -19,
+          78
+        ]
+      ],
+      "y": [
+        96,
+        114
+      ],
+      "pvp": "only for two consenting participants inside the floor",
+      "exclude_spectators": true
+    }
+  }
+}

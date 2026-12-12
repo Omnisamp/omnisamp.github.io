@@ -63,50 +63,57 @@ async function bb(data){
  return {root:root.parent,span,animate}
 }
 async function openMap(){
- let m=await fetch('assets/atlas.json').then(r=>r.json()),s=studio($('map'))
- const cells=new Uint8Array(210*210*147),ix=(x,y,z)=>(y*210+z)*210+x
- for(let [x,y,z,n,c] of m.r)cells.fill(c,ix(x,y,z),ix(x+n,y,z))
- const coords=[],cols=[],idxs=[],pal=Object.fromEntries(Object.entries(m.c).map(([k,v])=>[k,new T.Color(v)]))
- let dirs=[[1,0,0,1],[0,1,0,210*210],[0,0,1,210]]
- for(let [x0,y,z,n,c] of m.r)for(let x=x0;x<x0+n;x++){
-  let idx=ix(x,y,z),color=pal[c]
-  for(let a=0;a<3;a++)for(let sign of [1,-1]){
-   let normal=dirs[a],u=dirs[(a+1)%3],v=dirs[(a+2)%3]
-   if(cells[idx+normal[3]*sign])continue
-   let off=coords.length/3,light=(a===1?(sign>0?1:.49):a===0?.8:.68)*(.93+Math.cos(idx*117)*.05)
-   for(let [l,k] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
-    for(let j=0;j<3;j++)coords.push([x-104,y-34,z-104][j]+.5*(normal[j]*sign+u[j]*l+v[j]*k))
-    cols.push(color.r*light,color.g*light,color.b*light)
-   }
-   for(let delta of (sign>0?[0,1,2,0,2,3]:[0,2,1,0,3,2]))idxs.push(off+delta)
+ const el=$('map'),s=studio(el),m=await fetch('assets/atlas.json?v=11').then(r=>r.json())
+ s.camera.far=1800;s.camera.updateProjectionMatrix()
+ const str=atob(m.r),b=new Uint8Array(str.length)
+ for(let i=0;i<b.length;i++)b[i]=str.charCodeAt(i)
+ const records=new Uint16Array(b.buffer),n=records.length/6
+ const coords=new Int16Array(n*12),cols=new Uint8Array(n*12),index=new Uint32Array(n*6)
+ const pal=m.c.map(c=>new T.Color(c)),sh=[.69,.8,.48,1,.73,.87],offs=[160,40,160]
+ const pos=[0,1,2,0,2,3],neg=[0,2,1,0,3,2]
+ for(let j=0;j<n;j++){
+  let i=j*6,d=records[i]&7,a=d>>1,u=(a+1)%3,v=(a+2)%3
+  let c=pal[records[i]>>3],light=255*sh[d],ord=(d&1)?pos:neg
+  for(let k=0;k<4;k++){
+   let p=j*12+k*3
+   coords[p+a]=records[i+1]+(d&1)-offs[a]
+   coords[p+u]=records[i+3]+((k===1||k===2)?records[i+4]:0)-offs[u]
+   coords[p+v]=records[i+2]+(k>1?records[i+5]:0)-offs[v]
+   cols[p]=c.r*light;cols[p+1]=c.g*light;cols[p+2]=c.b*light
   }
+  for(let k=0;k<6;k++)index[i+k]=4*j+ord[k]
  }
  let geo=new T.BufferGeometry()
- geo.setAttribute('position',new T.Float32BufferAttribute(coords,3));geo.setAttribute('color',new T.Float32BufferAttribute(cols,3));geo.setIndex(idxs)
+ geo.setAttribute('position',new T.BufferAttribute(coords,3));geo.setAttribute('color',new T.BufferAttribute(cols,3,true));geo.setIndex(new T.BufferAttribute(index,1))
  s.scene.add(new T.Mesh(geo,new T.MeshBasicMaterial({vertexColors:true})))
- let angle=.28,pitch=.64,base=263,zoom=1,x=0,y=13,z=0,rot=!matchMedia('(prefers-reduced-motion:reduce)').matches
+ const views=[
+  [0,17,0,399,.22,.85],[0,1,0,97,.13,1.25],[0,39,-69,179,.24,.36],
+  [-67,15,0,96,1.4,.42],[68,10,0,81,-1.35,.63],[0,6,86,139,3.37,.89],
+  [-33,5,-35,43,-.12,.5],[33,5,-35,43,.12,.5],[0,0,0,475,0,1.57]]
+ let x,y,z,base,angle,pitch,zoom,rot=false,dirty=true,visible=false,last=0
  function spin(v){rot=v;$('mapspin').textContent=v?'Dừng xoay':'Tự xoay'}
- function scale(k){zoom=Math.max(.42,Math.min(2.2,zoom*k))}
- spin(rot)
- drag($('map'),(dx,dy)=>{spin(false);angle+=dx;pitch=Math.min(1.52,Math.max(-.41,pitch+dy))},scale)
- $('mapspin').onclick=()=>spin(!rot)
- $('plus').onclick=()=>scale(.85);$('minus').onclick=()=>scale(1.16)
- $('focus').onchange=()=>{
-  let i=+$('focus').value
-  ;[x,z]=i<0?[0,0]:m.m[i];base=i<0?263:85;y=i<0?13:18;zoom=1;pitch=i<0?.64:.39;angle=i<0?.28:.24;spin(false)
+ function scale(k){zoom=Math.max(.33,Math.min(2.2,zoom*k));dirty=true}
+ function choose(){
+  ;[x,y,z,base,angle,pitch]=views[Number($('focus').value)+1]
+  zoom=1;spin(false);dirty=true
  }
- let last=0
+ $('focus').onchange=choose;choose()
+ $('resetMap').onclick=choose
+ $('mapspin').onclick=()=>spin(!rot)
+ drag(el,(dx,dy)=>{spin(false);angle+=dx;pitch=Math.min(1.57,Math.max(.03,pitch+dy));dirty=true},scale)
+ $('plus').onclick=()=>scale(.85);$('minus').onclick=()=>scale(1.16)
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;dirty=true}).observe(el)
+ new ResizeObserver(()=>dirty=true).observe(el)
  function loop(now){
-  if(rot)angle+=Math.min(.06,(now-last)/1000)*.2
-  last=now
-  if($('map').getBoundingClientRect().bottom>0){
-   pose(s.camera,angle,pitch,base*zoom*Math.max(1,1.17/s.camera.aspect),x,y,z);s.draw()
+  if(visible&&(rot||dirty)){
+   if(rot)angle+=Math.min(.1,(now-last)/1000)*.21
+   pose(s.camera,angle,pitch,base*zoom*Math.max(1,1.22/s.camera.aspect),x,y,z)
+   s.draw();dirty=false
   }
-  requestAnimationFrame(loop)
+  last=now;requestAnimationFrame(loop)
  }
  requestAnimationFrame(loop);document.body.dataset.ready='1'
 }
-
 async function openItem(d){
  const c=$('model'),s=studio(c),path=id=>(d.fx?'effects/':'models/')+id+'.bbmodel'
  let obj=await bb(await fetch(path(d.id)).then(r=>r.json())),seq=0
