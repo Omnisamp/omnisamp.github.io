@@ -141,3 +141,21 @@ main section[id] {scroll-margin-top:84px}
 .fabric-options{display:flex;gap:.6em 1em;flex-wrap:wrap;align-items:center;justify-content:center}
 .fabric-options label{cursor:pointer;display:inline-flex;gap:.35em;align-items:center}
 .fabric-options input{accent-color:var(--act);width:1.08em;height:1.08em}
+
+#compare{scroll-margin-top:80px}
+#compare select{max-width:100%}
+#compare [aria-pressed=true]{color:var(--bg);background:var(--act)}
+#frame7{position:relative;overflow:hidden;aspect-ratio:16/9;isolation:isolate;border-radius:14px;background:#0c1924}
+#frame7 img{position:absolute;inset:0;height:100%;border-radius:0}
+#prev7{clip-path:inset(0 calc(100% - var(--wipe)) 0 0)}
+#frame7:after{content:'';position:absolute;inset:0 auto 0 var(--wipe);width:2px;background:white;box-shadow:0 0 9px #193641;pointer-events:none}
+#frame7 span{position:absolute;top:10px;padding:4px 11px;background:#071922dd;border:1px solid #ffffff33;border-radius:6px;color:#fff;font-weight:650;font-size:13px}
+#frame7 .l{left:10px}#frame7 .r{right:10px;color:#ffdb83}
+#frame7 input{position:absolute;inset:0;height:100%;width:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0;touch-action:pan-y}
+#frame7:focus-within{outline:3px solid var(--act)}
+#frame7 b{position:absolute;left:var(--wipe);top:50%;transform:translate(-50%,-50%);border:2px solid white;color:white;background:#132632ba;border-radius:50%;font:22px/35px system-ui;text-align:center;width:39px;z-index:2}
+#note7{margin:14px 0;padding-left:16px;border-left:3px solid var(--gold)}
+#compare .row{gap:7px}
+#compare button,#compare select{padding:8px 12px;min-height:41px}
+#compare .row label{display:flex;gap:10px;align-items:center}
+
