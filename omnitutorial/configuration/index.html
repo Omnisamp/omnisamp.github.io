@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuration &amp; Graph Schema v1 - OmniTutorial | OmniSMP Docs</title>
+  <meta name="description" content="Reference for config.yml, journeys/*.yml, 51 actions, 8-mode Player Choice, Composite Proof, Milestone Gates, and Sponge schematics.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../">Catalog</a><a href="../../omnishop/">OmniShop</a><a href="../../omniorders/">OmniOrders</a><a href="../../omniauctions/">OmniAuctions</a><a href="../../omnigens/">OmniGens</a><a href="../../omniafk/">OmniAFK</a><a href="../../omnibounty/">OmniBounty</a><a href="../../omnirtp/">OmniRTP</a><a href="../../omniplatform/">OmniPlatform</a><a href="../../omnitutorial/" class="active">OmniTutorial</a><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a><a href="../../horizon/">OmniSMP - Horizon</a><a href="../../obsidian/">OmniSMP - Obsidian</a><a href="../../galaxy/">OmniSMP - Galaxy</a></nav></div><div class="header-right"><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">Theme</button></div></div></header>
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation">
+    <div class="sidebar-product-box">
+      <div class="sidebar-product-title"><span>OmniTutorial</span><span class="badge badge-plugin">v1.0.0</span></div>
+      <div class="sidebar-product-meta">1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / 25</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Documentation</div>
+      <ul class="sidebar-nav"><li><a class="" href="../../omnitutorial/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnitutorial/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnitutorial/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnitutorial/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnitutorial/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="active" href="../../omnitutorial/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnitutorial/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnitutorial/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul>
+    </div>
+  </aside>
+  <main class="docs-content-wrap">
+    <article class="docs-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnitutorial/">OmniTutorial</a><span>/</span><span>Configuration</span></nav>
+      <header class="article-header"><h1>Configuration &amp; Graph Schema v1</h1><p class="article-lead">Reference for config.yml, journeys/*.yml, 51 actions, 8-mode Player Choice, Composite Proof, Milestone Gates, and Sponge schematics.</p></header>
+      <div class="prose">
+<h2 id="graph-schema">Unified Graph Schema v1 (journeys/*.yml)<a class="heading-anchor" href="#graph-schema">#</a></h2>
+<p>Each journey lives in <code>plugins/OmniTutorial/journeys/&lt;id&gt;.yml</code> alongside an optional Studio canvas layout file <code>&lt;id&gt;.layout.json</code>. Separating layout coordinates keeps version control diffs clean when rearranging cards.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">yaml</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code>schema-version: 1
+id: "starter"
+title: "Starter Onboarding"
+entry-mode: "FIRST_JOIN"
+progress-mode: "LOCAL"
+revision: 1
+entry-node: "welcome_sneak"
+
+nodes:
+  choose_path:
+    chapter: "chapter_1"
+    action: "player_choice"
+    title: "Choose Your Starter Role"
+    branches:
+      - branch-id: "hunter"
+        label: "Hunter Path"
+        binding-mode: "MENU_SLOT"
+        menu-id: "server_guide"
+        slot: 11
+        click-side: "LEFT"
+        target: "hunter_task"
+      - branch-id: "builder"
+        label: "Builder Path"
+        binding-mode: "NPC_INTERACT"
+        npc-provider: "FancyNpcs"
+        npc-id: "builder_01"
+        click-side: "RIGHT"
+        target: "builder_task"</code></pre></div>
+<h2 id="modes-summary">Multi-Mode Rules<a class="heading-anchor" href="#modes-summary">#</a></h2>
+<ul>
+  <li><strong>Block Breaking (<code>breakMode</code>)</strong>: <code>EXACT_SPOT</code>, <code>REGEN_SPOT</code> (ore generators), <code>REGION_BOX</code> (BoxPvP / mines), and <code>GLOBAL_COUNT</code>.</li>
+  <li><strong>Block Placement (<code>placeMode</code>)</strong>: <code>SINGLE_BLOCK</code>, <code>CUSTOM_VOXELS</code>, and <code>SCHEMATIC</code> (Sponge v2/v3 with 90-degree Y-rotation and incremental BitSet tracking).</li>
+  <li><strong>Composite Proof (<code>composite-proof</code>)</strong>: Verifies <code>VAULT_DELTA</code>, <code>ITEM_DELTA</code>, <code>PERMISSION_GAINED</code>, <code>REGION_ENTERED</code>, or <code>SIGNAL_COMMITTED</code> within <code>window-ticks</code> after a click or command.</li>
+  <li><strong>Milestone Gates (<code>milestone_unlock</code>)</strong>: Suspends player sessions in <code>MILESTONE_SLEEP</code> until <code>VANILLA_LEVEL</code>, <code>PERMISSION</code>, <code>ISLAND_LEVEL</code>, <code>QUEST_COMPLETE</code>, or <code>SIGNAL</code> crosses the configured threshold.</li>
+</ul>
+</div>
+      <nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnitutorial/admin-gui/"><span class="pager-label">Previous</span><span class="pager-title">In-Game Admin GUI &amp; Live Capture</span></a><a class="pager-card next" href="../../omnitutorial/placeholders-api/"><span class="pager-label">Next</span><span class="pager-title">Placeholders &amp; Java SDK</span></a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub</span><span>Minecraft 1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25</span></div></footer>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Troubleshooting &amp; Recovery - OmniTutorial | OmniSMP Docs</title>
+  <meta name="description" content="Resolve WSS port blocks, revision checksum conflicts, missing soft dependencies, and rollback procedures.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../">Catalog</a><a href="../../omnishop/">OmniShop</a><a href="../../omniorders/">OmniOrders</a><a href="../../omniauctions/">OmniAuctions</a><a href="../../omnigens/">OmniGens</a><a href="../../omniafk/">OmniAFK</a><a href="../../omnibounty/">OmniBounty</a><a href="../../omnirtp/">OmniRTP</a><a href="../../omniplatform/">OmniPlatform</a><a href="../../omnitutorial/" class="active">OmniTutorial</a><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a><a href="../../horizon/">OmniSMP - Horizon</a><a href="../../obsidian/">OmniSMP - Obsidian</a><a href="../../galaxy/">OmniSMP - Galaxy</a></nav></div><div class="header-right"><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">Theme</button></div></div></header>
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation">
+    <div class="sidebar-product-box">
+      <div class="sidebar-product-title"><span>OmniTutorial</span><span class="badge badge-plugin">v1.0.0</span></div>
+      <div class="sidebar-product-meta">1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / 25</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Documentation</div>
+      <ul class="sidebar-nav"><li><a class="" href="../../omnitutorial/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnitutorial/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnitutorial/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnitutorial/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnitutorial/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="" href="../../omnitutorial/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnitutorial/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="active" href="../../omnitutorial/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul>
+    </div>
+  </aside>
+  <main class="docs-content-wrap">
+    <article class="docs-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnitutorial/">OmniTutorial</a><span>/</span><span>Troubleshooting</span></nav>
+      <header class="article-header"><h1>Troubleshooting &amp; Recovery</h1><p class="article-lead">Resolve WSS port blocks, revision checksum conflicts, missing soft dependencies, and rollback procedures.</p></header>
+      <div class="prose">
+<h2 id="common-issues">Common Operational Checks<a class="heading-anchor" href="#common-issues">#</a></h2>
+<ul>
+  <li><strong>Studio cannot connect to Direct WSS</strong>: Confirm <code>studio.wss.enabled: true</code> in <code>config.yml</code> and ensure your host firewall or Pterodactyl allocation allows inbound TCP on <code>studio.wss.port</code>. On hosts without extra ports, use <code>/ot studio export</code> and <code>/ot studio apply</code> instead.</li>
+  <li><strong>Pairing code rejected</strong>: Pairing codes are single-use and expire after <code>studio.pairing-ttl-seconds</code> (default 120s). Run <code>/ot setup</code> to issue a fresh code.</li>
+  <li><strong>Publish rejected due to revision conflict</strong>: Another operator modified the live journey or edited YAML over SFTP. Fetch the latest revision in Studio, review the diff, and publish again.</li>
+  <li><strong>Player stuck on a GUI step</strong>: Open <code>/ot admin</code> -&gt; <strong>Stuck Player Diagnostics</strong> to inspect <code>lastBlockReason</code> (for example, menu clicked but post-condition economy delta was not met).</li>
+  <li><strong>Safe rollback</strong>: Run <code>/ot rollback [journey]</code>. Prior revisions restore atomically while <code>omnitutorial_reward_receipts</code> guarantees rewards are never duplicated.</li>
+</ul>
+</div>
+      <nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnitutorial/placeholders-api/"><span class="pager-label">Previous</span><span class="pager-title">Placeholders &amp; Java SDK</span></a><div></div></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub</span><span>Minecraft 1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25</span></div></footer>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

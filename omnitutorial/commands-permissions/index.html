@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commands &amp; Permissions - OmniTutorial | OmniSMP Docs</title>
+  <meta name="description" content="Complete reference for player commands, operator subcommands, and scoped Studio permissions.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../">Catalog</a><a href="../../omnishop/">OmniShop</a><a href="../../omniorders/">OmniOrders</a><a href="../../omniauctions/">OmniAuctions</a><a href="../../omnigens/">OmniGens</a><a href="../../omniafk/">OmniAFK</a><a href="../../omnibounty/">OmniBounty</a><a href="../../omnirtp/">OmniRTP</a><a href="../../omniplatform/">OmniPlatform</a><a href="../../omnitutorial/" class="active">OmniTutorial</a><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a><a href="../../horizon/">OmniSMP - Horizon</a><a href="../../obsidian/">OmniSMP - Obsidian</a><a href="../../galaxy/">OmniSMP - Galaxy</a></nav></div><div class="header-right"><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">Theme</button></div></div></header>
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation">
+    <div class="sidebar-product-box">
+      <div class="sidebar-product-title"><span>OmniTutorial</span><span class="badge badge-plugin">v1.0.0</span></div>
+      <div class="sidebar-product-meta">1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / 25</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Documentation</div>
+      <ul class="sidebar-nav"><li><a class="" href="../../omnitutorial/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnitutorial/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="active" href="../../omnitutorial/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnitutorial/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnitutorial/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="" href="../../omnitutorial/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnitutorial/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnitutorial/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul>
+    </div>
+  </aside>
+  <main class="docs-content-wrap">
+    <article class="docs-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnitutorial/">OmniTutorial</a><span>/</span><span>Commands &amp; Permissions</span></nav>
+      <header class="article-header"><h1>Commands &amp; Permissions</h1><p class="article-lead">Complete reference for player commands, operator subcommands, and scoped Studio permissions.</p></header>
+      <div class="prose">
+<h2 id="commands">Commands<a class="heading-anchor" href="#commands">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>/ot</code> (<code>/omnitutorial</code>, <code>/guide</code>)</td><td><code>omnitutorial.use</code></td><td>Open the player tutorial hub GUI.</td></tr>
+<tr><td><code>/ot status</code></td><td><code>omnitutorial.use</code></td><td>Display active journey, current step, and progress counter.</td></tr>
+<tr><td><code>/ot on</code> / <code>/ot off</code></td><td><code>omnitutorial.use</code></td><td>Resume or pause BossBar, ActionBar, and waypoint HUD overlays.</td></tr>
+<tr><td><code>/ot skip</code></td><td><code>omnitutorial.use</code></td><td>Open the step skip confirmation dialog or Chest menu.</td></tr>
+<tr><td><code>/ot settings</code></td><td><code>omnitutorial.settings.ui</code></td><td>Select personal UI mode (<code>AUTO</code>, <code>CHEST</code>, <code>DIALOG</code>).</td></tr>
+<tr><td><code>/ot admin</code></td><td><code>omnitutorial.admin</code></td><td>Open the in-game Admin Editor dashboard.</td></tr>
+<tr><td><code>/ot setup</code></td><td><code>omnitutorial.studio.pair</code></td><td>Generate a single-use <code>otpair://</code> pairing code for Studio.</td></tr>
+<tr><td><code>/ot approve &lt;requestId&gt; [publish]</code></td><td><code>omnitutorial.studio.pair</code></td><td>Approve a pending Studio desktop pairing request.</td></tr>
+<tr><td><code>/ot devices</code> / <code>/ot revoke &lt;deviceId&gt;</code></td><td><code>omnitutorial.studio.pair</code></td><td>List paired desktop workstations or revoke access immediately.</td></tr>
+<tr><td><code>/ot capture menu &lt;menu_id&gt;</code></td><td><code>omnitutorial.admin</code></td><td>Arm a 30-second live snapshot capture on your next opened GUI.</td></tr>
+<tr><td><code>/ot preview &lt;journey&gt; [node]</code></td><td><code>omnitutorial.admin</code></td><td>Start a personal non-persisted preview on your character.</td></tr>
+<tr><td><code>/ot studio export [name]</code></td><td><code>omnitutorial.admin</code></td><td>Export an offline <code>.otbundle</code> ZIP snapshot.</td></tr>
+<tr><td><code>/ot studio apply &lt;file&gt;</code></td><td><code>omnitutorial.admin</code></td><td>Validate and publish an offline <code>.otrelease</code> archive.</td></tr>
+<tr><td><code>/ot rollback [journey]</code></td><td><code>omnitutorial.admin.publish</code></td><td>Restore the previous published revision without re-granting rewards.</td></tr>
+<tr><td><code>/ot reload</code></td><td><code>omnitutorial.admin.reload</code></td><td>Reload <code>config.yml</code>, language files, menus, dialogs, and journeys.</td></tr>
+</tbody></table></div>
+</div>
+      <nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnitutorial/installation/"><span class="pager-label">Previous</span><span class="pager-title">Installation &amp; Studio Pairing</span></a><a class="pager-card next" href="../../omnitutorial/ui-modes/"><span class="pager-label">Next</span><span class="pager-title">Dual UI Modes (Chest &amp; Dialogs)</span></a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub</span><span>Minecraft 1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25</span></div></footer>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

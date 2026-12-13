@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview &amp; Requirements - OmniTutorial | OmniSMP Docs</title>
+  <meta name="description" content="Technical overview, Folia/Paper compatibility, Rust Desktop Studio, and plugin hooks for OmniTutorial.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../">Catalog</a><a href="../../omnishop/">OmniShop</a><a href="../../omniorders/">OmniOrders</a><a href="../../omniauctions/">OmniAuctions</a><a href="../../omnigens/">OmniGens</a><a href="../../omniafk/">OmniAFK</a><a href="../../omnibounty/">OmniBounty</a><a href="../../omnirtp/">OmniRTP</a><a href="../../omniplatform/">OmniPlatform</a><a href="../../omnitutorial/" class="active">OmniTutorial</a><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a><a href="../../horizon/">OmniSMP - Horizon</a><a href="../../obsidian/">OmniSMP - Obsidian</a><a href="../../galaxy/">OmniSMP - Galaxy</a></nav></div><div class="header-right"><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">Theme</button></div></div></header>
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation">
+    <div class="sidebar-product-box">
+      <div class="sidebar-product-title"><span>OmniTutorial</span><span class="badge badge-plugin">v1.0.0</span></div>
+      <div class="sidebar-product-meta">1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / 25</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Documentation</div>
+      <ul class="sidebar-nav"><li><a class="active" href="../../omnitutorial/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnitutorial/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnitutorial/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnitutorial/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnitutorial/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="" href="../../omnitutorial/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnitutorial/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnitutorial/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul>
+    </div>
+  </aside>
+  <main class="docs-content-wrap">
+    <article class="docs-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnitutorial/">OmniTutorial</a><span>/</span><span>Overview</span></nav>
+      <header class="article-header"><h1>Overview &amp; Requirements</h1><p class="article-lead">Technical overview, Folia/Paper compatibility, Rust Desktop Studio, and plugin hooks for OmniTutorial.</p></header>
+      <div class="prose">
+<p><code>OmniTutorial</code> is a visual DAG onboarding and guided progression platform built for Paper, Purpur, and Folia servers. It pairs a clean-room Java 21 server engine with <strong>OmniTutorial Studio</strong>, a native Rust desktop workflow editor.</p>
+<h2 id="core-capabilities">Core Capabilities<a class="heading-anchor" href="#core-capabilities">#</a></h2>
+<ul>
+  <li><strong>Unified Graph IR Schema v1</strong>: Separates execution logic (<code>journeys/*.yml</code>) from visual canvas layout (<code>journeys/*.layout.json</code>) across 51 official action templates.</li>
+  <li><strong>8-Mode Player Choice Branching</strong>: Route players across 2 to 4 branches via menu slots (Left/Right/Any click), NPC interaction, NPC dialogue replies, commands, regions, item use, or external plugin signals, with static overlap detection and branch convergence.</li>
+  <li><strong>Composite Transaction Proof</strong>: Combines GUI or NPC triggers with a bounded post-condition verification window (Vault balance delta, inventory item delta, permission gain, region entry, or committed signal) to reject failed or cancelled clicks.</li>
+  <li><strong>Zero-Tick Milestone Chapter Gates</strong>: Sleep player sessions with zero active tick overhead until the player crosses a level, permission, island tier, quest, or custom signal threshold.</li>
+  <li><strong>Direct TLS-Pinned WSS &amp; Offline Bundles</strong>: Pair OmniTutorial Studio directly to the plugin using single-use <code>otpair://</code> codes with ECDSA P-256 SHA-256 certificate pinning, or exchange <code>.otbundle</code> / <code>.otrelease</code> ZIP archives over SFTP.</li>
+  <li><strong>Live Menu Capture &amp; Sponge Schematics</strong>: Capture any live 9 to 54 slot in-game GUI via <code>/ot capture menu &lt;id&gt;</code> and track Sponge Schematic v2/v3 builds with 90-degree rotation and incremental BitSet tracking.</li>
+  <li><strong>Dual Player UI &amp; In-Game Admin GUI</strong>: Supports YAML-driven Chest GUIs (<code>menus/*.yml</code>), Minecraft 1.21.6+ Native Dialogs (<code>dialogs/*.yml</code>), and <code>/ot admin</code> with zero hardcoded layouts.</li>
+  <li><strong>Folia Region &amp; Entity Safety</strong>: All player HUD timers execute on entity schedulers, block checks run on region threads, and SQLite WAL persistence runs on a single-writer async executor with idempotent reward receipts.</li>
+</ul>
+<h2 id="platform-compatibility">Platform Compatibility<a class="heading-anchor" href="#platform-compatibility">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Component</th><th>Requirement</th><th>Notes</th></tr></thead><tbody>
+<tr><td><strong>Minecraft Version</strong></td><td><code>1.21.4 - 26.3+</code></td><td>Native Dialog UI activates on <code>1.21.6+</code>; pre-1.21.6 and Floodgate/Bedrock clients use Chest GUI automatically.</td></tr>
+<tr><td><strong>Server Software</strong></td><td><code>Paper</code>, <code>Purpur</code>, <code>Folia</code></td><td>Engineered for Folia regionized multithreading with zero legacy BukkitScheduler calls.</td></tr>
+<tr><td><strong>Java Runtime</strong></td><td><code>Java 21</code> / <code>Java 25</code></td><td>Compiled bytecode targets Java 21 LTS (class version 65).</td></tr>
+<tr><td><strong>Desktop Studio</strong></td><td><code>OmniTutorial Studio (Rust)</code></td><td>Native 3-pane desktop editor (1024x768 to 2560x1440) with bundled SQLite workspace.</td></tr>
+</tbody></table></div>
+</div>
+      <nav class="doc-pager" aria-label="Pagination"><div></div><a class="pager-card next" href="../../omnitutorial/installation/"><span class="pager-label">Next</span><span class="pager-title">Installation &amp; Studio Pairing</span></a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub</span><span>Minecraft 1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25</span></div></footer>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

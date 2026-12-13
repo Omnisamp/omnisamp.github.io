@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation &amp; Studio Pairing - OmniTutorial | OmniSMP Docs</title>
+  <meta name="description" content="Install OmniTutorial on Paper or Folia, pair OmniTutorial Studio via Direct TLS WSS, or use offline .otbundle archives.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../">Catalog</a><a href="../../omnishop/">OmniShop</a><a href="../../omniorders/">OmniOrders</a><a href="../../omniauctions/">OmniAuctions</a><a href="../../omnigens/">OmniGens</a><a href="../../omniafk/">OmniAFK</a><a href="../../omnibounty/">OmniBounty</a><a href="../../omnirtp/">OmniRTP</a><a href="../../omniplatform/">OmniPlatform</a><a href="../../omnitutorial/" class="active">OmniTutorial</a><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a><a href="../../horizon/">OmniSMP - Horizon</a><a href="../../obsidian/">OmniSMP - Obsidian</a><a href="../../galaxy/">OmniSMP - Galaxy</a></nav></div><div class="header-right"><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">Theme</button></div></div></header>
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation">
+    <div class="sidebar-product-box">
+      <div class="sidebar-product-title"><span>OmniTutorial</span><span class="badge badge-plugin">v1.0.0</span></div>
+      <div class="sidebar-product-meta">1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / 25</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Documentation</div>
+      <ul class="sidebar-nav"><li><a class="" href="../../omnitutorial/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="active" href="../../omnitutorial/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnitutorial/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnitutorial/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnitutorial/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="" href="../../omnitutorial/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnitutorial/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnitutorial/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul>
+    </div>
+  </aside>
+  <main class="docs-content-wrap">
+    <article class="docs-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnitutorial/">OmniTutorial</a><span>/</span><span>Installation</span></nav>
+      <header class="article-header"><h1>Installation &amp; Studio Pairing</h1><p class="article-lead">Install OmniTutorial on Paper or Folia, pair OmniTutorial Studio via Direct TLS WSS, or use offline .otbundle archives.</p></header>
+      <div class="prose">
+<h2 id="server-install">Server Plugin Installation<a class="heading-anchor" href="#server-install">#</a></h2>
+<ol>
+  <li>Stop your Paper, Purpur, or Folia server cleanly.</li>
+  <li>Place <code>OmniTutorial-1.0.0.jar</code> into <code>plugins/</code>.</li>
+  <li>Start the server. OmniTutorial generates <code>config.yml</code>, <code>languages/en.yml</code>, 8 Chest menus, 5 Native Dialogs, 2 starter journeys, and initializes SQLite WAL storage in <code>plugins/OmniTutorial/tutorial_data.db</code>.</li>
+</ol>
+<h2 id="direct-wss-pairing">Direct TLS-Pinned Studio Pairing<a class="heading-anchor" href="#direct-wss-pairing">#</a></h2>
+<ol>
+  <li>Set <code>studio.wss.enabled: true</code>, configure <code>studio.wss.port</code> (default <code>25665</code>) and <code>studio.wss.public-host</code> in <code>config.yml</code>, then run <code>/ot reload</code>.</li>
+  <li>Run <code>/ot setup</code> in-game or from console to generate a 120-second single-use <code>otpair://host:port/OTP#sha256_prefix</code> URI.</li>
+  <li>Open <strong>OmniTutorial Studio</strong> on your desktop, click <strong>Pair Server</strong>, paste the URI, and verify the 4-character SAS code in-game before approving scoped permissions (<code>READ</code>, <code>DRAFT</code>, <code>PREVIEW</code>, <code>PUBLISH</code>).</li>
+</ol>
+<h2 id="offline-bundle">Offline / Shared Host Workflow (.otbundle)<a class="heading-anchor" href="#offline-bundle">#</a></h2>
+<p>If your host does not allocate an additional TCP port for Direct WSS:</p>
+<ol>
+  <li>Run <code>/ot studio export server-snapshot</code> on your server to create <code>plugins/OmniTutorial/exports/server-snapshot.otbundle</code>.</li>
+  <li>Download the file via SFTP and open it in OmniTutorial Studio via <strong>Offline Bundle -&gt; Import Bundle</strong>.</li>
+  <li>After authoring, export a <code>.otrelease</code> archive, upload it to <code>plugins/OmniTutorial/imports/</code>, and apply atomically via <code>/ot studio apply &lt;file.otrelease&gt;</code>.</li>
+</ol>
+</div>
+      <nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnitutorial/overview/"><span class="pager-label">Previous</span><span class="pager-title">Overview &amp; Requirements</span></a><a class="pager-card next" href="../../omnitutorial/commands-permissions/"><span class="pager-label">Next</span><span class="pager-title">Commands &amp; Permissions</span></a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub</span><span>Minecraft 1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25</span></div></footer>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

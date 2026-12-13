@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Placeholders &amp; Java SDK - OmniTutorial | OmniSMP Docs</title>
+  <meta name="description" content="PlaceholderAPI tags (%omnitutorial_*%) and OmniTutorialService Java 21 SDK integration.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../">Catalog</a><a href="../../omnishop/">OmniShop</a><a href="../../omniorders/">OmniOrders</a><a href="../../omniauctions/">OmniAuctions</a><a href="../../omnigens/">OmniGens</a><a href="../../omniafk/">OmniAFK</a><a href="../../omnibounty/">OmniBounty</a><a href="../../omnirtp/">OmniRTP</a><a href="../../omniplatform/">OmniPlatform</a><a href="../../omnitutorial/" class="active">OmniTutorial</a><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a><a href="../../horizon/">OmniSMP - Horizon</a><a href="../../obsidian/">OmniSMP - Obsidian</a><a href="../../galaxy/">OmniSMP - Galaxy</a></nav></div><div class="header-right"><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">Theme</button></div></div></header>
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation">
+    <div class="sidebar-product-box">
+      <div class="sidebar-product-title"><span>OmniTutorial</span><span class="badge badge-plugin">v1.0.0</span></div>
+      <div class="sidebar-product-meta">1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / 25</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Documentation</div>
+      <ul class="sidebar-nav"><li><a class="" href="../../omnitutorial/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnitutorial/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnitutorial/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="" href="../../omnitutorial/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnitutorial/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="" href="../../omnitutorial/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="active" href="../../omnitutorial/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnitutorial/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul>
+    </div>
+  </aside>
+  <main class="docs-content-wrap">
+    <article class="docs-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnitutorial/">OmniTutorial</a><span>/</span><span>Placeholders &amp; API</span></nav>
+      <header class="article-header"><h1>Placeholders &amp; Java SDK</h1><p class="article-lead">PlaceholderAPI tags (%omnitutorial_*%) and OmniTutorialService Java 21 SDK integration.</p></header>
+      <div class="prose">
+<h2 id="placeholders">PlaceholderAPI Tags<a class="heading-anchor" href="#placeholders">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Placeholder</th><th>Output</th></tr></thead><tbody>
+<tr><td><code>%omnitutorial_journey%</code></td><td>Active journey ID for the player.</td></tr>
+<tr><td><code>%omnitutorial_chapter%</code></td><td>Current chapter ID.</td></tr>
+<tr><td><code>%omnitutorial_step%</code></td><td>Current node ID.</td></tr>
+<tr><td><code>%omnitutorial_status%</code></td><td><code>ACTIVE</code>, <code>PAUSED</code>, <code>MILESTONE_SLEEP</code>, <code>COMPLETED</code>, or <code>IDLE</code>.</td></tr>
+<tr><td><code>%omnitutorial_progress%</code></td><td>Formatted progress counter (for example <code>42/64</code>).</td></tr>
+<tr><td><code>%omnitutorial_percent%</code></td><td>Completion percentage from <code>0</code> to <code>100</code>.</td></tr>
+</tbody></table></div>
+<h2 id="java-sdk">Developer Java SDK (omni-tutorial-api)<a class="heading-anchor" href="#java-sdk">#</a></h2>
+<p>Depend on <code>gg.omnisamp:omni-tutorial-api:1.0.0</code> as <code>compileOnly</code> and obtain <code>OmniTutorialService</code> from Bukkit <code>ServicesManager</code>:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">java</span><button type="button" class="copy-btn" data-label="Copy">Copy</button></div><pre><code>OmniTutorialService service = Bukkit.getServicesManager().load(OmniTutorialService.class);
+if (service != null) {
+    service.registerCatalogProvider(myCatalogProvider);
+    service.registerConditionEvaluator(myConditionEvaluator);
+    service.registerProgressAdapter(myExternalProgressAdapter);
+    service.publishSignal(new TutorialSignalEvent(
+        "evt-1042", "my-plugin", "crate.opened",
+        player.getUniqueId(), Map.of("value", "origin"), 1, true
+    ));
+}</code></pre></div>
+</div>
+      <nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnitutorial/configuration/"><span class="pager-label">Previous</span><span class="pager-title">Configuration &amp; Graph Schema v1</span></a><a class="pager-card next" href="../../omnitutorial/troubleshooting/"><span class="pager-label">Next</span><span class="pager-title">Troubleshooting &amp; Recovery</span></a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub</span><span>Minecraft 1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25</span></div></footer>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>

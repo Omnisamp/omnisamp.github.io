@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-url-mode="clean">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dual UI Modes (Chest &amp; Dialogs) - OmniTutorial | OmniSMP Docs</title>
+  <meta name="description" content="Configure AUTO, CHEST, and 1.21.6+ Native Dialog rendering with automatic Bedrock/Floodgate fallback.">
+  <script>(function(){try{var t=localStorage.getItem('omnisamp-wiki-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><div class="header-left"><a class="brand-link" href="../../"><span class="brand-mark">O</span><span>OmniSMP</span><span class="brand-tag">Docs</span></a><nav class="top-nav" aria-label="Products"><a href="../../">Catalog</a><a href="../../omnishop/">OmniShop</a><a href="../../omniorders/">OmniOrders</a><a href="../../omniauctions/">OmniAuctions</a><a href="../../omnigens/">OmniGens</a><a href="../../omniafk/">OmniAFK</a><a href="../../omnibounty/">OmniBounty</a><a href="../../omnirtp/">OmniRTP</a><a href="../../omniplatform/">OmniPlatform</a><a href="../../omnitutorial/" class="active">OmniTutorial</a><a href="../../omniboxpvp/">OmniBoxPvP Bundle</a><a href="../../horizon/">OmniSMP - Horizon</a><a href="../../obsidian/">OmniSMP - Obsidian</a><a href="../../galaxy/">OmniSMP - Galaxy</a></nav></div><div class="header-right"><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">Theme</button></div></div></header>
+<div class="docs-shell">
+  <aside id="docs-sidebar" class="docs-sidebar" aria-label="Section navigation">
+    <div class="sidebar-product-box">
+      <div class="sidebar-product-title"><span>OmniTutorial</span><span class="badge badge-plugin">v1.0.0</span></div>
+      <div class="sidebar-product-meta">1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / 25</div>
+    </div>
+    <div class="sidebar-group">
+      <div class="sidebar-group-label">Documentation</div>
+      <ul class="sidebar-nav"><li><a class="" href="../../omnitutorial/overview/"><span class="sidebar-step">01</span><span>Overview</span></a></li><li><a class="" href="../../omnitutorial/installation/"><span class="sidebar-step">02</span><span>Installation</span></a></li><li><a class="" href="../../omnitutorial/commands-permissions/"><span class="sidebar-step">03</span><span>Commands &amp; Permissions</span></a></li><li><a class="active" href="../../omnitutorial/ui-modes/"><span class="sidebar-step">04</span><span>UI Modes</span></a></li><li><a class="" href="../../omnitutorial/admin-gui/"><span class="sidebar-step">05</span><span>Admin GUI</span></a></li><li><a class="" href="../../omnitutorial/configuration/"><span class="sidebar-step">06</span><span>Configuration</span></a></li><li><a class="" href="../../omnitutorial/placeholders-api/"><span class="sidebar-step">07</span><span>Placeholders &amp; API</span></a></li><li><a class="" href="../../omnitutorial/troubleshooting/"><span class="sidebar-step">08</span><span>Troubleshooting</span></a></li></ul>
+    </div>
+  </aside>
+  <main class="docs-content-wrap">
+    <article class="docs-article">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">OmniSMP Docs</a><span>/</span><a href="../../omnitutorial/">OmniTutorial</a><span>/</span><span>UI Modes</span></nav>
+      <header class="article-header"><h1>Dual UI Modes (Chest &amp; Dialogs)</h1><p class="article-lead">Configure AUTO, CHEST, and 1.21.6+ Native Dialog rendering with automatic Bedrock/Floodgate fallback.</p></header>
+      <div class="prose">
+<h2 id="dual-ui">Chest GUI and 1.21.6+ Native Dialogs<a class="heading-anchor" href="#dual-ui">#</a></h2>
+<p>All player-facing prompts (<code>player-choice</code>, <code>skip-confirm</code>, <code>player-settings</code>) and admin approval screens are configured through YAML definitions in <code>menus/*.yml</code> and <code>dialogs/*.yml</code>.</p>
+<ul>
+  <li><strong>AUTO (Default)</strong>: Uses Mojang Native Dialogs on Minecraft <code>1.21.6+</code> Java clients (protocol <code>771+</code>) and automatically routes older Java clients and Floodgate/Bedrock players to Chest Inventory menus.</li>
+  <li><strong>CHEST</strong>: Forces classic Chest Inventory menus for all clients.</li>
+  <li><strong>DIALOG</strong>: Prefers Native Dialogs whenever supported by the client protocol.</li>
+</ul>
+<p>Players with <code>omnitutorial.settings.ui</code> can override their own preference via <code>/ot settings</code>. Preferences persist asynchronously in SQLite.</p>
+</div>
+      <nav class="doc-pager" aria-label="Pagination"><a class="pager-card prev" href="../../omnitutorial/commands-permissions/"><span class="pager-label">Previous</span><span class="pager-title">Commands &amp; Permissions</span></a><a class="pager-card next" href="../../omnitutorial/admin-gui/"><span class="pager-label">Next</span><span class="pager-title">In-Game Admin GUI &amp; Live Capture</span></a></nav>
+    </article>
+  </main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>OmniSMP Documentation Hub</span><span>Minecraft 1.21.4 - 26.3+ | Paper, Purpur, Folia | Java 21 / Java 25</span></div></footer>
+<script src="../../assets/wiki.js"></script>
+</body>
+</html>
