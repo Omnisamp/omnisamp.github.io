@@ -115,7 +115,7 @@ async function openMap(){
  requestAnimationFrame(loop);document.body.dataset.ready='1'
 }
 async function openItem(d){
- const c=$('model'),s=studio(c),path=id=>(d.fx?'effects/':'models/')+id+'.bbmodel'
+ const c=$('model'),s=studio(c),path=id=>(d.fx?'effects/':'models/')+id+'.bbmodel?v=8'
  let obj=await bb(await fetch(path(d.id)).then(r=>r.json())),seq=0
  if(d.fx)$('effect').onchange=async e=>{
   const id=e.target.value, n=++seq
