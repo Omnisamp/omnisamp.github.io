@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoloDungeon - Full Master Plan (Đập Đi Xây Lại Toàn Diện)</title>
+<style>
+  :root {
+    --bg: #F4F4F6;
+    --card: #FFFFFF;
+    --ink: #111111;
+    --muted: #555555;
+    --border: #E2E4E8;
+    --code-bg: #EFF1F5;
+    --accent: #111111;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .layout {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 24px 20px 72px;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  aside.toc {
+    position: sticky;
+    top: 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 16px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+  }
+  aside.toc .toc-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  aside.toc a {
+    display: block;
+    padding: 6px 8px;
+    border-radius: 7px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.35;
+    margin-bottom: 2px;
+  }
+  aside.toc a:hover {
+    background: var(--bg);
+  }
+  main { min-width: 0; }
+  header.hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 18px;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; line-height: 1.2; }
+  h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: -0.01em; }
+  h3 { margin: 0 0 6px; font-size: 16px; }
+  .sub { margin: 0; color: var(--muted); font-size: 14px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi .k-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+  .kpi .k-val { font-size: 18px; font-weight: 700; margin-top: 3px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-num {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #111111;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .blueprint-wrap {
+    margin: 14px 0 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    background: #FAFAFB;
+  }
+  .blueprint-cap {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 4px 2px;
+  }
+  .blueprint-svg { display: block; height: auto; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+  .box {
+    background: #FAFAFB;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .box p, .box ul { margin: 6px 0 0; font-size: 14px; color: #222; }
+  ul.clean { padding-left: 18px; margin: 8px 0; }
+  ul.clean li { margin-bottom: 5px; }
+  code {
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 11px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--bg); font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  .cell-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .badge-floor {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #111;
+    color: #FFF;
+  }
+  .tag-topo {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: #111111;
+    color: #FFFFFF;
+    border-color: #111111;
+  }
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .icon-tile {
+    background: #14171D;
+    border: 1px solid #2D3340;
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    color: #F8FAFC;
+  }
+  .icon-tile.crest {
+    border-color: #D97706;
+    background: #1B1922;
+  }
+  .px-box {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 8px;
+    background: #0B0D12;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ic-title { font-size: 12.5px; font-weight: 700; }
+  .ic-sub { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+  .class-block {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #FAFAFB;
+  }
+  .cb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .color-dot {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #111;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .cb-head h3 { display: inline; vertical-align: middle; }
+  .sample-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sample-card {
+    background: #161920;
+    color: #F8FAFC;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .sc-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .sc-top .tag {
+    background: #252A36;
+    color: #CBD5E1;
+    border-color: #334155;
+    font-size: 11px;
+  }
+  .sc-line { font-size: 13px; line-height: 1.4; }
+  .stat-pill { font-weight: 700; }
+  .sc-desc { color: #E2E8F0; }
+  .callout {
+    background: #F8F9FB;
+    border-left: 4px solid #111111;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .phase-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .phase-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #FAFAFB;
+  }
+  .phase-item .p-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: #111;
+    color: #FFF;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding-top: 12px;
+  }
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; }
+    aside.toc { position: static; max-height: none; }
+    .grid-2, .grid-3, .grid-4, .sample-grid, .phase-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc" aria-label="Mục lục bản thiết kế">
+    <div class="toc-title">Mục Lục Full Plan (12 Chương)</div>
+    <a href="#sec-1">1. Triết lý Đập Đi Xây Lại 100%</a>
+    <a href="#sec-2">2. Spawn Lòng Chảo Hội Thợ Săn</a>
+    <a href="#sec-3">3. Hầm Ngục B1..B40 &amp; 5 Topo</a>
+    <a href="#sec-4">4. 4 Class &amp; 40 Vũ Khí Định Mệnh</a>
+    <a href="#sec-5">5. 5 Khung Thẻ &amp; 320 Logo/Icon</a>
+    <a href="#sec-6">6. Kho 320 Thẻ &amp; Cây Dung Hợp</a>
+    <a href="#sec-7">7. Thung Lũng Khép Kín /thunglung</a>
+    <a href="#sec-8">8. 4 Hòm Cổ Vật, Mảnh &amp; 80 Pet</a>
+    <a href="#sec-9">9. UI/UX, HUD, TAB &amp; ui_rule.md</a>
+    <a href="#sec-10">10. PvP, 1v1 Class, KoTH &amp; Tổ Đội</a>
+    <a href="#sec-11">11. Tutorial Tân Thủ Mới</a>
+    <a href="#sec-12">12. Lộ Trình 6 Giai Đoạn &amp; QA</a>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <span class="sec-num">FULL ARCHITECTURAL MASTER PLAN - PURPUR 1.21.11+</span>
+      <h1>SoloDungeon - Bản Thiết Kế Đập Đi Xây Lại Toàn Diện</h1>
+      <p class="sub">
+        Cụm độc lập hoàn toàn với SkyTower (Cổng 25610 / RCON 25611 / Pack HTTP 25612) theo concept đảo ngược:
+        <strong>Chọn 1 trong 4 Class (mỗi Class 1 bộ thẻ &amp; 1 dòng vũ khí riêng) - Đi Hầm Ngục Hướng Xuống B1..B40 - Nông Trại Thung Lũng Khép Kín (/thunglung)</strong>.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-label">Cấu trúc Spawn</div><div class="k-val">Lòng Chảo 240x240</div></div>
+        <div class="kpi"><div class="k-label">Hầm Ngục Đi Xuống</div><div class="k-val">40 Tầng B1..B40</div></div>
+        <div class="kpi"><div class="k-label">Hệ Phái &amp; Vũ Khí</div><div class="k-val">4 Class / 40 Model</div></div>
+        <div class="kpi"><div class="k-label">Kho Thẻ Bài &amp; Icon</div><div class="k-val">320 Thẻ / 5 Khung</div></div>
+        <div class="kpi"><div class="k-label">Canh Tác 0 Oregen</div><div class="k-val">Thung Lũng valley-*</div></div>
+        <div class="kpi"><div class="k-label">Mục Tiêu Vận Hành</div><div class="k-val">20.0 TPS / 0 Lỗi</div></div>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section class="card" id="sec-1">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 01</span>
+          <h2>Triết Lý Đập Đi Xây Lại 100% (Zero SkyTower Reskin Policy)</h2>
+        </div>
+        <span class="tag">Không giữ giao diện hay bản build cũ</span>
+      </div>
+      <div class="callout">
+        <strong>Nguyên tắc cốt lõi:</strong> Chỉ giữ lại <em>lõi kỹ thuật đã rà soát sạch lỗi</em> từ SkyTower (SQLite nguyên tử chống dupe, bảo vệ Vũ Khí Định Mệnh trên kệ gỗ MC 1.21.11, chống camp PvP, vòng lặp nông sản 0 oregen, tương thích hai chế độ Native Dialogs + Chest GUI). Toàn bộ kiến trúc Spawn, cấu trúc 40 tầng hầm ngục, hình khối và màu khung thẻ bài, 320 logo/icon pixel-art, vũ khí, linh thú, hòm cổ vật và tông màu HUD đều được <strong>thiết kế mới 100%</strong>.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Hạng Mục</th><th>SkyTower (Cụm Gốc)</th><th>SoloDungeon (Thay Đổi Toàn Diện)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Chủ đề &amp; Trục chơi</strong></td><td>Leo Tháp Thiên Giới hướng lên (F1..F40)</td><td>Thợ Săn Hầm Ngục đi xuống lòng đất (B1..B40)</td></tr>
+            <tr><td><strong>Kiến trúc Spawn</strong></td><td>Đảo bay thạch anh trắng, tháp cao trung tâm, cổng đứng trên trời</td><td><strong>Thung Lũng Hội Thợ Săn Ngầm 240x240</strong>, vòng núi đá phiến cao 45-65m, <strong>Miệng Giếng Vực Thẳm</strong> chìm sâu ở tâm</td></tr>
+            <tr><td><strong>Ngân sách NPC Spawn</strong></td><td>Mở rộng nhiều cụm dễ rối mắt</td><td>Đúng <strong>10 NPC chức năng</strong> tách rõ 4 cánh Bắc - Đông - Tây - Nam theo luồng 1 chiều</td></tr>
+            <tr><td><strong>Kiến trúc Hầm Ngục</strong></td><td>Nhiều tầng mở trần hoặc bố cục phẳng lặp lại</td><td><strong>100% kín trần địa chất thật</strong> (14-28m), tụt dốc trong từng tầng (Y=96 -&gt; Y=68), <strong>5 Topo đồ thị</strong> khác nhau</td></tr>
+            <tr><td><strong>Cổng chuyển tầng</strong></td><td>Cổng xoay thiên giới đứng</td><td><strong>Giếng Cổ Ngữ Đi Xuống (Descent Well)</strong> âm sàn chính xác + Trại Lửa Thợ Săn cuối tầng</td></tr>
+            <tr><td><strong>Hệ Phái (Class)</strong></td><td>Không chia Class, 1 kho thẻ chung</td><td><strong>4 Class độc lập</strong> (Chiến Binh, Sát Thủ, Pháp Sư, Xạ Thủ - Triệu Hồi) + Ấn Chuyển Hệ lưu kho thẻ riêng</td></tr>
+            <tr><td><strong>Vũ Khí Định Mệnh</strong></td><td>1 dòng Kiếm tiến hóa 10 bậc</td><td><strong>4 dòng vũ khí</strong> (40 model): Đại Kiếm, Song Đao, Trượng Tinh Linh, Cung Linh Thú</td></tr>
+            <tr><td><strong>Kho Thẻ Bài</strong></td><td>300 thẻ dùng chung</td><td><strong>320 thẻ</strong> = 4 x 65 thẻ độc quyền theo Class + 60 thẻ Di Vật dùng chung</td></tr>
+            <tr><td><strong>Kiểu &amp; Màu Khung Thẻ</strong></td><td>1 kiểu khung đổi màu theo Rarity</td><td><strong>5 kiểu khung khác hẳn hình khối &amp; chất liệu</strong> (4 Class + 1 Di Vật) + Viền &amp; Đá Đỉnh 8 bậc Phẩm Chất</td></tr>
+            <tr><td><strong>Logo / Icon Thẻ Bài</strong></td><td>Biểu tượng thiên giới, lẫn ảnh AI méo cũ</td><td><strong>4 Huy Hiệu Class + 16 Nhóm Icon Pixel-Art 32x32 Oklab</strong> viền khóa 1px sắc nét, 0% ảnh AI méo</td></tr>
+            <tr><td><strong>Không gian canh tác</strong></td><td>Đảo lơ lửng trên hư không (/dao, sky-*)</td><td><strong>Thung Lũng Núi Khép Kín</strong> (/thunglung, valley-*), vách đá 35-45m không thể phá, ruộng bậc thang + hang nấm</td></tr>
+            <tr><td><strong>Rương quay (Crates)</strong></td><td>Rương pha lê ngoài trời</td><td><strong>4 Hòm Cổ Vật Ngầm</strong> trong hầm vách đá, ẩn sidebar khi quay Dialog, sprite 2D mảnh sắc nét</td></tr>
+            <tr><td><strong>Linh Thú (Pets)</strong></td><td>Sinh vật thiên giới</td><td><strong>80 Linh Thú Thung Lũng &amp; Địa Ngầm</strong> (Dơi Pha Lê, Golem Rêu, Cáo Đèn Lồng, Sói Bóng Đêm...)</td></tr>
+            <tr><td><strong>Tông màu HUD &amp; Thanh Máu</strong></td><td>Trắng - lam thiên giới</td><td><strong>Đá Phiến Ngầm &amp; Vàng Đồng Cổ</strong> (Slate &amp; Amber Brass), thanh máu quái khung thép đinh tán mới</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="card" id="sec-2">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 02</span>
+          <h2>Kiến Trúc Spawn Mới Toàn Diện: Thung Lũng Hội Thợ Săn Ngầm (240 x 240)</h2>
+        </div>
+        <span class="tag">5 Phân Khu | Tối đa 10 NPC | 0 Đảo Bay</span>
+      </div>
+      <p class="sub">
+        Loại bỏ 100% đảo bay, thạch anh trắng và tháp cao. Toàn bộ Spawn là một lòng chảo căn cứ thám hiểm sơn cước bao bọc bởi dãy núi đá phiến dựng đứng (<code>deepslate</code>, <code>tuff</code>, <code>andesite</code>, <code>mossy_stone_bricks</code>), rừng thông cổ thụ, 2 thác nước Bắc và dòng suối đổ thẳng vào Miệng Giếng Vực Thẳm trung tâm.
+      </p>
+      <div class="blueprint-wrap">
+        
+<svg viewBox="0 0 960 520" width="100%" class="blueprint-svg" role="img" aria-label="Bản vẽ mặt bằng Spawn Thung Lũng Hội Thợ Săn Ngầm 240x240">
+  <rect x="0" y="0" width="960" height="520" rx="12" fill="#171A1F"/>
+  <!-- Outer Mountain Cliff Ring -->
+  <path d="M55,40 L210,18 L480,12 L750,18 L905,40 L942,155 L936,375 L895,485 L710,506 L480,510 L250,506 L65,485 L24,375 L18,155 Z"
+        fill="#242932" stroke="#475569" stroke-width="3"/>
+  <path d="M92,72 L245,52 L480,46 L715,52 L868,72 L898,175 L892,355 L855,452 L695,472 L480,476 L265,472 L105,452 L68,355 L62,175 Z"
+        fill="#1E242B" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Pine Forest accents on cliff slopes -->
+  <g fill="#1F4D36" stroke="#2F6F4E" stroke-width="1">
+    <circle cx="115" cy="95" r="14"/><circle cx="145" cy="80" r="11"/><circle cx="825" cy="92" r="15"/><circle cx="855" cy="118" r="11"/>
+    <circle cx="100" cy="410" r="14"/><circle cx="132" cy="435" r="12"/><circle cx="848" cy="418" r="14"/><circle cx="818" cy="442" r="10"/>
+  </g>
+  <!-- Twin Northern Waterfalls & Stream to Central Pit -->
+  <path d="M350,48 C340,125 275,165 250,235 C235,280 315,270 432,262" fill="none" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+  <path d="M610,48 C625,110 565,160 518,225" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+  <text x="315" y="42" fill="#7DD3FC" font-size="11" font-weight="700">Thác Nước Bắc 1</text>
+  <text x="580" y="42" fill="#7DD3FC" font-size="11" font-weight="700">Thác Nước Bắc 2</text>
+
+  <!-- Main Cobblestone Roads (Cross Axes) -->
+  <rect x="454" y="138" width="52" height="252" fill="#333944" stroke="#4B5563" stroke-width="1.5"/>
+  <rect x="255" y="240" width="450" height="42" fill="#333944" stroke="#4B5563" stroke-width="1.5"/>
+
+  <!-- NORTH WING: Hunter's Timber Guildhall & 4 Class Pedestals -->
+  <rect x="355" y="66" width="250" height="84" rx="8" fill="#3B261A" stroke="#D97706" stroke-width="2"/>
+  <text x="480" y="88" text-anchor="middle" fill="#FDE68A" font-size="13" font-weight="700">CÁNH BẮC (Z=-58): ĐẠI SẢNH HỘI THỢ SĂN</text>
+  <text x="480" y="105" text-anchor="middle" fill="#CBD5E1" font-size="11">4 Bệ Vũ Khí Class + NPC Đội Trưởng &amp; Bảng Nhiệm Vụ</text>
+  <!-- 4 Class Pedestals -->
+  <rect x="378" y="116" width="42" height="22" rx="4" fill="#991B1B" stroke="#F59E0B" stroke-width="1"/>
+  <text x="399" y="131" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">C.Binh</text>
+  <rect x="430" y="116" width="44" height="22" rx="4" fill="#581C87" stroke="#10B981" stroke-width="1"/>
+  <text x="452" y="131" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">S.Thủ</text>
+  <rect x="486" y="116" width="44" height="22" rx="4" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1"/>
+  <text x="508" y="131" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">P.Sư</text>
+  <rect x="540" y="116" width="44" height="22" rx="4" fill="#065F46" stroke="#FACC15" stroke-width="1"/>
+  <text x="562" y="131" text-anchor="middle" fill="#FFF" font-size="9" font-weight="700">X.Thủ</text>
+
+  <!-- WEST WING: Streamside Market Terrace & Valley Gate -->
+  <rect x="86" y="188" width="210" height="148" rx="8" fill="#183329" stroke="#34D399" stroke-width="2"/>
+  <text x="191" y="210" text-anchor="middle" fill="#6EE7B7" font-size="12" font-weight="700">CÁNH TÂY (X=-56): CHỢ VEN SUỐI</text>
+  <text x="191" y="229" text-anchor="middle" fill="#E2E8F0" font-size="10.5">[1] Cổng Thung Lũng (/thunglung)</text>
+  <text x="191" y="248" text-anchor="middle" fill="#E2E8F0" font-size="10.5">[2] Thu Mua Nông Sản &amp; Nấm Hang</text>
+  <text x="191" y="267" text-anchor="middle" fill="#E2E8F0" font-size="10.5">[3] Bán Chìa Hòm &amp; Hạt Giống</text>
+  <text x="191" y="286" text-anchor="middle" fill="#E2E8F0" font-size="10.5">[4] Quầy 20 Đạo Cụ Đi Hầm 1 Lần</text>
+  <text x="191" y="316" text-anchor="middle" fill="#94A3B8" font-size="10">Sắp xếp luồng 1 chiều ven suối</text>
+
+  <!-- EAST WING: Cliffside Foundry & Relic Vault -->
+  <rect x="664" y="188" width="210" height="148" rx="8" fill="#2F1C19" stroke="#F97316" stroke-width="2"/>
+  <text x="769" y="210" text-anchor="middle" fill="#FDBA74" font-size="12" font-weight="700">CÁNH ĐÔNG (X=+56): LÒ RÈN &amp; KHO</text>
+  <text x="769" y="230" text-anchor="middle" fill="#E2E8F0" font-size="10.5">Buồng Rèn Vách Núi (Bánh Xe Nước):</text>
+  <text x="769" y="248" text-anchor="middle" fill="#CBD5E1" font-size="10.5">- Thợ Rèn Giáp Ngầm 10 Bậc</text>
+  <text x="769" y="266" text-anchor="middle" fill="#CBD5E1" font-size="10.5">- Đài Khảm Ngọc &amp; Túi Mảnh</text>
+  <rect x="684" y="278" width="170" height="46" rx="5" fill="#1E1B2E" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="769" y="297" text-anchor="middle" fill="#E9D5FF" font-size="10.5" font-weight="700">Hầm Kho 4 Hòm Cổ Vật</text>
+  <text x="769" y="313" text-anchor="middle" fill="#CBD5E1" font-size="9.5">(Đặt trong hang, ẩn sidebar khi quay)</text>
+
+  <!-- SOUTH WING: Sunken Pit Arena & Class Pantheon -->
+  <rect x="335" y="376" width="290" height="84" rx="8" fill="#272133" stroke="#A78BFA" stroke-width="2"/>
+  <text x="480" y="398" text-anchor="middle" fill="#DDD6FE" font-size="12.5" font-weight="700">CÁNH NAM (Z=+58): HỐ ĐẤU NGẦM &amp; VINH DANH</text>
+  <text x="480" y="417" text-anchor="middle" fill="#E2E8F0" font-size="10.5">Sàn Đấu Rào Sắt 1v1 Theo Class | Tổ Đội | Chiếm Mỏ KoTH</text>
+  <text x="480" y="436" text-anchor="middle" fill="#FDE68A" font-size="10.5">5 Tượng Đài Top 1: C.Binh | S.Thủ | P.Sư | X.Thủ | Nông Gia</text>
+  <text x="480" y="452" text-anchor="middle" fill="#94A3B8" font-size="9.5">Điểm xuất hiện tân thủ nhìn thẳng sang Giếng Vực &amp; Đại Sảnh</text>
+
+  <!-- CENTER: Abyssal Descent Pit (Y=78 -> Y=62) -->
+  <circle cx="480" cy="260" r="66" fill="#0E1117" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="480" cy="260" r="46" fill="#181224" stroke="#D97706" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="480" cy="260" r="24" fill="#3B1D5A" stroke="#FDE047" stroke-width="2"/>
+  <text x="480" y="256" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="700">MIỆNG GIẾNG</text>
+  <text x="480" y="271" text-anchor="middle" fill="#FDBA74" font-size="10" font-weight="700">VỰC THẲM</text>
+  <text x="480" y="344" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="700">Y=78 -> Y=62 | Ấn Môn Nằm Ngang 3D -> B1..B40</text>
+
+  <!-- Numbered Newbie 1-Way Flow Overlay -->
+  <g font-size="11" font-weight="700">
+    <circle cx="480" cy="176" r="12" fill="#F59E0B"/><text x="480" y="180" text-anchor="middle" fill="#111">1</text>
+    <circle cx="322" cy="260" r="12" fill="#34D399"/><text x="322" y="264" text-anchor="middle" fill="#111">2</text>
+    <circle cx="638" cy="260" r="12" fill="#F97316"/><text x="638" y="264" text-anchor="middle" fill="#111">3</text>
+    <circle cx="480" cy="202" r="12" fill="#FDE047"/><text x="480" y="206" text-anchor="middle" fill="#111">4</text>
+  </g>
+  <!-- Legend bar -->
+  <rect x="24" y="484" width="912" height="26" rx="5" fill="#111318" stroke="#334155" stroke-width="1"/>
+  <text x="480" y="501" text-anchor="middle" fill="#CBD5E1" font-size="11">
+    Luồng tân thủ 1 chiều: (1) Chọn Class ở Cánh Bắc -> (2) Mở Thung Lũng &amp; Bán Nông Sản ở Cánh Tây -> (3) Quay Hòm &amp; Khảm Ngọc ở Cánh Đông -> (4) Xuống Giếng Vực B1 ở Tâm
+  </text>
+</svg>
+
+        <div class="blueprint-cap">Hình 1: Bản vẽ mặt bằng tổng thể Spawn Lòng Chảo Hội Thợ Săn Ngầm (240 x 240) với luồng tân thủ 1 chiều chống loãng NPC.</div>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Tâm Lòng Chảo (X=0, Z=0) - Miệng Giếng Vực Thẳm</h3>
+          <ul class="clean">
+            <li>Hố sụt địa chất sâu từ <code>Y=78</code> xuống <code>Y=62</code>, cầu thang đá xoắn ôm thành giếng, 4 xích sắt lớn neo trụ đá cổ ngữ.</li>
+            <li>Đáy giếng đặt <strong>Ấn Môn Hầm Ngục Nằm Ngang 3D</strong> xoay chậm rãi bằng bánh răng đồng-đá cổ.</li>
+            <li>Bước vào mở Dialog Chọn Tầng Hầm <code>B1..B40</code> (chỉ hiện tầng đã mở, có nút <strong>Vào Tầng Gần Nhất</strong> &amp; <strong>Xuống Tầng Sâu Nhất</strong>).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Cánh Bắc (Z=-58) - Đại Sảnh Hội Thợ Săn &amp; Điện 4 Class</h3>
+          <ul class="clean">
+            <li>Nhà gỗ thông sẫm Bắc Âu mái đá phiến dốc, lò sưởi trung tâm và đèn chùm sắt treo trần.</li>
+            <li>Trưng bày <strong>4 Bệ Vũ Khí Định Mệnh 3D</strong> tương ứng 4 Class để tân thủ nhìn là hiểu ngay phong cách đánh.</li>
+            <li><strong>NPC 1</strong> Đại Đội Trưởng (Chọn/Đổi Class bằng Ấn Chuyển Hệ) và <strong>NPC 2</strong> Bảng Ủy Thác Nhiệm Vụ.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Cánh Đông (X=+56) - Lò Rèn Vách Núi &amp; Hầm Kho Cổ Vật</h3>
+          <ul class="clean">
+            <li>Khoét thẳng vào hàm ếch vách núi Đông với bánh xe nước quay bễ lửa và máng dung nham rèn thép.</li>
+            <li><strong>NPC 3</strong> Thợ Rèn Giáp Ngầm (10 bậc, Dialog + Chest GUI fallback) và <strong>NPC 4</strong> Nghệ Nhân Khảm Ngọc / Túi Mảnh.</li>
+            <li><strong>Hầm Kho 4 Hòm Cổ Vật</strong> đặt gọn trong vách đá kèm <strong>NPC 5</strong> Thủ Kho (tự ẩn scoreboard khi quay Dialog).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Cánh Tây (X=-56) &amp; Cánh Nam (Z=+58)</h3>
+          <ul class="clean">
+            <li><strong>Chợ Ven Suối (Tây)</strong> xếp theo 1 hàng kinh tế: Cổng <code>/thunglung</code> (<strong>NPC 6</strong>) -&gt; Thu Mua Nông Sản (<strong>NPC 7</strong>) -&gt; Chìa Hòm &amp; Hạt Giống (<strong>NPC 8</strong>) -&gt; 20 Đạo Cụ 1 Lần (<strong>NPC 9</strong>).</li>
+            <li><strong>Hố Đấu Ngầm (Nam)</strong>: sàn rào sắt cho 1v1 Class / Tổ Đội / KoTH (<strong>NPC 10</strong>) cùng 5 pho tượng vinh danh Top 1 từng Class &amp; Nông Gia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="card" id="sec-3">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 03</span>
+          <h2>Kiến Trúc Hầm Ngục Đi Xuống (B1..B40) - 100% Kín Trần &amp; 5 Topo Đồ Thị</h2>
+        </div>
+        <span class="tag">40 Bản Đồ Độc Bản | 8 Địa Tầng | 0% Nhìn Xuyên Cửa</span>
+      </div>
+      <p class="sub">
+        Thay thế toàn bộ cấu trúc tầng tháp cũ bằng 40 khoang hang ngầm đặt trên lưới phẳng cách tâm <code>512</code> block trong <code>world_solodungeon_depths</code> (mỗi tầng <code>150x150</code> tới <code>210x210</code> block), đồng thời <strong>hạ độ cao thực từ Y=96 xuống Y=68 ngay bên trong mỗi tầng</strong> với 100% trần hang địa chất kín và tối thiểu 3-4 khúc cua chắn tầm nhìn.
+      </p>
+      <div class="blueprint-wrap">
+        
+<svg viewBox="0 0 960 510" width="100%" class="blueprint-svg" role="img" aria-label="Mặt cắt địa chất hầm ngục B1-B40 và 5 kiểu Topo sơ đồ phòng">
+  <rect x="0" y="0" width="960" height="510" rx="12" fill="#14171D"/>
+  <!-- Top Half: Cross-Section Y=96 -> Y=68 -->
+  <text x="24" y="28" fill="#FDE68A" font-size="13" font-weight="700">A. MẶT CẮT ĐỊA CHẤT NỘI BỘ 1 TẦNG HẦM (100% CÓ TRẦN HANG THẬT, HẠ DỐC Y=96 -> Y=68)</text>
+  <!-- Solid Earth Roof -->
+  <path d="M24,44 L936,44 L936,118 L860,108 L790,126 L690,104 L610,124 L520,96 L435,112 L345,86 L250,102 L155,78 L75,92 L24,84 Z"
+        fill="#2C323D" stroke="#64748B" stroke-width="1.5"/>
+  <text x="480" y="68" text-anchor="middle" fill="#94A3B8" font-size="11" font-weight="700">TRẦN HANG ĐỊA CHẤT KÍN (Nhũ đá / Dầm gỗ mỏ / Vòm gạch mộ / Rễ cổ thụ / Tinh thể - 0% hở bầu trời)</text>
+  <!-- Stepped Floor Profile descending from Y=96 to Y=68 -->
+  <path d="M24,142 L170,142 L225,172 L385,172 L455,204 L625,204 L680,224 L825,224 L845,224 L936,224 L936,256 L24,256 Z"
+        fill="#262B34" stroke="#475569" stroke-width="1.5"/>
+  <!-- Entry Shaft -->
+  <rect x="64" y="44" width="38" height="98" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="83" y1="46" x2="83" y2="140" stroke="#D97706" stroke-width="2"/>
+  <text x="83" y="158" text-anchor="middle" fill="#FDE68A" font-size="10" font-weight="700">Đáp Thang Dây</text>
+  <text x="83" y="171" text-anchor="middle" fill="#94A3B8" font-size="9.5">Y=96 (An toàn 25s)</text>
+
+  <!-- Chamber 1 -> 2 -> 3 -->
+  <rect x="248" y="140" width="110" height="30" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="303" y="159" text-anchor="middle" fill="#E0F2FE" font-size="10">Khoang Quái &amp; Ngách</text>
+  <text x="303" y="188" text-anchor="middle" fill="#94A3B8" font-size="9.5">Y=86 | Che tầm nhìn 1</text>
+
+  <rect x="478" y="170" width="122" height="32" rx="5" fill="#3B1D36" stroke="#C084FC" stroke-width="1.2"/>
+  <text x="539" y="190" text-anchor="middle" fill="#F3E8FF" font-size="10">Tinh Anh / Chốt Ấn</text>
+  <text x="539" y="218" text-anchor="middle" fill="#94A3B8" font-size="9.5">Y=76 | Rơi Ngọc &amp; Mở Khóa</text>
+
+  <!-- Boss Chamber -->
+  <rect x="690" y="178" width="122" height="44" rx="6" fill="#451A1A" stroke="#EF4444" stroke-width="1.6"/>
+  <text x="751" y="197" text-anchor="middle" fill="#FECACA" font-size="10.5" font-weight="700">PHÒNG BOSS ĐÁY</text>
+  <text x="751" y="212" text-anchor="middle" fill="#FCA5A5" font-size="9.5">Cao &lt;= 2,4m | Y=68</text>
+
+  <!-- Campfire & Sunken Descent Well -->
+  <rect x="832" y="184" width="90" height="38" rx="5" fill="#1F2A22" stroke="#4ADE80" stroke-width="1.4"/>
+  <text x="877" y="200" text-anchor="middle" fill="#BBF7D0" font-size="9.5" font-weight="700">Trại Lửa + NPC</text>
+  <text x="877" y="214" text-anchor="middle" fill="#FDE047" font-size="9.5">Giếng Xuống B+1</text>
+  <!-- Sunken Well Cutout -->
+  <rect x="862" y="224" width="32" height="22" fill="#3B1D5A" stroke="#FDE047" stroke-width="1.5"/>
+
+  <!-- Bottom Half: 5 Dungeon Graph Topologies -->
+  <text x="24" y="284" fill="#FDE68A" font-size="13" font-weight="700">B. NĂM KIỂU TOPO SƠ ĐỒ PHÒNG LUÂN PHIÊN (KHÔNG TẦNG NÀO GIỐNG TẦNG NÀO)</text>
+
+  <!-- Topo A -->
+  <g transform="translate(24,298)">
+    <rect width="174" height="192" rx="8" fill="#1C222B" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="87" y="22" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="700">TOPO A: HANG ỐNG S</text>
+    <path d="M26,56 C78,42 130,68 122,94 C114,120 42,110 46,140 C50,164 110,160 146,154" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M88,62 L144,44" stroke="#64748B" stroke-width="3" stroke-dasharray="4 3"/>
+    <circle cx="26" cy="56" r="7" fill="#4ADE80"/><circle cx="144" cy="44" r="6" fill="#FACC15"/><circle cx="146" cy="154" r="8" fill="#EF4444"/>
+    <text x="87" y="182" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Cầu treo + ngách rương ẩn</text>
+  </g>
+
+  <!-- Topo B -->
+  <g transform="translate(208,298)">
+    <rect width="174" height="192" rx="8" fill="#1C222B" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="87" y="22" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="700">TOPO B: HẦM MỎ RAY</text>
+    <line x1="26" y1="96" x2="148" y2="96" stroke="#F59E0B" stroke-width="4"/>
+    <line x1="68" y1="96" x2="112" y2="54" stroke="#F59E0B" stroke-width="3.5"/>
+    <line x1="68" y1="96" x2="112" y2="140" stroke="#F59E0B" stroke-width="3.5"/>
+    <line x1="112" y1="54" x2="148" y2="96" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="26" cy="96" r="7" fill="#4ADE80"/><circle cx="112" cy="54" r="6" fill="#FACC15"/><circle cx="112" cy="140" r="6" fill="#C084FC"/><circle cx="148" cy="96" r="8" fill="#EF4444"/>
+    <text x="87" y="182" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Đường ray 3 nhánh + cần gạt</text>
+  </g>
+
+  <!-- Topo C -->
+  <g transform="translate(392,298)">
+    <rect width="174" height="192" rx="8" fill="#1C222B" stroke="#C084FC" stroke-width="1.5"/>
+    <text x="87" y="22" text-anchor="middle" fill="#E9D5FF" font-size="11.5" font-weight="700">TOPO C: PHONG ẤN ĐÔI</text>
+    <line x1="87" y1="46" x2="87" y2="152" stroke="#C084FC" stroke-width="4"/>
+    <line x1="30" y1="98" x2="144" y2="98" stroke="#C084FC" stroke-width="4"/>
+    <circle cx="87" cy="46" r="7" fill="#4ADE80"/><circle cx="30" cy="98" r="7" fill="#FACC15"/><circle cx="144" cy="98" r="7" fill="#FACC15"/><rect x="77" y="114" width="20" height="8" fill="#F97316"/><circle cx="87" cy="152" r="8" fill="#EF4444"/>
+    <text x="87" y="182" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Diệt 2 Tinh Anh mở cửa Boss</text>
+  </g>
+
+  <!-- Topo D -->
+  <g transform="translate(576,298)">
+    <rect width="174" height="192" rx="8" fill="#1C222B" stroke="#34D399" stroke-width="1.5"/>
+    <text x="87" y="22" text-anchor="middle" fill="#A7F3D0" font-size="11.5" font-weight="700">TOPO D: THÀNH SỤT LÚN</text>
+    <rect x="22" y="42" width="130" height="32" rx="4" fill="#283645" stroke="#64748B"/>
+    <rect x="34" y="82" width="106" height="32" rx="4" fill="#22303D" stroke="#34D399"/>
+    <rect x="48" y="122" width="78" height="34" rx="4" fill="#3B1D24" stroke="#EF4444"/>
+    <circle cx="36" cy="58" r="6" fill="#4ADE80"/><circle cx="87" cy="139" r="7" fill="#EF4444"/>
+    <text x="87" y="182" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Bậc thành cổ tụt 3 cao độ</text>
+  </g>
+
+  <!-- Topo E -->
+  <g transform="translate(760,298)">
+    <rect width="176" height="192" rx="8" fill="#1C222B" stroke="#FB7185" stroke-width="1.5"/>
+    <text x="88" y="22" text-anchor="middle" fill="#FECDD3" font-size="11.5" font-weight="700">TOPO E: KHE NỨT VỰC</text>
+    <line x1="34" y1="62" x2="88" y2="96" stroke="#FB7185" stroke-width="3" stroke-dasharray="5 3"/>
+    <line x1="88" y1="96" x2="140" y2="62" stroke="#FB7185" stroke-width="3" stroke-dasharray="5 3"/>
+    <line x1="88" y1="96" x2="88" y2="146" stroke="#FB7185" stroke-width="4"/>
+    <circle cx="34" cy="62" r="14" fill="#2B2433" stroke="#4ADE80" stroke-width="1.5"/>
+    <circle cx="88" cy="96" r="16" fill="#2B2433" stroke="#FACC15" stroke-width="1.5"/>
+    <circle cx="140" cy="62" r="13" fill="#2B2433" stroke="#C084FC" stroke-width="1.5"/>
+    <circle cx="88" cy="146" r="16" fill="#451A1A" stroke="#EF4444" stroke-width="1.8"/>
+    <text x="88" y="182" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Đảo đá + cầu xích qua nham</text>
+  </g>
+</svg>
+
+        <div class="blueprint-cap">Hình 2: Mặt cắt địa chất tụt sâu Y=96 -&gt; Y=68 có trần hang thật và 5 kiểu Topo sơ đồ phòng luân phiên từ B1 đến B40.</div>
+      </div>
+
+      <h3>Danh Mục Chi Tiết Toàn Bộ 40 Tầng Hầm (B1..B40) - Lọc Theo Khu &amp; Topo</h3>
+      <div class="filter-bar" id="floor-filters">
+        <button class="filter-btn active" data-filter="ALL">Tất cả 40 tầng</button>
+        <button class="filter-btn" data-filter="SEC-I">Khu I: Địa Tầng Cổ (B1-B20)</button>
+        <button class="filter-btn" data-filter="SEC-II">Khu II: Vực Thẳm (B21-B40)</button>
+        <button class="filter-btn" data-filter="TOPO-A">Topo A: Hang Ống</button>
+        <button class="filter-btn" data-filter="TOPO-B">Topo B: Hầm Mỏ Ray</button>
+        <button class="filter-btn" data-filter="TOPO-C">Topo C: Phong Ấn Đôi</button>
+        <button class="filter-btn" data-filter="TOPO-D">Topo D: Thành Sụt Lún</button>
+        <button class="filter-btn" data-filter="TOPO-E">Topo E: Khe Nứt Vực</button>
+      </div>
+      <div class="table-wrap">
+        <table id="floor-table">
+          <thead>
+            <tr><th>Mã</th><th>Tên Tầng Hầm &amp; Địa Tầng</th><th>Topo</th><th>Trần Hang Địa Chất</th><th>Nội Thất &amp; Cơ Quan Chính</th><th>Boss Đáy Tầng (&lt;= 2,4m)</th></tr>
+          </thead>
+          <tbody>
+            <tr data-sector="I" data-topo="B"><td><span class="badge-floor">B01</span></td><td><strong>Hầm Mỏ Bỏ Hoang</strong><div class="cell-sub">Tầng 1: Hầm Mỏ Gỗ Thông</div></td><td><span class="tag-topo topo-B">Topo B</span></td><td>Dầm gỗ thông mục chống sập</td><td>Xe goòng gãy, đèn dầu, thùng gỗ</td><td><strong>Đốc Công Xương Khô</strong></td></tr>
+<tr data-sector="I" data-topo="A"><td><span class="badge-floor">B02</span></td><td><strong>Hang Rêu Thạch Nhũ</strong><div class="cell-sub">Tầng 1: Hầm Mỏ Gỗ Thông</div></td><td><span class="tag-topo topo-A">Topo A</span></td><td>Nhũ đá vôi rủ + rêu xanh</td><td>Cầu gỗ mục, suối ngầm, đá phát sáng</td><td><strong>Cự Thú Rêu Đá</strong></td></tr>
+<tr data-sector="I" data-topo="B"><td><span class="badge-floor">B03</span></td><td><strong>Giếng Đào Đồng Gỉ</strong><div class="cell-sub">Tầng 1: Hầm Mỏ Gỗ Thông</div></td><td><span class="tag-topo topo-B">Topo B</span></td><td>Giàn giáo gỗ 2 tầng + trục tời</td><td>Mạch đồng xanh, ròng rọc sắt</td><td><strong>Golem Đồng Cổ</strong></td></tr>
+<tr data-sector="I" data-topo="D"><td><span class="badge-floor">B04</span></td><td><strong>Kho Thuốc Nổ Sập</strong><div class="cell-sub">Tầng 1: Hầm Mỏ Gỗ Thông</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Vòm gỗ cháy xém nứt đá</td><td>Thùng thuốc nổ cũ, dây cháy chậm</td><td><strong>Thợ Mìn Cuồng Nộ</strong></td></tr>
+<tr data-sector="I" data-topo="A"><td><span class="badge-floor">B05</span></td><td><strong>Động Thác Nước Ngầm</strong><div class="cell-sub">Tầng 1: Hầm Mỏ Gỗ Thông</div></td><td><span class="tag-topo topo-A">Topo A</span></td><td>Vòm đá ướt nhỏ nước cao 24m</td><td>Thác ngầm che lối tắt, bến thuyền mục</td><td><strong>Thủy Xà Thạch Nhũ</strong></td></tr>
+<tr data-sector="I" data-topo="C"><td><span class="badge-floor">B06</span></td><td><strong>Hầm Mộ Cận Vệ Cổ</strong><div class="cell-sub">Tầng 2: Hầm Mộ &amp; Nấm Lam</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm gạch mộ cổ phủ mạng nhện</td><td>Hốc quan tài đá, 2 chốt phong ấn</td><td><strong>Kỵ Sĩ Xương Phong Ấn</strong></td></tr>
+<tr data-sector="I" data-topo="A"><td><span class="badge-floor">B07</span></td><td><strong>Vườn Nấm Lam Phát Sáng</strong><div class="cell-sub">Tầng 2: Hầm Mộ &amp; Nấm Lam</div></td><td><span class="tag-topo topo-A">Topo A</span></td><td>Rễ cây khổng lồ treo ngược</td><td>Nấm lam khổng lồ, bào tử lơ lửng</td><td><strong>Mẫu Thể Nấm Lam</strong></td></tr>
+<tr data-sector="I" data-topo="E"><td><span class="badge-floor">B08</span></td><td><strong>Đầm Bào Tử Độc</strong><div class="cell-sub">Tầng 2: Hầm Mộ &amp; Nấm Lam</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Vòm hang mốc xanh rủ dây leo</td><td>Hồ độc xanh, cầu ván mục, kén nhện</td><td><strong>Nhện Chúa Bào Tử</strong></td></tr>
+<tr data-sector="I" data-topo="C"><td><span class="badge-floor">B09</span></td><td><strong>Nhà Nguyện Chìm Trong Đất</strong><div class="cell-sub">Tầng 2: Hầm Mộ &amp; Nấm Lam</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm đá nhọn nứt đôi kiểu Gothic</td><td>Băng ghế vỡ, giá nến sắt, 2 ấn đá</td><td><strong>Giám Mục Bóng Tối</strong></td></tr>
+<tr data-sector="I" data-topo="D"><td><span class="badge-floor">B10</span></td><td><strong>Vương Quốc Rễ Cổ Thụ</strong><div class="cell-sub">Tầng 2: Hầm Mộ &amp; Nấm Lam</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Lưới rễ cổ thụ đan kín trần</td><td>Cầu rễ 3 tầng cao độ, tổ đèn đom đóm</td><td><strong>Thần Mộc Ngầm</strong></td></tr>
+<tr data-sector="I" data-topo="B"><td><span class="badge-floor">B11</span></td><td><strong>Đường Ray Quặng Sắt</strong><div class="cell-sub">Tầng 3: Xưởng Lùn &amp; Mạch Nham</div></td><td><span class="tag-topo topo-B">Topo B</span></td><td>Khung dầm thép đen + ống khói</td><td>Đường ray treo 2 tầng, lò nung nhỏ</td><td><strong>Chiến Xa Hơi Nước</strong></td></tr>
+<tr data-sector="I" data-topo="E"><td><span class="badge-floor">B12</span></td><td><strong>Cầu Đá Bazan Vượt Nham</strong><div class="cell-sub">Tầng 3: Xưởng Lùn &amp; Mạch Nham</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Cột bazan treo trên khe nham</td><td>Sông dung nham, xích sắt chăng cầu</td><td><strong>Hỏa Ngưu Đá Bazan</strong></td></tr>
+<tr data-sector="I" data-topo="C"><td><span class="badge-floor">B13</span></td><td><strong>Kho Khí Tài Cổ Lùn</strong><div class="cell-sub">Tầng 3: Xưởng Lùn &amp; Mạch Nham</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm đá rèn đính bánh răng lớn</td><td>Giá giáp sắt cổ, hòm khóa xích</td><td><strong>Vệ Binh Thép Cổ</strong></td></tr>
+<tr data-sector="I" data-topo="D"><td><span class="badge-floor">B14</span></td><td><strong>Kênh Dẫn Đồng Nóng Chảy</strong><div class="cell-sub">Tầng 3: Xưởng Lùn &amp; Mạch Nham</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Trần nhà máy ống đồng dẫn nhiệt</td><td>Máng đồng chảy, bậc thang sắt nhiều cấp</td><td><strong>Lò Đúc Sống</strong></td></tr>
+<tr data-sector="I" data-topo="C"><td><span class="badge-floor">B15</span></td><td><strong>Đại Lò Rèn Lòng Đất</strong><div class="cell-sub">Tầng 3: Xưởng Lùn &amp; Mạch Nham</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm thép đen cao 26m tỏa nhiệt</td><td>Đe rèn khổng lồ, bễ lửa 2 cánh</td><td><strong>Đại Tượng Sư Hỏa Ngục</strong></td></tr>
+<tr data-sector="I" data-topo="A"><td><span class="badge-floor">B16</span></td><td><strong>Mạch Băng Đen Vỡ</strong><div class="cell-sub">Tầng 4: Đền Băng &amp; Kho Báu</div></td><td><span class="tag-topo topo-A">Topo A</span></td><td>Nhũ băng đen sắc nhọn rủ xuống</td><td>Cầu băng trong suốt, cột sương lạnh</td><td><strong>Lang Vương Băng Ngầm</strong></td></tr>
+<tr data-sector="I" data-topo="D"><td><span class="badge-floor">B17</span></td><td><strong>Thư Viện Đóng Băng</strong><div class="cell-sub">Tầng 4: Đền Băng &amp; Kho Báu</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Trần vòm gỗ phủ băng giá 2 tầng</td><td>Kệ sách cổ đông cứng, đèn băng lam</td><td><strong>Học Giả Hàn Băng</strong></td></tr>
+<tr data-sector="I" data-topo="C"><td><span class="badge-floor">B18</span></td><td><strong>Cổng Sắt Kho Báu Cổ Vương</strong><div class="cell-sub">Tầng 4: Đền Băng &amp; Kho Báu</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm đá khắc vàng xỉn cổ đại</td><td>Cửa két sắt 2 chốt ấn, đống tiền cổ</td><td><strong>Hộ Vệ Kim Khố</strong></td></tr>
+<tr data-sector="I" data-topo="E"><td><span class="badge-floor">B19</span></td><td><strong>Hồ Gương Đóng Băng</strong><div class="cell-sub">Tầng 4: Đền Băng &amp; Kho Báu</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Vòm băng khúc xạ ánh sáng trắng</td><td>Đảo băng nổi, trụ gương tinh thể</td><td><strong>Ảnh Hồn Gương Băng</strong></td></tr>
+<tr data-sector="I" data-topo="D"><td><span class="badge-floor">B20</span></td><td><strong>Thánh Điện Vua Dưới Lòng Đất</strong><div class="cell-sub">Tầng 4: Đền Băng &amp; Kho Báu</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Mái vòm vương miện đá đen 28m</td><td>Bậc điện ngai cổ, 4 trụ cờ rách</td><td><strong>Cổ Vương Địa Tầng (Boss Khu I)</strong></td></tr>
+<tr data-sector="II" data-topo="A"><td><span class="badge-floor">B21</span></td><td><strong>Hang Thạch Anh Tím Vỡ</strong><div class="cell-sub">Tầng 5: Mạch Pha Lê Tím</div></td><td><span class="tag-topo topo-A">Topo A</span></td><td>Cụm tinh thể thạch anh cắm trần</td><td>Trụ pha lê nghiêng, cầu tinh thể</td><td><strong>Tinh Thể Chủ Tím</strong></td></tr>
+<tr data-sector="II" data-topo="B"><td><span class="badge-floor">B22</span></td><td><strong>Mỏ Pha Lê Cộng Hưởng</strong><div class="cell-sub">Tầng 5: Mạch Pha Lê Tím</div></td><td><span class="tag-topo topo-B">Topo B</span></td><td>Giàn giáo khai thác đá quý 2 tầng</td><td>Xe chở pha lê, chuông cộng hưởng</td><td><strong>Thợ Săn Sóng Âm</strong></td></tr>
+<tr data-sector="II" data-topo="C"><td><span class="badge-floor">B23</span></td><td><strong>Hành Lang Lăng Kính</strong><div class="cell-sub">Tầng 5: Mạch Pha Lê Tím</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm gương tinh thể 2 hành lang</td><td>Lăng kính dẫn sáng, 2 ấn pha lê</td><td><strong>Kỵ Sĩ Lăng Kính</strong></td></tr>
+<tr data-sector="II" data-topo="D"><td><span class="badge-floor">B24</span></td><td><strong>Vực Đá Quý Trầm Tích</strong><div class="cell-sub">Tầng 5: Mạch Pha Lê Tím</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Vòm đá trầm tích lấp lánh cao 25m</td><td>Bậc thềm pha lê tụt sâu 26 block</td><td><strong>Cự Long Pha Lê Nhỏ</strong></td></tr>
+<tr data-sector="II" data-topo="E"><td><span class="badge-floor">B25</span></td><td><strong>Lõi Pha Lê Đứt Gãy</strong><div class="cell-sub">Tầng 5: Mạch Pha Lê Tím</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Vòm pha lê treo mảnh vỡ lơ lửng</td><td>Cầu pha lê mảnh qua hố ánh sáng</td><td><strong>Sứ Giả Cộng Hưởng</strong></td></tr>
+<tr data-sector="II" data-topo="C"><td><span class="badge-floor">B26</span></td><td><strong>Cổng Thành Câm Lặng</strong><div class="cell-sub">Tầng 6: Cổ Thành Sculk</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Tường đá đen phủ mạch sculk lam</td><td>Cảm biến âm cổ, 2 cổng khóa mạch</td><td><strong>Kẻ Gác Thành Câm</strong></td></tr>
+<tr data-sector="II" data-topo="D"><td><span class="badge-floor">B27</span></td><td><strong>Phố Cổ Phủ Mạch Âm</strong><div class="cell-sub">Tầng 6: Cổ Thành Sculk</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Trần hang đen tối điểm sao sculk</td><td>Nhà cổ đổ nát bậc thang, đèn hồn lam</td><td><strong>Thợ Săn Mù Loà</strong></td></tr>
+<tr data-sector="II" data-topo="A"><td><span class="badge-floor">B28</span></td><td><strong>Hầm Xương Kẻ Xâm Nhập</strong><div class="cell-sub">Tầng 6: Cổ Thành Sculk</div></td><td><span class="tag-topo topo-A">Topo A</span></td><td>Vòm xương quái cổ đại đan kín</td><td>Khung xương hành lang, sương xanh đen</td><td><strong>Xương Thú Sculk</strong></td></tr>
+<tr data-sector="II" data-topo="B"><td><span class="badge-floor">B29</span></td><td><strong>Tháp Chuông Chìm Sâu</strong><div class="cell-sub">Tầng 6: Cổ Thành Sculk</div></td><td><span class="tag-topo topo-B">Topo B</span></td><td>Giàn giáo bao quanh tháp chuông gãy</td><td>Chuông đồng khổng lồ, xích đứt</td><td><strong>Người Gõ Chuông Hồn</strong></td></tr>
+<tr data-sector="II" data-topo="C"><td><span class="badge-floor">B30</span></td><td><strong>Quảng Trường Cổ Thành Sculk</strong><div class="cell-sub">Tầng 6: Cổ Thành Sculk</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm đại sảnh khung cổng cổ đại</td><td>Đài trung tâm 2 ấn, đèn hồn xanh</td><td><strong>Chúa Tể Mạch Âm</strong></td></tr>
+<tr data-sector="II" data-topo="E"><td><span class="badge-floor">B31</span></td><td><strong>Khe Nứt Đỏ Thẫm</strong><div class="cell-sub">Tầng 7: Huyết Mạch Rạn Nứt</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Trần đá nứt mạch ánh đỏ rực</td><td>Tinh thể Huyết Ngục, cầu đá vỡ</td><td><strong>Vệ Binh Huyết Thạch</strong></td></tr>
+<tr data-sector="II" data-topo="B"><td><span class="badge-floor">B32</span></td><td><strong>Lò Huyết Luyện Cổ Ngữ</strong><div class="cell-sub">Tầng 7: Huyết Mạch Rạn Nứt</div></td><td><span class="tag-topo topo-B">Topo B</span></td><td>Hệ thống xích sắt nung đỏ treo trần</td><td>Lồng sắt treo, đường ray vận chuyển</td><td><strong>Đao Phủ Huyết Luyện</strong></td></tr>
+<tr data-sector="II" data-topo="D"><td><span class="badge-floor">B33</span></td><td><strong>Đấu Trường Tù Binh Ngầm</strong><div class="cell-sub">Tầng 7: Huyết Mạch Rạn Nứt</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Khán đài hang đá bao kín phía trên</td><td>Hố đấu tầng bậc, giá giáo gỉ máu</td><td><strong>Đấu Sĩ Xiềng Xích</strong></td></tr>
+<tr data-sector="II" data-topo="C"><td><span class="badge-floor">B34</span></td><td><strong>Mộ Huyết Kỵ Sĩ</strong><div class="cell-sub">Tầng 7: Huyết Mạch Rạn Nứt</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm đá đen treo cờ chiến rách đỏ</td><td>Tượng kỵ sĩ 2 cánh, 2 ấn huyết thạch</td><td><strong>Huyết Kỵ Sĩ Trưởng</strong></td></tr>
+<tr data-sector="II" data-topo="E"><td><span class="badge-floor">B35</span></td><td><strong>Lõi Rạn Nứt Thời Không</strong><div class="cell-sub">Tầng 7: Huyết Mạch Rạn Nứt</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Vòm đá xoắn quanh vết nứt đỏ 28m</td><td>Đảo đá xoay quanh tâm rạn nứt</td><td><strong>Hộ Pháp Vết Nứt</strong></td></tr>
+<tr data-sector="II" data-topo="A"><td><span class="badge-floor">B36</span></td><td><strong>Rừng San Hô Hắc Ám</strong><div class="cell-sub">Tầng 8: Đáy Vực Hư Không</div></td><td><span class="tag-topo topo-A">Topo A</span></td><td>Cột hắc diện thạch mọc san hô tím</td><td>Lối đi san hô, đèn lồng hư không</td><td><strong>Bóng Ma Hắc San Hô</strong></td></tr>
+<tr data-sector="II" data-topo="E"><td><span class="badge-floor">B37</span></td><td><strong>Cầu Xích Không Trọng Lực</strong><div class="cell-sub">Tầng 8: Đáy Vực Hư Không</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Vòm hắc thạch treo chùm xích lớn</td><td>Cầu xích đen bắc qua đáy vực thẳm</td><td><strong>Cai Ngục Vực Thẳm</strong></td></tr>
+<tr data-sector="II" data-topo="C"><td><span class="badge-floor">B38</span></td><td><strong>Lăng Mộ 4 Thợ Săn Tiên Phong</strong><div class="cell-sub">Tầng 8: Đáy Vực Hư Không</div></td><td><span class="tag-topo topo-C">Topo C</span></td><td>Vòm đá cổ 4 gian khắc huy hiệu Class</td><td>4 tượng thợ săn cổ, 2 chốt phong ấn</td><td><strong>Bốn Hồn Ảnh Cổ</strong></td></tr>
+<tr data-sector="II" data-topo="D"><td><span class="badge-floor">B39</span></td><td><strong>Hành Lang Nhật Thực Đen</strong><div class="cell-sub">Tầng 8: Đáy Vực Hư Không</div></td><td><span class="tag-topo topo-D">Topo D</span></td><td>Trần vòng nhật thực ánh vàng-đen</td><td>Bậc đá dài dẫn sâu vào bóng tối</td><td><strong>Sứ Giả Nhật Thực</strong></td></tr>
+<tr data-sector="II" data-topo="E"><td><span class="badge-floor">B40</span></td><td><strong>Ngai Vàng Đáy Vực Sâu</strong><div class="cell-sub">Tầng 8: Đáy Vực Hư Không</div></td><td><span class="tag-topo topo-E">Topo E</span></td><td>Điện vòm hắc thạch vĩnh cửu 28m</td><td>Cầu đá cổ ngữ dẫn tới Ngai Vực Chủ</td><td><strong>Vực Chủ Nguyên Thủy (Boss Cuối)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="card" id="sec-4">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 04</span>
+          <h2>Hệ Thống 4 Class, 4 Dòng Vũ Khí Định Mệnh (40 Model) &amp; Ấn Chuyển Hệ</h2>
+        </div>
+        <span class="tag">Khóa cứng Ô 1 | Lore lật trang Shift+Click / F</span>
+      </div>
+      <div class="grid-4">
+        <div class="box" style="border-top:4px solid #B91C1C">
+          <h3>1. Chiến Binh (Vanguard)</h3>
+          <p><strong>Vũ khí:</strong> Đại Kiếm Địa Chấn (10 bậc, 8 ô ngọc).</p>
+          <p><strong>Đòn đánh:</strong> Chém quét vòng cung đa mục tiêu + tích Khiên Hấp Thụ mỗi 3 đòn.</p>
+          <p><strong>Nội tại:</strong> +20% Máu, +10% Kháng.</p>
+        </div>
+        <div class="box" style="border-top:4px solid #7E22CE">
+          <h3>2. Sát Thủ (Shadowblade)</h3>
+          <p><strong>Vũ khí:</strong> Song Đao Hắc Ảnh (10 bậc, 8 ô ngọc).</p>
+          <p><strong>Đòn đánh:</strong> Tốc đánh cao, chồng tầng Xuất Huyết (<code>BLEED_DPS</code>) &amp; bạo kích sau lưng.</p>
+          <p><strong>Nội tại:</strong> +15% Tốc Đánh, +12% Bạo Kích.</p>
+        </div>
+        <div class="box" style="border-top:4px solid #1D4ED8">
+          <h3>3. Pháp Sư (Arcanist)</h3>
+          <p><strong>Vũ khí:</strong> Trượng Tinh Linh (10 bậc, 8 ô ngọc).</p>
+          <p><strong>Đòn đánh:</strong> Bắn tia phép tầm 14m xuyên mục tiêu, kích hoạt mạnh VFX nguyên tố.</p>
+          <p><strong>Nội tại:</strong> +25% Sát Thương VFX, +15% Phạm Vi.</p>
+        </div>
+        <div class="box" style="border-top:4px solid #047857">
+          <h3>4. Xạ Thủ - Triệu Hồi (Warden)</h3>
+          <p><strong>Vũ khí:</strong> Cung Linh Thú (10 bậc, 8 ô ngọc).</p>
+          <p><strong>Đòn đánh:</strong> Bắn tên khắc Dấu Ấn Săn chỉ huy toàn bộ Linh Thú lao vào mục tiêu.</p>
+          <p><strong>Nội tại:</strong> +30% Sát Thương Linh Thú, +10% Tốc Chạy.</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Cơ chế Bảo Vệ &amp; Đổi Phái Không Mất Công Sức:</strong> Vũ Khí Định Mệnh khóa chặt Ô 1 (chặn vứt, chết rơi, bỏ rương, đặt lên Kệ Gỗ MC 1.21.11 <code>WOODEN_SHELVES</code> &amp; <code>Shelf.isPowered()</code>). Bảng SQLite <code>player_class_decks(uuid, class_id, cards_json, consumed_json)</code> lưu riêng bộ thẻ cho từng Class: khi dùng <strong>Ấn Chuyển Hệ</strong>, người chơi giữ nguyên Cấp Hầm, Ngọc đang khảm (tự lắp sang vũ khí mới cùng bậc), Linh Thú, Bùa và Thung Lũng.
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="card" id="sec-5">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 05</span>
+          <h2>Thiết Kế Mới Toàn Diện: 5 Kiểu Khung Thẻ Bài, Màu Phẩm Chất &amp; 320 Logo / Icon</h2>
+        </div>
+        <span class="tag">0% Ảnh AI Méo | Pixel-Art 32x32 Chuẩn Oklab</span>
+      </div>
+      <p class="sub">
+        Thay vì 1 khung thẻ duy nhất đổi màu, SoloDungeon sử dụng <strong>5 dáng khung vật lý khác biệt</strong> (4 Class + 1 Di Vật) kết hợp <strong>mã hóa 2 lớp</strong>: thân thẻ giữ bản sắc Class, còn viền sáng ngoài + viên đá đỉnh thẻ + dải đáy thẻ biểu thị 8 bậc Phẩm Chất.
+      </p>
+      <div class="blueprint-wrap">
+        
+<svg viewBox="0 0 960 540" width="100%" class="blueprint-svg" role="img" aria-label="Thiết kế 5 kiểu khung thẻ bài theo Class, 8 bậc đá phẩm chất và bố cục Dialog chọn 3 thẻ">
+  <rect x="0" y="0" width="960" height="540" rx="12" fill="#13161C"/>
+  <text x="24" y="28" fill="#FDE68A" font-size="13" font-weight="700">A. NĂM KIỂU DÁNG KHUNG THẺ BÀI ĐỘC LẬP (4 CLASS + 1 DI VẬT CHUNG - KHÁC NHAU VỀ HÌNH KHỐI &amp; CHẤT LIỆU)</text>
+
+  <!-- Frame 1: Vanguard Riveted Iron Shield -->
+  <g transform="translate(24,44)">
+    <polygon points="18,6 156,6 170,22 170,226 144,254 87,264 30,254 4,226 4,22" fill="#3B1214" stroke="#D97706" stroke-width="3"/>
+    <polygon points="24,14 150,14 162,26 162,220 140,244 87,253 34,244 12,220 12,26" fill="#210A0C" stroke="#EF4444" stroke-width="1.2"/>
+    <!-- Rivets -->
+    <circle cx="22" cy="24" r="3" fill="#F59E0B"/><circle cx="152" cy="24" r="3" fill="#F59E0B"/>
+    <circle cx="22" cy="220" r="3" fill="#F59E0B"/><circle cx="152" cy="220" r="3" fill="#F59E0B"/>
+    <!-- Top Rarity Gem -->
+    <polygon points="87,0 97,10 87,20 77,10" fill="#FACC15" stroke="#FEF08A" stroke-width="1.5"/>
+    <text x="87" y="42" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="700">CHIẾN BINH</text>
+    <text x="87" y="56" text-anchor="middle" fill="#FCA5A5" font-size="9.5">Khung Khiên Thép Đinh Tán</text>
+    <!-- Emblem Medallion -->
+    <polygon points="87,68 124,96 110,138 64,138 50,96" fill="#140708" stroke="#D97706" stroke-width="2"/>
+    <path d="M87,78 L87,128 M71,94 L103,94 M74,116 L100,116" stroke="#F59E0B" stroke-width="4" stroke-linecap="square"/>
+    <text x="87" y="160" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Địa Chấn Hỏa Ngục</text>
+    <text x="87" y="176" text-anchor="middle" fill="#F59E0B" font-size="10" font-weight="700">Cấp 1 -> Cấp 2</text>
+    <text x="87" y="196" text-anchor="middle" fill="#FF6B6B" font-size="10.5" font-weight="700">+22% Nổ Địa Chấn</text>
+    <text x="87" y="211" text-anchor="middle" fill="#E2E8F0" font-size="9.5">Quét lửa diện rộng</text>
+    <rect x="34" y="224" width="106" height="18" rx="4" fill="#451A03" stroke="#F59E0B"/>
+    <text x="87" y="237" text-anchor="middle" fill="#FDE68A" font-size="9.5" font-weight="700">Đổi thẻ này (500 Xu)</text>
+  </g>
+
+  <!-- Frame 2: Shadowblade Beveled Obsidian Dagger Slate -->
+  <g transform="translate(209,44)">
+    <polygon points="87,2 162,24 172,126 156,238 87,264 18,238 2,126 12,24" fill="#1B1026" stroke="#10B981" stroke-width="2.5"/>
+    <polygon points="87,12 154,32 162,126 148,230 87,253 26,230 12,126 20,32" fill="#0F0916" stroke="#A855F7" stroke-width="1.3"/>
+    <polygon points="87,0 97,10 87,20 77,10" fill="#C084FC" stroke="#F3E8FF" stroke-width="1.5"/>
+    <text x="87" y="42" text-anchor="middle" fill="#E9D5FF" font-size="11.5" font-weight="700">SÁT THỦ</text>
+    <text x="87" y="56" text-anchor="middle" fill="#6EE7B7" font-size="9.5">Phiến Hắc Diện Lưỡi Dao</text>
+    <polygon points="87,68 122,104 87,140 52,104" fill="#0B0612" stroke="#10B981" stroke-width="2"/>
+    <path d="M70,120 L104,86 M104,120 L70,86" stroke="#34D399" stroke-width="4" stroke-linecap="square"/>
+    <text x="87" y="160" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Huyết Độc Đoạt Mệnh</text>
+    <text x="87" y="176" text-anchor="middle" fill="#C084FC" font-size="10" font-weight="700">Dung Hợp - Cấp 1</text>
+    <text x="87" y="196" text-anchor="middle" fill="#34D399" font-size="10.5" font-weight="700">+220% Nổ Huyết Độc</text>
+    <text x="87" y="211" text-anchor="middle" fill="#E2E8F0" font-size="9.5">Kích hoạt ở 5 tầng</text>
+    <rect x="34" y="224" width="106" height="18" rx="4" fill="#2E1065" stroke="#C084FC"/>
+    <text x="87" y="237" text-anchor="middle" fill="#F3E8FF" font-size="9.5" font-weight="700">Đổi thẻ này (500 Xu)</text>
+  </g>
+
+  <!-- Frame 3: Arcanist Silver Crystal Grimoire -->
+  <g transform="translate(394,44)">
+    <rect x="8" y="8" width="158" height="252" rx="14" fill="#0E1D38" stroke="#38BDF8" stroke-width="2.5"/>
+    <rect x="16" y="16" width="142" height="236" rx="10" fill="#081021" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="6 3"/>
+    <!-- Floating corner crystals -->
+    <polygon points="8,8 18,2 14,18 2,14" fill="#7DD3FC"/><polygon points="166,8 156,2 160,18 172,14" fill="#7DD3FC"/>
+    <polygon points="8,258 18,264 14,248 2,252" fill="#7DD3FC"/><polygon points="166,258 156,264 160,248 172,252" fill="#7DD3FC"/>
+    <polygon points="87,0 97,10 87,20 77,10" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"/>
+    <text x="87" y="42" text-anchor="middle" fill="#BAE6FD" font-size="11.5" font-weight="700">PHÁP SƯ</text>
+    <text x="87" y="56" text-anchor="middle" fill="#7DD3FC" font-size="9.5">Cổ Thư Bạc &amp; Tinh Thể</text>
+    <circle cx="87" cy="104" r="34" fill="#060C1A" stroke="#38BDF8" stroke-width="2"/>
+    <circle cx="87" cy="104" r="22" fill="none" stroke="#818CF8" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <polygon points="87,82 95,104 87,126 79,104" fill="#38BDF8"/>
+    <text x="87" y="160" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Bão Lôi Băng Giá</text>
+    <text x="87" y="176" text-anchor="middle" fill="#38BDF8" font-size="10" font-weight="700">Cấp 2 -> Cấp 3</text>
+    <text x="87" y="196" text-anchor="middle" fill="#38BDF8" font-size="10.5" font-weight="700">+30% Sét Băng 6m</text>
+    <text x="87" y="211" text-anchor="middle" fill="#E2E8F0" font-size="9.5">Làm chậm &amp; giật lan</text>
+    <rect x="34" y="224" width="106" height="18" rx="4" fill="#0C4A6E" stroke="#38BDF8"/>
+    <text x="87" y="237" text-anchor="middle" fill="#E0F2FE" font-size="9.5" font-weight="700">Đổi thẻ này (500 Xu)</text>
+  </g>
+
+  <!-- Frame 4: Warden Living Heartwood & Antler Totem -->
+  <g transform="translate(579,44)">
+    <path d="M22,12 Q87,-2 152,12 L166,36 L160,236 Q87,268 14,236 L8,36 Z" fill="#0F291E" stroke="#34D399" stroke-width="2.5"/>
+    <path d="M28,20 Q87,8 146,20 L156,40 L152,228 Q87,256 22,228 L18,40 Z" fill="#071710" stroke="#F59E0B" stroke-width="1.2"/>
+    <polygon points="87,0 97,10 87,20 77,10" fill="#4ADE80" stroke="#DCFCE7" stroke-width="1.5"/>
+    <text x="87" y="42" text-anchor="middle" fill="#A7F3D0" font-size="11.5" font-weight="700">XẠ THỦ - TRIỆU HỒI</text>
+    <text x="87" y="56" text-anchor="middle" fill="#FDE68A" font-size="9.5">Bài Vị Gỗ Cổ Thụ &amp; Sừng</text>
+    <circle cx="87" cy="104" r="33" fill="#06120C" stroke="#34D399" stroke-width="2"/>
+    <path d="M70,118 Q87,74 104,118 M87,78 L87,128" fill="none" stroke="#FBBF24" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="87" y="160" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Tiễn Vũ Hồn Thú</text>
+    <text x="87" y="176" text-anchor="middle" fill="#4ADE80" font-size="10" font-weight="700">Cấp 1 -> Cấp 2</text>
+    <text x="87" y="196" text-anchor="middle" fill="#FBBF24" font-size="10.5" font-weight="700">+28% Công Linh Thú</text>
+    <text x="87" y="211" text-anchor="middle" fill="#E2E8F0" font-size="9.5">Gọi 5 tên khắc dấu ấn</text>
+    <rect x="34" y="224" width="106" height="18" rx="4" fill="#064E3B" stroke="#34D399"/>
+    <text x="87" y="237" text-anchor="middle" fill="#D1FAE5" font-size="9.5" font-weight="700">Đổi thẻ này (500 Xu)</text>
+  </g>
+
+  <!-- Frame 5: Universal Relic Chiselled Basalt Stele -->
+  <g transform="translate(764,44)">
+    <polygon points="24,8 150,8 164,26 164,244 150,260 24,260 10,244 10,26" fill="#23252B" stroke="#C8AD7F" stroke-width="2.5"/>
+    <polygon points="30,16 144,16 156,30 156,238 144,252 30,252 18,238 18,30" fill="#141519" stroke="#64748B" stroke-width="1.2"/>
+    <polygon points="87,0 97,10 87,20 77,10" fill="#FB7185" stroke="#FFE4E6" stroke-width="1.5"/>
+    <text x="87" y="42" text-anchor="middle" fill="#E2D2B5" font-size="11.5" font-weight="700">DI VẬT CHUNG</text>
+    <text x="87" y="56" text-anchor="middle" fill="#94A3B8" font-size="9.5">Bia Đá Phiến Viền Đồng</text>
+    <rect x="55" y="72" width="64" height="64" rx="6" fill="#0D0E12" stroke="#C8AD7F" stroke-width="2"/>
+    <polygon points="87,80 105,104 87,128 69,104" fill="#C8AD7F"/>
+    <text x="87" y="160" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">Huyết Mạch Thợ Săn</text>
+    <text x="87" y="176" text-anchor="middle" fill="#C8AD7F" font-size="10" font-weight="700">Cấp 3 -> Cấp 4</text>
+    <text x="87" y="196" text-anchor="middle" fill="#FF6B6B" font-size="10.5" font-weight="700">+1,2% Hút Máu</text>
+    <text x="87" y="211" text-anchor="middle" fill="#E2E8F0" font-size="9.5">Dùng chung cho 4 Class</text>
+    <rect x="34" y="224" width="106" height="18" rx="4" fill="#27272A" stroke="#C8AD7F"/>
+    <text x="87" y="237" text-anchor="middle" fill="#F5F5F4" font-size="9.5" font-weight="700">Đổi thẻ này (500 Xu)</text>
+  </g>
+
+  <!-- Section B: 8-Tier Rarity Rim & Keystone Swatch Strip -->
+  <text x="24" y="340" fill="#FDE68A" font-size="13" font-weight="700">B. MÃ HÓA 8 BẬC PHẨM CHẤT (VIỀN SÁNG NGOÀI + ĐÁ ĐỈNH THẺ - KHÔNG ĐÈ MẤT MÀU CLASS)</text>
+  <g transform="translate(24,354)" font-size="10.5" font-weight="700">
+    <rect x="0" y="0" width="108" height="58" rx="6" fill="#1E232B" stroke="#64748B" stroke-width="2"/>
+    <polygon points="54,8 61,15 54,22 47,15" fill="#64748B"/><text x="54" y="38" text-anchor="middle" fill="#CBD5E1">1. Phế Phẩm</text><text x="54" y="51" text-anchor="middle" fill="#94A3B8" font-size="9">#64748B</text>
+
+    <rect x="115" y="0" width="108" height="58" rx="6" fill="#1E232B" stroke="#CBD5E1" stroke-width="2"/>
+    <polygon points="169,8 176,15 169,22 162,15" fill="#CBD5E1"/><text x="169" y="38" text-anchor="middle" fill="#FFFFFF">2. Thường</text><text x="169" y="51" text-anchor="middle" fill="#CBD5E1" font-size="9">#CBD5E1</text>
+
+    <rect x="230" y="0" width="108" height="58" rx="6" fill="#1E232B" stroke="#4ADE80" stroke-width="2"/>
+    <polygon points="284,8 291,15 284,22 277,15" fill="#4ADE80"/><text x="284" y="38" text-anchor="middle" fill="#86EFAC">3. Khá</text><text x="284" y="51" text-anchor="middle" fill="#4ADE80" font-size="9">#4ADE80</text>
+
+    <rect x="345" y="0" width="108" height="58" rx="6" fill="#1E232B" stroke="#38BDF8" stroke-width="2"/>
+    <polygon points="399,8 406,15 399,22 392,15" fill="#38BDF8"/><text x="399" y="38" text-anchor="middle" fill="#BAE6FD">4. Hiếm</text><text x="399" y="51" text-anchor="middle" fill="#38BDF8" font-size="9">#38BDF8</text>
+
+    <rect x="460" y="0" width="108" height="58" rx="6" fill="#1E232B" stroke="#C084FC" stroke-width="2.5"/>
+    <polygon points="514,8 521,15 514,22 507,15" fill="#C084FC"/><text x="514" y="38" text-anchor="middle" fill="#E9D5FF">5. Sử Thi</text><text x="514" y="51" text-anchor="middle" fill="#C084FC" font-size="9">#C084FC</text>
+
+    <rect x="575" y="0" width="108" height="58" rx="6" fill="#1E232B" stroke="#FACC15" stroke-width="2.5"/>
+    <polygon points="629,8 636,15 629,22 622,15" fill="#FACC15"/><text x="629" y="38" text-anchor="middle" fill="#FEF08A">6. Huyền Thoại</text><text x="629" y="51" text-anchor="middle" fill="#FACC15" font-size="9">#FACC15</text>
+
+    <rect x="690" y="0" width="108" height="58" rx="6" fill="#2A1D2B" stroke="#F472B6" stroke-width="2.5"/>
+    <polygon points="744,8 751,15 744,22 737,15" fill="#FDE047" stroke="#F472B6" stroke-width="1.5"/><text x="744" y="38" text-anchor="middle" fill="#FBCFE8">7. Dung Hợp</text><text x="744" y="51" text-anchor="middle" fill="#FDE047" font-size="9">Viền Đôi Kép</text>
+
+    <rect x="805" y="0" width="108" height="58" rx="6" fill="#33141B" stroke="#FB7185" stroke-width="3"/>
+    <polygon points="859,8 866,15 859,22 852,15" fill="#FB7185" stroke="#FFE4E6" stroke-width="1.5"/><text x="859" y="38" text-anchor="middle" fill="#FECDD3">8. Thăng Hoa</text><text x="859" y="51" text-anchor="middle" fill="#FB7185" font-size="9">B21+ (#FB7185)</text>
+  </g>
+
+  <!-- Section C: Typography & Spacing Rules Callout -->
+  <rect x="24" y="432" width="912" height="90" rx="8" fill="#1B202A" stroke="#334155" stroke-width="1.2"/>
+  <text x="42" y="456" fill="#FDE68A" font-size="12" font-weight="700">QUY CHUẨN HIỂN THỊ TRÊN NATIVE DIALOG 1.21.11 (CHỐNG ĐÈ CHỮ &amp; RÕ NGAY KHI NHÌN)</text>
+  <text x="42" y="478" fill="#E2E8F0" font-size="11">1. Ẩn hoàn toàn túi đồ phía dưới màn hình; 3 lá thẻ đặt thưa ngang với đệm 28px giữa các tấm, tên tối đa 18 ký tự không xuống dòng chồng lấn.</text>
+  <text x="42" y="497" fill="#E2E8F0" font-size="11">2. Chỉ số luôn tô màu nổi bật ở đầu (VD: +1,2% Hút Máu màu đỏ san hô; +22% Sét màu lam sáng), giải thích màu trắng sạch phía sau.</text>
+  <text x="42" y="515" fill="#E2E8F0" font-size="11">3. Mỗi thẻ có 1 nút Đổi Thẻ Riêng (Per-Card Reroll) ngay bên dưới, giúp người chơi giữ 2 lá ngon và chỉ đổi 1 lá không hợp.</text>
+</svg>
+
+        <div class="blueprint-cap">Hình 3: Thiết kế 5 dáng khung thẻ bài theo Class, dải 8 bậc đá Phẩm Chất và bố cục Native Dialog có nút Đổi Riêng Từng Thẻ.</div>
+      </div>
+
+      <h3>Bảng Mẫu 4 Huy Hiệu Class &amp; 16 Nhóm Icon Thẻ Bài Pixel-Art Sắc Nét</h3>
+      <p class="sub">
+        Toàn bộ 320 icon thẻ bài và sprite mảnh rương được dựng bằng thư viện hình học pixel <code>32x32</code> cân chỉnh bảng màu Oklab Jappa + viền khóa tối <code>1px</code> qua <code>omni-factory pixelpack</code> (tuyệt đối không lấy ảnh AI 1024px thu nhỏ gây nhòe, méo cạnh). Người mới chưa cần đọc chữ vẫn nhận ra ngay hiệu ứng của lá thẻ:
+      </p>
+      <div class="icon-grid"><div class="icon-tile crest"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#FDE047"/><rect x="4" y="0" width="1" height="1" fill="#FDE047"/><rect x="1" y="1" width="1" height="1" fill="#D97706"/><rect x="2" y="1" width="1" height="1" fill="#D97706"/><rect x="3" y="1" width="1" height="1" fill="#FDE047"/><rect x="4" y="1" width="1" height="1" fill="#FDE047"/><rect x="5" y="1" width="1" height="1" fill="#D97706"/><rect x="6" y="1" width="1" height="1" fill="#D97706"/><rect x="0" y="2" width="1" height="1" fill="#D97706"/><rect x="1" y="2" width="1" height="1" fill="#D97706"/><rect x="2" y="2" width="1" height="1" fill="#B91C1C"/><rect x="3" y="2" width="1" height="1" fill="#FDE047"/><rect x="4" y="2" width="1" height="1" fill="#FDE047"/><rect x="5" y="2" width="1" height="1" fill="#B91C1C"/><rect x="6" y="2" width="1" height="1" fill="#D97706"/><rect x="7" y="2" width="1" height="1" fill="#D97706"/><rect x="0" y="3" width="1" height="1" fill="#D97706"/><rect x="1" y="3" width="1" height="1" fill="#D97706"/><rect x="2" y="3" width="1" height="1" fill="#B91C1C"/><rect x="3" y="3" width="1" height="1" fill="#FDE047"/><rect x="4" y="3" width="1" height="1" fill="#FDE047"/><rect x="5" y="3" width="1" height="1" fill="#B91C1C"/><rect x="6" y="3" width="1" height="1" fill="#D97706"/><rect x="7" y="3" width="1" height="1" fill="#D97706"/><rect x="0" y="4" width="1" height="1" fill="#D97706"/><rect x="1" y="4" width="1" height="1" fill="#D97706"/><rect x="2" y="4" width="1" height="1" fill="#B91C1C"/><rect x="3" y="4" width="1" height="1" fill="#B91C1C"/><rect x="4" y="4" width="1" height="1" fill="#B91C1C"/><rect x="5" y="4" width="1" height="1" fill="#B91C1C"/><rect x="6" y="4" width="1" height="1" fill="#D97706"/><rect x="7" y="4" width="1" height="1" fill="#D97706"/><rect x="1" y="5" width="1" height="1" fill="#D97706"/><rect x="2" y="5" width="1" height="1" fill="#D97706"/><rect x="3" y="5" width="1" height="1" fill="#B91C1C"/><rect x="4" y="5" width="1" height="1" fill="#B91C1C"/><rect x="5" y="5" width="1" height="1" fill="#D97706"/><rect x="6" y="5" width="1" height="1" fill="#D97706"/><rect x="2" y="6" width="1" height="1" fill="#D97706"/><rect x="3" y="6" width="1" height="1" fill="#FDE047"/><rect x="4" y="6" width="1" height="1" fill="#FDE047"/><rect x="5" y="6" width="1" height="1" fill="#D97706"/><rect x="3" y="7" width="1" height="1" fill="#D97706"/><rect x="4" y="7" width="1" height="1" fill="#D97706"/></svg></div><div class="ic-title">Crest: Chiến Binh</div><div class="ic-sub">Khiên &amp; Đại Kiếm</div></div><div class="icon-tile crest"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#10B981"/><rect x="7" y="0" width="1" height="1" fill="#10B981"/><rect x="1" y="1" width="1" height="1" fill="#C084FC"/><rect x="2" y="1" width="1" height="1" fill="#10B981"/><rect x="5" y="1" width="1" height="1" fill="#10B981"/><rect x="6" y="1" width="1" height="1" fill="#C084FC"/><rect x="2" y="2" width="1" height="1" fill="#C084FC"/><rect x="3" y="2" width="1" height="1" fill="#10B981"/><rect x="4" y="2" width="1" height="1" fill="#10B981"/><rect x="5" y="2" width="1" height="1" fill="#C084FC"/><rect x="3" y="3" width="1" height="1" fill="#C084FC"/><rect x="4" y="3" width="1" height="1" fill="#C084FC"/><rect x="2" y="4" width="1" height="1" fill="#F43F5E"/><rect x="3" y="4" width="1" height="1" fill="#C084FC"/><rect x="4" y="4" width="1" height="1" fill="#C084FC"/><rect x="1" y="5" width="1" height="1" fill="#F43F5E"/><rect x="3" y="5" width="1" height="1" fill="#C084FC"/><rect x="4" y="5" width="1" height="1" fill="#C084FC"/><rect x="6" y="5" width="1" height="1" fill="#F43F5E"/><rect x="0" y="6" width="1" height="1" fill="#F43F5E"/><rect x="7" y="6" width="1" height="1" fill="#F43F5E"/></svg></div><div class="ic-title">Crest: Sát Thủ</div><div class="ic-sub">Song Đao Huyết Độc</div></div><div class="icon-tile crest"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#38BDF8"/><rect x="4" y="0" width="1" height="1" fill="#38BDF8"/><rect x="2" y="1" width="1" height="1" fill="#38BDF8"/><rect x="5" y="1" width="1" height="1" fill="#38BDF8"/><rect x="1" y="2" width="1" height="1" fill="#38BDF8"/><rect x="2" y="2" width="1" height="1" fill="#1D4ED8"/><rect x="3" y="2" width="1" height="1" fill="#1D4ED8"/><rect x="4" y="2" width="1" height="1" fill="#1D4ED8"/><rect x="5" y="2" width="1" height="1" fill="#1D4ED8"/><rect x="6" y="2" width="1" height="1" fill="#1D4ED8"/><rect x="7" y="2" width="1" height="1" fill="#38BDF8"/><rect x="0" y="3" width="1" height="1" fill="#38BDF8"/><rect x="1" y="3" width="1" height="1" fill="#1D4ED8"/><rect x="2" y="3" width="1" height="1" fill="#F8FAFC"/><rect x="3" y="3" width="1" height="1" fill="#38BDF8"/><rect x="4" y="3" width="1" height="1" fill="#38BDF8"/><rect x="5" y="3" width="1" height="1" fill="#F8FAFC"/><rect x="6" y="3" width="1" height="1" fill="#1D4ED8"/><rect x="7" y="3" width="1" height="1" fill="#38BDF8"/><rect x="0" y="4" width="1" height="1" fill="#38BDF8"/><rect x="1" y="4" width="1" height="1" fill="#1D4ED8"/><rect x="2" y="4" width="1" height="1" fill="#F8FAFC"/><rect x="3" y="4" width="1" height="1" fill="#38BDF8"/><rect x="4" y="4" width="1" height="1" fill="#38BDF8"/><rect x="5" y="4" width="1" height="1" fill="#F8FAFC"/><rect x="6" y="4" width="1" height="1" fill="#1D4ED8"/><rect x="7" y="4" width="1" height="1" fill="#38BDF8"/><rect x="1" y="5" width="1" height="1" fill="#38BDF8"/><rect x="2" y="5" width="1" height="1" fill="#1D4ED8"/><rect x="3" y="5" width="1" height="1" fill="#1D4ED8"/><rect x="4" y="5" width="1" height="1" fill="#1D4ED8"/><rect x="5" y="5" width="1" height="1" fill="#1D4ED8"/><rect x="6" y="5" width="1" height="1" fill="#1D4ED8"/><rect x="7" y="5" width="1" height="1" fill="#38BDF8"/><rect x="2" y="6" width="1" height="1" fill="#38BDF8"/><rect x="5" y="6" width="1" height="1" fill="#38BDF8"/><rect x="3" y="7" width="1" height="1" fill="#38BDF8"/><rect x="4" y="7" width="1" height="1" fill="#38BDF8"/></svg></div><div class="ic-title">Crest: Pháp Sư</div><div class="ic-sub">Con Mắt Tinh Tú</div></div><div class="icon-tile crest"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#10B981"/><rect x="5" y="0" width="1" height="1" fill="#10B981"/><rect x="1" y="1" width="1" height="1" fill="#10B981"/><rect x="2" y="1" width="1" height="1" fill="#10B981"/><rect x="3" y="1" width="1" height="1" fill="#10B981"/><rect x="4" y="1" width="1" height="1" fill="#10B981"/><rect x="5" y="1" width="1" height="1" fill="#10B981"/><rect x="6" y="1" width="1" height="1" fill="#10B981"/><rect x="0" y="2" width="1" height="1" fill="#10B981"/><rect x="1" y="2" width="1" height="1" fill="#10B981"/><rect x="2" y="2" width="1" height="1" fill="#FACC15"/><rect x="3" y="2" width="1" height="1" fill="#10B981"/><rect x="4" y="2" width="1" height="1" fill="#10B981"/><rect x="5" y="2" width="1" height="1" fill="#FACC15"/><rect x="6" y="2" width="1" height="1" fill="#10B981"/><rect x="7" y="2" width="1" height="1" fill="#10B981"/><rect x="0" y="3" width="1" height="1" fill="#10B981"/><rect x="1" y="3" width="1" height="1" fill="#10B981"/><rect x="2" y="3" width="1" height="1" fill="#10B981"/><rect x="3" y="3" width="1" height="1" fill="#10B981"/><rect x="4" y="3" width="1" height="1" fill="#10B981"/><rect x="5" y="3" width="1" height="1" fill="#10B981"/><rect x="6" y="3" width="1" height="1" fill="#10B981"/><rect x="7" y="3" width="1" height="1" fill="#10B981"/><rect x="1" y="4" width="1" height="1" fill="#10B981"/><rect x="2" y="4" width="1" height="1" fill="#E2E8F0"/><rect x="3" y="4" width="1" height="1" fill="#E2E8F0"/><rect x="4" y="4" width="1" height="1" fill="#E2E8F0"/><rect x="5" y="4" width="1" height="1" fill="#E2E8F0"/><rect x="6" y="4" width="1" height="1" fill="#10B981"/><rect x="2" y="5" width="1" height="1" fill="#FACC15"/><rect x="3" y="5" width="1" height="1" fill="#FACC15"/><rect x="4" y="5" width="1" height="1" fill="#FACC15"/><rect x="5" y="5" width="1" height="1" fill="#FACC15"/><rect x="1" y="6" width="1" height="1" fill="#FACC15"/><rect x="6" y="6" width="1" height="1" fill="#FACC15"/></svg></div><div class="ic-title">Crest: Xạ Thủ</div><div class="ic-sub">Cung &amp; Sói Ngọc</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="1" height="1" fill="#F97316"/><rect x="7" y="0" width="1" height="1" fill="#F97316"/><rect x="4" y="1" width="1" height="1" fill="#F97316"/><rect x="5" y="1" width="1" height="1" fill="#F97316"/><rect x="6" y="1" width="1" height="1" fill="#FEF08A"/><rect x="7" y="1" width="1" height="1" fill="#FEF08A"/><rect x="3" y="2" width="1" height="1" fill="#F97316"/><rect x="4" y="2" width="1" height="1" fill="#FEF08A"/><rect x="5" y="2" width="1" height="1" fill="#FEF08A"/><rect x="2" y="3" width="1" height="1" fill="#F97316"/><rect x="3" y="3" width="1" height="1" fill="#FEF08A"/><rect x="4" y="3" width="1" height="1" fill="#FEF08A"/><rect x="1" y="4" width="1" height="1" fill="#F97316"/><rect x="2" y="4" width="1" height="1" fill="#FEF08A"/><rect x="3" y="4" width="1" height="1" fill="#DC2626"/><rect x="0" y="5" width="1" height="1" fill="#F97316"/><rect x="1" y="5" width="1" height="1" fill="#FEF08A"/><rect x="2" y="5" width="1" height="1" fill="#DC2626"/><rect x="0" y="6" width="1" height="1" fill="#DC2626"/><rect x="1" y="6" width="1" height="1" fill="#DC2626"/></svg></div><div class="ic-title">01. Chém Quét</div><div class="ic-sub">Cleave AoE</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="7" y="0" width="1" height="1" fill="#F8FAFC"/><rect x="5" y="1" width="1" height="1" fill="#F8FAFC"/><rect x="6" y="1" width="1" height="1" fill="#F8FAFC"/><rect x="7" y="1" width="1" height="1" fill="#94A3B8"/><rect x="4" y="2" width="1" height="1" fill="#F8FAFC"/><rect x="5" y="2" width="1" height="1" fill="#F8FAFC"/><rect x="6" y="2" width="1" height="1" fill="#94A3B8"/><rect x="3" y="3" width="1" height="1" fill="#F8FAFC"/><rect x="4" y="3" width="1" height="1" fill="#F8FAFC"/><rect x="5" y="3" width="1" height="1" fill="#94A3B8"/><rect x="2" y="4" width="1" height="1" fill="#F59E0B"/><rect x="3" y="4" width="1" height="1" fill="#F59E0B"/><rect x="4" y="4" width="1" height="1" fill="#94A3B8"/><rect x="1" y="5" width="1" height="1" fill="#F59E0B"/><rect x="2" y="5" width="1" height="1" fill="#F59E0B"/><rect x="0" y="6" width="1" height="1" fill="#F59E0B"/><rect x="1" y="6" width="1" height="1" fill="#F59E0B"/></svg></div><div class="ic-title">02. Đâm Xuyên</div><div class="ic-sub">Armor Pen</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#EF4444"/><rect x="4" y="0" width="1" height="1" fill="#EF4444"/><rect x="3" y="1" width="1" height="1" fill="#EF4444"/><rect x="4" y="1" width="1" height="1" fill="#EF4444"/><rect x="2" y="2" width="1" height="1" fill="#EF4444"/><rect x="3" y="2" width="1" height="1" fill="#EF4444"/><rect x="4" y="2" width="1" height="1" fill="#EF4444"/><rect x="5" y="2" width="1" height="1" fill="#EF4444"/><rect x="1" y="3" width="1" height="1" fill="#EF4444"/><rect x="2" y="3" width="1" height="1" fill="#EF4444"/><rect x="3" y="3" width="1" height="1" fill="#FCA5A5"/><rect x="4" y="3" width="1" height="1" fill="#FCA5A5"/><rect x="5" y="3" width="1" height="1" fill="#EF4444"/><rect x="6" y="3" width="1" height="1" fill="#EF4444"/><rect x="1" y="4" width="1" height="1" fill="#EF4444"/><rect x="2" y="4" width="1" height="1" fill="#EF4444"/><rect x="3" y="4" width="1" height="1" fill="#FCA5A5"/><rect x="4" y="4" width="1" height="1" fill="#EF4444"/><rect x="5" y="4" width="1" height="1" fill="#EF4444"/><rect x="6" y="4" width="1" height="1" fill="#EF4444"/><rect x="1" y="5" width="1" height="1" fill="#EF4444"/><rect x="2" y="5" width="1" height="1" fill="#EF4444"/><rect x="3" y="5" width="1" height="1" fill="#EF4444"/><rect x="4" y="5" width="1" height="1" fill="#EF4444"/><rect x="5" y="5" width="1" height="1" fill="#EF4444"/><rect x="6" y="5" width="1" height="1" fill="#EF4444"/><rect x="2" y="6" width="1" height="1" fill="#EF4444"/><rect x="3" y="6" width="1" height="1" fill="#EF4444"/><rect x="4" y="6" width="1" height="1" fill="#EF4444"/><rect x="5" y="6" width="1" height="1" fill="#EF4444"/><rect x="3" y="7" width="1" height="1" fill="#991B1B"/><rect x="4" y="7" width="1" height="1" fill="#991B1B"/></svg></div><div class="ic-title">03. Xuất Huyết</div><div class="ic-sub">Bleed DoT</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#22C55E"/><rect x="3" y="0" width="1" height="1" fill="#22C55E"/><rect x="4" y="0" width="1" height="1" fill="#22C55E"/><rect x="5" y="0" width="1" height="1" fill="#22C55E"/><rect x="1" y="1" width="1" height="1" fill="#22C55E"/><rect x="2" y="1" width="1" height="1" fill="#22C55E"/><rect x="3" y="1" width="1" height="1" fill="#22C55E"/><rect x="4" y="1" width="1" height="1" fill="#22C55E"/><rect x="5" y="1" width="1" height="1" fill="#22C55E"/><rect x="6" y="1" width="1" height="1" fill="#22C55E"/><rect x="1" y="2" width="1" height="1" fill="#22C55E"/><rect x="2" y="2" width="1" height="1" fill="#052E16"/><rect x="3" y="2" width="1" height="1" fill="#22C55E"/><rect x="4" y="2" width="1" height="1" fill="#22C55E"/><rect x="5" y="2" width="1" height="1" fill="#052E16"/><rect x="6" y="2" width="1" height="1" fill="#22C55E"/><rect x="1" y="3" width="1" height="1" fill="#22C55E"/><rect x="2" y="3" width="1" height="1" fill="#22C55E"/><rect x="3" y="3" width="1" height="1" fill="#22C55E"/><rect x="4" y="3" width="1" height="1" fill="#22C55E"/><rect x="5" y="3" width="1" height="1" fill="#22C55E"/><rect x="6" y="3" width="1" height="1" fill="#22C55E"/><rect x="2" y="4" width="1" height="1" fill="#22C55E"/><rect x="3" y="4" width="1" height="1" fill="#22C55E"/><rect x="4" y="4" width="1" height="1" fill="#22C55E"/><rect x="5" y="4" width="1" height="1" fill="#22C55E"/><rect x="2" y="5" width="1" height="1" fill="#22C55E"/><rect x="3" y="5" width="1" height="1" fill="#052E16"/><rect x="4" y="5" width="1" height="1" fill="#22C55E"/><rect x="5" y="5" width="1" height="1" fill="#052E16"/></svg></div><div class="ic-title">04. Độc Bào Tử</div><div class="ic-sub">Venom Skull</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1" fill="#38BDF8"/><rect x="5" y="0" width="1" height="1" fill="#38BDF8"/><rect x="3" y="1" width="1" height="1" fill="#38BDF8"/><rect x="4" y="1" width="1" height="1" fill="#38BDF8"/><rect x="2" y="2" width="1" height="1" fill="#38BDF8"/><rect x="3" y="2" width="1" height="1" fill="#38BDF8"/><rect x="4" y="2" width="1" height="1" fill="#38BDF8"/><rect x="5" y="2" width="1" height="1" fill="#38BDF8"/><rect x="1" y="3" width="1" height="1" fill="#38BDF8"/><rect x="2" y="3" width="1" height="1" fill="#38BDF8"/><rect x="3" y="3" width="1" height="1" fill="#38BDF8"/><rect x="4" y="3" width="1" height="1" fill="#38BDF8"/><rect x="5" y="3" width="1" height="1" fill="#38BDF8"/><rect x="4" y="4" width="1" height="1" fill="#38BDF8"/><rect x="5" y="4" width="1" height="1" fill="#38BDF8"/><rect x="3" y="5" width="1" height="1" fill="#38BDF8"/><rect x="4" y="5" width="1" height="1" fill="#38BDF8"/><rect x="2" y="6" width="1" height="1" fill="#38BDF8"/><rect x="3" y="6" width="1" height="1" fill="#38BDF8"/><rect x="1" y="7" width="1" height="1" fill="#38BDF8"/></svg></div><div class="ic-title">05. Sét Chuỗi</div><div class="ic-sub">Chain Lightning</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#0284C7"/><rect x="4" y="0" width="1" height="1" fill="#0284C7"/><rect x="2" y="1" width="1" height="1" fill="#0284C7"/><rect x="3" y="1" width="1" height="1" fill="#E0F2FE"/><rect x="4" y="1" width="1" height="1" fill="#E0F2FE"/><rect x="5" y="1" width="1" height="1" fill="#0284C7"/><rect x="1" y="2" width="1" height="1" fill="#0284C7"/><rect x="2" y="2" width="1" height="1" fill="#E0F2FE"/><rect x="3" y="2" width="1" height="1" fill="#E0F2FE"/><rect x="4" y="2" width="1" height="1" fill="#E0F2FE"/><rect x="5" y="2" width="1" height="1" fill="#E0F2FE"/><rect x="6" y="2" width="1" height="1" fill="#0284C7"/><rect x="0" y="3" width="1" height="1" fill="#0284C7"/><rect x="1" y="3" width="1" height="1" fill="#E0F2FE"/><rect x="2" y="3" width="1" height="1" fill="#E0F2FE"/><rect x="3" y="3" width="1" height="1" fill="#0284C7"/><rect x="4" y="3" width="1" height="1" fill="#0284C7"/><rect x="5" y="3" width="1" height="1" fill="#E0F2FE"/><rect x="6" y="3" width="1" height="1" fill="#E0F2FE"/><rect x="7" y="3" width="1" height="1" fill="#0284C7"/><rect x="1" y="4" width="1" height="1" fill="#0284C7"/><rect x="2" y="4" width="1" height="1" fill="#E0F2FE"/><rect x="3" y="4" width="1" height="1" fill="#E0F2FE"/><rect x="4" y="4" width="1" height="1" fill="#E0F2FE"/><rect x="5" y="4" width="1" height="1" fill="#E0F2FE"/><rect x="6" y="4" width="1" height="1" fill="#0284C7"/><rect x="2" y="5" width="1" height="1" fill="#0284C7"/><rect x="3" y="5" width="1" height="1" fill="#E0F2FE"/><rect x="4" y="5" width="1" height="1" fill="#E0F2FE"/><rect x="5" y="5" width="1" height="1" fill="#0284C7"/><rect x="3" y="6" width="1" height="1" fill="#0284C7"/><rect x="4" y="6" width="1" height="1" fill="#0284C7"/></svg></div><div class="ic-title">06. Băng Nhọn</div><div class="ic-sub">Frost Shatter</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#A855F7"/><rect x="3" y="0" width="1" height="1" fill="#A855F7"/><rect x="4" y="0" width="1" height="1" fill="#A855F7"/><rect x="5" y="0" width="1" height="1" fill="#A855F7"/><rect x="1" y="1" width="1" height="1" fill="#A855F7"/><rect x="2" y="1" width="1" height="1" fill="#A855F7"/><rect x="5" y="1" width="1" height="1" fill="#A855F7"/><rect x="6" y="1" width="1" height="1" fill="#A855F7"/><rect x="0" y="2" width="1" height="1" fill="#A855F7"/><rect x="1" y="2" width="1" height="1" fill="#A855F7"/><rect x="3" y="2" width="1" height="1" fill="#581C87"/><rect x="4" y="2" width="1" height="1" fill="#581C87"/><rect x="6" y="2" width="1" height="1" fill="#A855F7"/><rect x="7" y="2" width="1" height="1" fill="#A855F7"/><rect x="0" y="3" width="1" height="1" fill="#A855F7"/><rect x="2" y="3" width="1" height="1" fill="#581C87"/><rect x="3" y="3" width="1" height="1" fill="#09090B"/><rect x="4" y="3" width="1" height="1" fill="#09090B"/><rect x="5" y="3" width="1" height="1" fill="#581C87"/><rect x="7" y="3" width="1" height="1" fill="#A855F7"/><rect x="0" y="4" width="1" height="1" fill="#A855F7"/><rect x="2" y="4" width="1" height="1" fill="#581C87"/><rect x="3" y="4" width="1" height="1" fill="#09090B"/><rect x="4" y="4" width="1" height="1" fill="#09090B"/><rect x="5" y="4" width="1" height="1" fill="#581C87"/><rect x="7" y="4" width="1" height="1" fill="#A855F7"/><rect x="0" y="5" width="1" height="1" fill="#A855F7"/><rect x="1" y="5" width="1" height="1" fill="#A855F7"/><rect x="3" y="5" width="1" height="1" fill="#581C87"/><rect x="4" y="5" width="1" height="1" fill="#581C87"/><rect x="6" y="5" width="1" height="1" fill="#A855F7"/><rect x="7" y="5" width="1" height="1" fill="#A855F7"/><rect x="1" y="6" width="1" height="1" fill="#A855F7"/><rect x="2" y="6" width="1" height="1" fill="#A855F7"/><rect x="5" y="6" width="1" height="1" fill="#A855F7"/><rect x="6" y="6" width="1" height="1" fill="#A855F7"/><rect x="2" y="7" width="1" height="1" fill="#A855F7"/><rect x="3" y="7" width="1" height="1" fill="#A855F7"/><rect x="4" y="7" width="1" height="1" fill="#A855F7"/><rect x="5" y="7" width="1" height="1" fill="#A855F7"/></svg></div><div class="ic-title">07. Hư Không</div><div class="ic-sub">Void Vortex</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#FACC15"/><rect x="3" y="0" width="1" height="1" fill="#FACC15"/><rect x="4" y="0" width="1" height="1" fill="#FACC15"/><rect x="7" y="0" width="1" height="1" fill="#FACC15"/><rect x="1" y="1" width="1" height="1" fill="#94A3B8"/><rect x="2" y="1" width="1" height="1" fill="#94A3B8"/><rect x="3" y="1" width="1" height="1" fill="#94A3B8"/><rect x="4" y="1" width="1" height="1" fill="#94A3B8"/><rect x="5" y="1" width="1" height="1" fill="#94A3B8"/><rect x="6" y="1" width="1" height="1" fill="#94A3B8"/><rect x="0" y="2" width="1" height="1" fill="#94A3B8"/><rect x="1" y="2" width="1" height="1" fill="#94A3B8"/><rect x="2" y="2" width="1" height="1" fill="#475569"/><rect x="3" y="2" width="1" height="1" fill="#475569"/><rect x="4" y="2" width="1" height="1" fill="#475569"/><rect x="5" y="2" width="1" height="1" fill="#475569"/><rect x="6" y="2" width="1" height="1" fill="#94A3B8"/><rect x="7" y="2" width="1" height="1" fill="#94A3B8"/><rect x="0" y="3" width="1" height="1" fill="#94A3B8"/><rect x="1" y="3" width="1" height="1" fill="#94A3B8"/><rect x="2" y="3" width="1" height="1" fill="#475569"/><rect x="3" y="3" width="1" height="1" fill="#475569"/><rect x="4" y="3" width="1" height="1" fill="#475569"/><rect x="5" y="3" width="1" height="1" fill="#475569"/><rect x="6" y="3" width="1" height="1" fill="#94A3B8"/><rect x="7" y="3" width="1" height="1" fill="#94A3B8"/><rect x="1" y="4" width="1" height="1" fill="#94A3B8"/><rect x="2" y="4" width="1" height="1" fill="#94A3B8"/><rect x="3" y="4" width="1" height="1" fill="#475569"/><rect x="4" y="4" width="1" height="1" fill="#475569"/><rect x="5" y="4" width="1" height="1" fill="#94A3B8"/><rect x="6" y="4" width="1" height="1" fill="#94A3B8"/><rect x="2" y="5" width="1" height="1" fill="#94A3B8"/><rect x="3" y="5" width="1" height="1" fill="#94A3B8"/><rect x="4" y="5" width="1" height="1" fill="#94A3B8"/><rect x="5" y="5" width="1" height="1" fill="#94A3B8"/><rect x="3" y="6" width="1" height="1" fill="#94A3B8"/><rect x="4" y="6" width="1" height="1" fill="#94A3B8"/></svg></div><div class="ic-title">08. Khiên Gai</div><div class="ic-sub">Thorns Shield</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#E11D48"/><rect x="2" y="0" width="1" height="1" fill="#E11D48"/><rect x="5" y="0" width="1" height="1" fill="#E11D48"/><rect x="6" y="0" width="1" height="1" fill="#E11D48"/><rect x="0" y="1" width="1" height="1" fill="#E11D48"/><rect x="1" y="1" width="1" height="1" fill="#FDA4AF"/><rect x="2" y="1" width="1" height="1" fill="#E11D48"/><rect x="3" y="1" width="1" height="1" fill="#E11D48"/><rect x="4" y="1" width="1" height="1" fill="#E11D48"/><rect x="5" y="1" width="1" height="1" fill="#E11D48"/><rect x="6" y="1" width="1" height="1" fill="#FDA4AF"/><rect x="7" y="1" width="1" height="1" fill="#E11D48"/><rect x="0" y="2" width="1" height="1" fill="#E11D48"/><rect x="1" y="2" width="1" height="1" fill="#E11D48"/><rect x="2" y="2" width="1" height="1" fill="#E11D48"/><rect x="3" y="2" width="1" height="1" fill="#E11D48"/><rect x="4" y="2" width="1" height="1" fill="#E11D48"/><rect x="5" y="2" width="1" height="1" fill="#E11D48"/><rect x="6" y="2" width="1" height="1" fill="#E11D48"/><rect x="7" y="2" width="1" height="1" fill="#E11D48"/><rect x="0" y="3" width="1" height="1" fill="#E11D48"/><rect x="1" y="3" width="1" height="1" fill="#E11D48"/><rect x="2" y="3" width="1" height="1" fill="#E11D48"/><rect x="3" y="3" width="1" height="1" fill="#E11D48"/><rect x="4" y="3" width="1" height="1" fill="#E11D48"/><rect x="5" y="3" width="1" height="1" fill="#E11D48"/><rect x="6" y="3" width="1" height="1" fill="#E11D48"/><rect x="7" y="3" width="1" height="1" fill="#E11D48"/><rect x="1" y="4" width="1" height="1" fill="#E11D48"/><rect x="2" y="4" width="1" height="1" fill="#E11D48"/><rect x="3" y="4" width="1" height="1" fill="#E11D48"/><rect x="4" y="4" width="1" height="1" fill="#E11D48"/><rect x="5" y="4" width="1" height="1" fill="#E11D48"/><rect x="6" y="4" width="1" height="1" fill="#E11D48"/><rect x="2" y="5" width="1" height="1" fill="#E11D48"/><rect x="3" y="5" width="1" height="1" fill="#E11D48"/><rect x="4" y="5" width="1" height="1" fill="#E11D48"/><rect x="5" y="5" width="1" height="1" fill="#E11D48"/><rect x="3" y="6" width="1" height="1" fill="#E11D48"/><rect x="4" y="6" width="1" height="1" fill="#E11D48"/></svg></div><div class="ic-title">09. Hút Máu</div><div class="ic-sub">Lifesteal</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1" fill="#34D399"/><rect x="3" y="0" width="1" height="1" fill="#34D399"/><rect x="6" y="0" width="1" height="1" fill="#34D399"/><rect x="0" y="1" width="1" height="1" fill="#34D399"/><rect x="3" y="1" width="1" height="1" fill="#34D399"/><rect x="6" y="1" width="1" height="1" fill="#34D399"/><rect x="1" y="2" width="1" height="1" fill="#34D399"/><rect x="3" y="2" width="1" height="1" fill="#34D399"/><rect x="5" y="2" width="1" height="1" fill="#34D399"/><rect x="1" y="3" width="1" height="1" fill="#34D399"/><rect x="3" y="3" width="1" height="1" fill="#34D399"/><rect x="5" y="3" width="1" height="1" fill="#34D399"/><rect x="2" y="4" width="1" height="1" fill="#34D399"/><rect x="3" y="4" width="1" height="1" fill="#34D399"/><rect x="4" y="4" width="1" height="1" fill="#34D399"/><rect x="5" y="4" width="1" height="1" fill="#34D399"/><rect x="6" y="4" width="1" height="1" fill="#34D399"/><rect x="2" y="5" width="1" height="1" fill="#34D399"/><rect x="3" y="5" width="1" height="1" fill="#FACC15"/><rect x="4" y="5" width="1" height="1" fill="#FACC15"/><rect x="5" y="5" width="1" height="1" fill="#34D399"/><rect x="6" y="5" width="1" height="1" fill="#34D399"/><rect x="3" y="6" width="1" height="1" fill="#34D399"/><rect x="4" y="6" width="1" height="1" fill="#34D399"/><rect x="5" y="6" width="1" height="1" fill="#34D399"/></svg></div><div class="ic-title">10. Móng Linh Thú</div><div class="ic-sub">Pet Fury</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#FACC15"/><rect x="4" y="0" width="1" height="1" fill="#FACC15"/><rect x="7" y="0" width="1" height="1" fill="#FACC15"/><rect x="1" y="1" width="1" height="1" fill="#E2E8F0"/><rect x="4" y="1" width="1" height="1" fill="#E2E8F0"/><rect x="7" y="1" width="1" height="1" fill="#E2E8F0"/><rect x="1" y="2" width="1" height="1" fill="#E2E8F0"/><rect x="4" y="2" width="1" height="1" fill="#E2E8F0"/><rect x="7" y="2" width="1" height="1" fill="#E2E8F0"/><rect x="1" y="3" width="1" height="1" fill="#E2E8F0"/><rect x="4" y="3" width="1" height="1" fill="#E2E8F0"/><rect x="7" y="3" width="1" height="1" fill="#E2E8F0"/><rect x="0" y="4" width="1" height="1" fill="#10B981"/><rect x="1" y="4" width="1" height="1" fill="#10B981"/><rect x="2" y="4" width="1" height="1" fill="#10B981"/><rect x="4" y="4" width="1" height="1" fill="#10B981"/><rect x="6" y="4" width="1" height="1" fill="#10B981"/><rect x="7" y="4" width="1" height="1" fill="#10B981"/><rect x="1" y="5" width="1" height="1" fill="#10B981"/><rect x="4" y="5" width="1" height="1" fill="#10B981"/><rect x="7" y="5" width="1" height="1" fill="#10B981"/></svg></div><div class="ic-title">11. Mưa Tên</div><div class="ic-sub">Arrow Volley</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="1" width="1" height="1" fill="#94A3B8"/><rect x="2" y="1" width="1" height="1" fill="#94A3B8"/><rect x="5" y="1" width="1" height="1" fill="#94A3B8"/><rect x="7" y="1" width="1" height="1" fill="#94A3B8"/><rect x="0" y="2" width="1" height="1" fill="#94A3B8"/><rect x="1" y="2" width="1" height="1" fill="#94A3B8"/><rect x="2" y="2" width="1" height="1" fill="#94A3B8"/><rect x="3" y="2" width="1" height="1" fill="#94A3B8"/><rect x="4" y="2" width="1" height="1" fill="#94A3B8"/><rect x="5" y="2" width="1" height="1" fill="#94A3B8"/><rect x="6" y="2" width="1" height="1" fill="#94A3B8"/><rect x="7" y="2" width="1" height="1" fill="#94A3B8"/><rect x="0" y="3" width="1" height="1" fill="#94A3B8"/><rect x="1" y="3" width="1" height="1" fill="#94A3B8"/><rect x="2" y="3" width="1" height="1" fill="#EF4444"/><rect x="3" y="3" width="1" height="1" fill="#EF4444"/><rect x="4" y="3" width="1" height="1" fill="#EF4444"/><rect x="5" y="3" width="1" height="1" fill="#EF4444"/><rect x="6" y="3" width="1" height="1" fill="#94A3B8"/><rect x="7" y="3" width="1" height="1" fill="#94A3B8"/><rect x="0" y="4" width="1" height="1" fill="#94A3B8"/><rect x="1" y="4" width="1" height="1" fill="#94A3B8"/><rect x="2" y="4" width="1" height="1" fill="#94A3B8"/><rect x="3" y="4" width="1" height="1" fill="#94A3B8"/><rect x="4" y="4" width="1" height="1" fill="#94A3B8"/><rect x="5" y="4" width="1" height="1" fill="#94A3B8"/><rect x="6" y="4" width="1" height="1" fill="#94A3B8"/><rect x="7" y="4" width="1" height="1" fill="#94A3B8"/><rect x="1" y="5" width="1" height="1" fill="#94A3B8"/><rect x="2" y="5" width="1" height="1" fill="#94A3B8"/><rect x="3" y="5" width="1" height="1" fill="#94A3B8"/><rect x="4" y="5" width="1" height="1" fill="#94A3B8"/><rect x="5" y="5" width="1" height="1" fill="#94A3B8"/><rect x="6" y="5" width="1" height="1" fill="#94A3B8"/></svg></div><div class="ic-title">12. Bẫy Ngầm</div><div class="ic-sub">Dungeon Trap</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="1" height="1" fill="#F59E0B"/><rect x="2" y="0" width="1" height="1" fill="#F59E0B"/><rect x="3" y="0" width="1" height="1" fill="#F59E0B"/><rect x="4" y="0" width="1" height="1" fill="#F59E0B"/><rect x="5" y="0" width="1" height="1" fill="#F59E0B"/><rect x="6" y="0" width="1" height="1" fill="#F59E0B"/><rect x="2" y="1" width="1" height="1" fill="#F59E0B"/><rect x="3" y="1" width="1" height="1" fill="#FEF3C7"/><rect x="4" y="1" width="1" height="1" fill="#FEF3C7"/><rect x="5" y="1" width="1" height="1" fill="#F59E0B"/><rect x="3" y="2" width="1" height="1" fill="#F59E0B"/><rect x="4" y="2" width="1" height="1" fill="#F59E0B"/><rect x="3" y="3" width="1" height="1" fill="#38BDF8"/><rect x="4" y="3" width="1" height="1" fill="#38BDF8"/><rect x="2" y="4" width="1" height="1" fill="#38BDF8"/><rect x="3" y="4" width="1" height="1" fill="#FEF3C7"/><rect x="4" y="4" width="1" height="1" fill="#FEF3C7"/><rect x="5" y="4" width="1" height="1" fill="#38BDF8"/><rect x="1" y="5" width="1" height="1" fill="#F59E0B"/><rect x="2" y="5" width="1" height="1" fill="#F59E0B"/><rect x="3" y="5" width="1" height="1" fill="#F59E0B"/><rect x="4" y="5" width="1" height="1" fill="#F59E0B"/><rect x="5" y="5" width="1" height="1" fill="#F59E0B"/><rect x="6" y="5" width="1" height="1" fill="#F59E0B"/></svg></div><div class="ic-title">13. Tốc Đánh</div><div class="ic-sub">Haste / CD</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#FACC15"/><rect x="4" y="0" width="1" height="1" fill="#FACC15"/><rect x="2" y="1" width="1" height="1" fill="#FACC15"/><rect x="3" y="1" width="1" height="1" fill="#FACC15"/><rect x="4" y="1" width="1" height="1" fill="#FACC15"/><rect x="5" y="1" width="1" height="1" fill="#FACC15"/><rect x="1" y="2" width="1" height="1" fill="#92400E"/><rect x="2" y="2" width="1" height="1" fill="#92400E"/><rect x="3" y="2" width="1" height="1" fill="#92400E"/><rect x="4" y="2" width="1" height="1" fill="#92400E"/><rect x="5" y="2" width="1" height="1" fill="#92400E"/><rect x="6" y="2" width="1" height="1" fill="#92400E"/><rect x="0" y="3" width="1" height="1" fill="#92400E"/><rect x="1" y="3" width="1" height="1" fill="#92400E"/><rect x="2" y="3" width="1" height="1" fill="#FACC15"/><rect x="3" y="3" width="1" height="1" fill="#FACC15"/><rect x="4" y="3" width="1" height="1" fill="#FACC15"/><rect x="5" y="3" width="1" height="1" fill="#FACC15"/><rect x="6" y="3" width="1" height="1" fill="#92400E"/><rect x="7" y="3" width="1" height="1" fill="#92400E"/><rect x="0" y="4" width="1" height="1" fill="#92400E"/><rect x="1" y="4" width="1" height="1" fill="#92400E"/><rect x="2" y="4" width="1" height="1" fill="#92400E"/><rect x="3" y="4" width="1" height="1" fill="#92400E"/><rect x="4" y="4" width="1" height="1" fill="#92400E"/><rect x="5" y="4" width="1" height="1" fill="#92400E"/><rect x="6" y="4" width="1" height="1" fill="#92400E"/><rect x="7" y="4" width="1" height="1" fill="#92400E"/><rect x="0" y="5" width="1" height="1" fill="#92400E"/><rect x="1" y="5" width="1" height="1" fill="#92400E"/><rect x="2" y="5" width="1" height="1" fill="#92400E"/><rect x="3" y="5" width="1" height="1" fill="#92400E"/><rect x="4" y="5" width="1" height="1" fill="#92400E"/><rect x="5" y="5" width="1" height="1" fill="#92400E"/><rect x="6" y="5" width="1" height="1" fill="#92400E"/><rect x="7" y="5" width="1" height="1" fill="#92400E"/><rect x="1" y="6" width="1" height="1" fill="#92400E"/><rect x="2" y="6" width="1" height="1" fill="#92400E"/><rect x="3" y="6" width="1" height="1" fill="#92400E"/><rect x="4" y="6" width="1" height="1" fill="#92400E"/><rect x="5" y="6" width="1" height="1" fill="#92400E"/><rect x="6" y="6" width="1" height="1" fill="#92400E"/></svg></div><div class="ic-title">14. Vận May</div><div class="ic-sub">Loot / Luck</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#FDE047"/><rect x="3" y="0" width="1" height="1" fill="#FDE047"/><rect x="4" y="0" width="1" height="1" fill="#FDE047"/><rect x="5" y="0" width="1" height="1" fill="#FDE047"/><rect x="1" y="1" width="1" height="1" fill="#FDE047"/><rect x="6" y="1" width="1" height="1" fill="#FDE047"/><rect x="1" y="2" width="1" height="1" fill="#FDE047"/><rect x="3" y="2" width="1" height="1" fill="#F472B6"/><rect x="4" y="2" width="1" height="1" fill="#F472B6"/><rect x="6" y="2" width="1" height="1" fill="#FDE047"/><rect x="2" y="3" width="1" height="1" fill="#FDE047"/><rect x="3" y="3" width="1" height="1" fill="#F472B6"/><rect x="4" y="3" width="1" height="1" fill="#F472B6"/><rect x="5" y="3" width="1" height="1" fill="#FDE047"/><rect x="2" y="4" width="1" height="1" fill="#F472B6"/><rect x="3" y="4" width="1" height="1" fill="#FDE047"/><rect x="4" y="4" width="1" height="1" fill="#FDE047"/><rect x="5" y="4" width="1" height="1" fill="#F472B6"/><rect x="1" y="5" width="1" height="1" fill="#F472B6"/><rect x="3" y="5" width="1" height="1" fill="#FDE047"/><rect x="4" y="5" width="1" height="1" fill="#FDE047"/><rect x="6" y="5" width="1" height="1" fill="#F472B6"/><rect x="1" y="6" width="1" height="1" fill="#F472B6"/><rect x="6" y="6" width="1" height="1" fill="#F472B6"/><rect x="2" y="7" width="1" height="1" fill="#F472B6"/><rect x="3" y="7" width="1" height="1" fill="#F472B6"/><rect x="4" y="7" width="1" height="1" fill="#F472B6"/><rect x="5" y="7" width="1" height="1" fill="#F472B6"/></svg></div><div class="ic-title">15. Dung Hợp</div><div class="ic-sub">Twin Fusion</div></div><div class="icon-tile"><div class="px-box"><svg viewBox="0 0 8 8" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="1" height="1" fill="#FB7185"/><rect x="4" y="0" width="1" height="1" fill="#FB7185"/><rect x="2" y="1" width="1" height="1" fill="#FB7185"/><rect x="3" y="1" width="1" height="1" fill="#FFE4E6"/><rect x="4" y="1" width="1" height="1" fill="#FB7185"/><rect x="5" y="1" width="1" height="1" fill="#FB7185"/><rect x="1" y="2" width="1" height="1" fill="#FB7185"/><rect x="2" y="2" width="1" height="1" fill="#FFE4E6"/><rect x="3" y="2" width="1" height="1" fill="#FFE4E6"/><rect x="4" y="2" width="1" height="1" fill="#FFE4E6"/><rect x="5" y="2" width="1" height="1" fill="#FB7185"/><rect x="6" y="2" width="1" height="1" fill="#FB7185"/><rect x="0" y="3" width="1" height="1" fill="#FB7185"/><rect x="1" y="3" width="1" height="1" fill="#FFE4E6"/><rect x="2" y="3" width="1" height="1" fill="#FFE4E6"/><rect x="3" y="3" width="1" height="1" fill="#FFE4E6"/><rect x="4" y="3" width="1" height="1" fill="#FFE4E6"/><rect x="5" y="3" width="1" height="1" fill="#FFE4E6"/><rect x="6" y="3" width="1" height="1" fill="#FFE4E6"/><rect x="7" y="3" width="1" height="1" fill="#FB7185"/><rect x="1" y="4" width="1" height="1" fill="#FB7185"/><rect x="2" y="4" width="1" height="1" fill="#FFE4E6"/><rect x="3" y="4" width="1" height="1" fill="#FFE4E6"/><rect x="4" y="4" width="1" height="1" fill="#FFE4E6"/><rect x="5" y="4" width="1" height="1" fill="#FB7185"/><rect x="6" y="4" width="1" height="1" fill="#FB7185"/><rect x="2" y="5" width="1" height="1" fill="#FB7185"/><rect x="3" y="5" width="1" height="1" fill="#FFE4E6"/><rect x="4" y="5" width="1" height="1" fill="#FB7185"/><rect x="5" y="5" width="1" height="1" fill="#FB7185"/><rect x="3" y="6" width="1" height="1" fill="#FB7185"/><rect x="4" y="6" width="1" height="1" fill="#FB7185"/></svg></div><div class="ic-title">16. Huyết Ngục</div><div class="ic-sub">Ascended Rift</div></div></div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="card" id="sec-6">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 06</span>
+          <h2>Kho 320 Thẻ Bài (4 x 65 Class + 60 Di Vật) &amp; Cây Dung Hợp VFX</h2>
+        </div>
+        <span class="tag">0 Trùng Chỉ Số | Lọc Theo Class | 95 Công Thức Dung Hợp</span>
+      </div>
+      <p class="sub">
+        Khi lên cấp, <code>rollCardOffers</code> chỉ quay thẻ thuộc <code>class == ALL</code> hoặc khớp <code>class_id</code> hiện tại của người chơi. Chọn đủ 2 thẻ gốc sẽ mở khóa thẻ Dung Hợp Bậc 1 (từ Cấp 7+) và Dung Hợp Thăng Hoa Bậc 2 (từ Tầng Sâu <code>B21+</code>), kế thừa nửa tổng số cấp cộng thêm và hợp nhất 2 lá cũ.
+      </p>
+      <div class="filter-bar" id="class-filters">
+        <button class="filter-btn active" data-cfilter="ALL">Tất cả 5 bộ thẻ (320 lá)</button>
+        <button class="filter-btn" data-cfilter="vanguard">Chiến Binh (65)</button>
+        <button class="filter-btn" data-cfilter="shadowblade">Sát Thủ (65)</button>
+        <button class="filter-btn" data-cfilter="arcanist">Pháp Sư (65)</button>
+        <button class="filter-btn" data-cfilter="warden">Xạ Thủ - Triệu Hồi (65)</button>
+        <button class="filter-btn" data-cfilter="universal">Di Vật Chung (60)</button>
+      </div>
+      <div id="class-deck-list">
+        <div class="class-block" data-class="vanguard"><div class="cb-head"><div><span class="color-dot" style="background:#B91C1C;border-color:#D97706"></span><h3>Chiến Binh (Vanguard)</h3><p class="sub">Đại Kiếm Địa Chấn (10 bậc, 8 ô ngọc) | Khung: Tấm Khiên Thép Đinh Tán</p></div><span class="tag">25 Cơ Bản + 15 VFX + 15 Dung Hợp B1 + 5 Thăng Hoa B2 + 5 Thế/Khế Ước = 65 thẻ</span></div><div class="sample-grid"><div class="sample-card" style="border-left:4px solid #F59E0B"><div class="sc-top"><strong>Trọng Kích Phá Giáp</strong><span class="tag">Cơ Bản - Hiếm</span></div><div class="sc-line"><span class="stat-pill" style="color:#F59E0B">+18% Phá Giáp</span> <span class="sc-desc">Bỏ qua giáp của Tinh Anh và Boss hầm</span></div></div><div class="sample-card" style="border-left:4px solid #EF4444"><div class="sc-top"><strong>Địa Chấn Hỏa Ngục</strong><span class="tag">Kỹ Năng VFX - Sử Thi</span></div><div class="sc-line"><span class="stat-pill" style="color:#EF4444">22% Nổ Địa Chấn</span> <span class="sc-desc">Đòn chém quét làm nứt đất gây sát thương lửa diện rộng</span></div></div><div class="sample-card" style="border-left:4px solid #FDE047"><div class="sc-top"><strong>Pháo Đài Dung Nham</strong><span class="tag">Dung Hợp Bậc 1</span></div><div class="sc-line"><span class="stat-pill" style="color:#FDE047">+35 Khiên + Phản Nham</span> <span class="sc-desc">Hợp từ Khiên Thép + Địa Chấn Hỏa Ngục, phản sát thương lửa</span></div></div><div class="sample-card" style="border-left:4px solid #FB7185"><div class="sc-top"><strong>Bất Diệt Đại Địa Vương</strong><span class="tag">Thăng Hoa B21+</span></div><div class="sc-line"><span class="stat-pill" style="color:#FB7185">+60 Khiên + Bất Tử 2s</span> <span class="sc-desc">Hợp từ Pháo Đài Dung Nham + Ý Chí Bất Khuất</span></div></div></div></div>
+<div class="class-block" data-class="shadowblade"><div class="cb-head"><div><span class="color-dot" style="background:#7E22CE;border-color:#10B981"></span><h3>Sát Thủ (Shadowblade)</h3><p class="sub">Song Đao Hắc Ảnh (10 bậc, 8 ô ngọc) | Khung: Phiến Đá Hắc Diện Lưỡi Dao</p></div><span class="tag">25 Cơ Bản + 15 VFX + 15 Dung Hợp B1 + 5 Thăng Hoa B2 + 5 Thế/Khế Ước = 65 thẻ</span></div><div class="sample-grid"><div class="sample-card" style="border-left:4px solid #FF6B6B"><div class="sc-top"><strong>Huyết Nhận Xé Thịt</strong><span class="tag">Cơ Bản - Khá</span></div><div class="sc-line"><span class="stat-pill" style="color:#FF6B6B">+12 Xuất Huyết/giây</span> <span class="sc-desc">Mỗi đòn đánh chồng tầng chảy máu trong 3 giây</span></div></div><div class="sample-card" style="border-left:4px solid #34D399"><div class="sc-top"><strong>Độc Châm Bào Tử</strong><span class="tag">Kỹ Năng VFX - Hiếm</span></div><div class="sc-line"><span class="stat-pill" style="color:#34D399">28% Nhiễm Độc Hang</span> <span class="sc-desc">Đòn đánh phóng tia độc giảm 15% phòng thủ quái</span></div></div><div class="sample-card" style="border-left:4px solid #FDE047"><div class="sc-top"><strong>Huyết Độc Đoạt Mệnh</strong><span class="tag">Dung Hợp Bậc 1</span></div><div class="sc-line"><span class="stat-pill" style="color:#FDE047">Kích Nổ Huyết + Độc</span> <span class="sc-desc">Hợp từ Huyết Nhận + Độc Châm, đủ 5 tầng phát nổ 220% sát thương</span></div></div><div class="sample-card" style="border-left:4px solid #FB7185"><div class="sc-top"><strong>Ảnh Vũ Tuyệt Diệt</strong><span class="tag">Thăng Hoa B21+</span></div><div class="sc-line"><span class="stat-pill" style="color:#FB7185">+45% Bạo Kích + Tàng Ảnh</span> <span class="sc-desc">Hợp từ Huyết Độc Đoạt Mệnh + Tốc Đánh Bóng Đêm</span></div></div></div></div>
+<div class="class-block" data-class="arcanist"><div class="cb-head"><div><span class="color-dot" style="background:#1D4ED8;border-color:#38BDF8"></span><h3>Pháp Sư (Arcanist)</h3><p class="sub">Trượng Tinh Linh (10 bậc, 8 ô ngọc) | Khung: Cổ Thư Bạc &amp; Mảnh Pha Lê</p></div><span class="tag">25 Cơ Bản + 15 VFX + 15 Dung Hợp B1 + 5 Thăng Hoa B2 + 5 Thế/Khế Ước = 65 thẻ</span></div><div class="sample-grid"><div class="sample-card" style="border-left:4px solid #38BDF8"><div class="sc-top"><strong>Cộng Hưởng Cổ Ngữ</strong><span class="tag">Cơ Bản - Hiếm</span></div><div class="sc-line"><span class="stat-pill" style="color:#38BDF8">+22% Sát Thương VFX</span> <span class="sc-desc">Tăng trực tiếp sát thương mọi đòn phép và kỹ năng nguyên tố</span></div></div><div class="sample-card" style="border-left:4px solid #60A5FA"><div class="sc-top"><strong>Lôi Xích Lan Truyền</strong><span class="tag">Kỹ Năng VFX - Sử Thi</span></div><div class="sc-line"><span class="stat-pill" style="color:#60A5FA">30% Sét Nhảy 4 Mục Tiêu</span> <span class="sc-desc">Tia sét nảy giữa quái gần nhau gây tê liệt nhẹ</span></div></div><div class="sample-card" style="border-left:4px solid #FDE047"><div class="sc-top"><strong>Bão Lôi Băng Giá</strong><span class="tag">Dung Hợp Bậc 1</span></div><div class="sc-line"><span class="stat-pill" style="color:#FDE047">Sét + Đóng Băng 6m</span> <span class="sc-desc">Hợp từ Lôi Xích + Hàn Băng Ngầm, làm chậm và giật sét liên hoàn</span></div></div><div class="sample-card" style="border-left:4px solid #FB7185"><div class="sc-top"><strong>Nhật Thực Hư Không</strong><span class="tag">Thăng Hoa B21+</span></div><div class="sc-line"><span class="stat-pill" style="color:#FB7185">Hút Quái + Nổ Tinh Quang</span> <span class="sc-desc">Hợp từ Bão Lôi Băng Giá + Vòng Xoáy Hư Không</span></div></div></div></div>
+<div class="class-block" data-class="warden"><div class="cb-head"><div><span class="color-dot" style="background:#047857;border-color:#F59E0B"></span><h3>Xạ Thủ - Triệu Hồi (Warden)</h3><p class="sub">Cung Linh Thú (10 bậc, 8 ô ngọc) | Khung: Bài Vị Gỗ Cổ Thụ &amp; Sừng Thú</p></div><span class="tag">25 Cơ Bản + 15 VFX + 15 Dung Hợp B1 + 5 Thăng Hoa B2 + 5 Thế/Khế Ước = 65 thẻ</span></div><div class="sample-grid"><div class="sample-card" style="border-left:4px solid #34D399"><div class="sc-top"><strong>Tiếng Gọi Bầy Đàn</strong><span class="tag">Cơ Bản - Hiếm</span></div><div class="sc-line"><span class="stat-pill" style="color:#34D399">+28% Sát Thương Linh Thú</span> <span class="sc-desc">Tăng sát thương tấn công của toàn bộ Linh Thú chủ động</span></div></div><div class="sample-card" style="border-left:4px solid #FBBF24"><div class="sc-top"><strong>Mưa Tên Dấu Ấn</strong><span class="tag">Kỹ Năng VFX - Sử Thi</span></div><div class="sc-line"><span class="stat-pill" style="color:#FBBF24">25% Gọi 5 Mũi Tên Bạc</span> <span class="sc-desc">Đánh dấu Boss để Linh Thú lao vào cắn chí mạng</span></div></div><div class="sample-card" style="border-left:4px solid #FDE047"><div class="sc-top"><strong>Tiễn Vũ Hồn Thú</strong><span class="tag">Dung Hợp Bậc 1</span></div><div class="sc-line"><span class="stat-pill" style="color:#FDE047">Tên + Đàn Linh Thú Đột Kích</span> <span class="sc-desc">Hợp từ Tiếng Gọi Bầy Đàn + Mưa Tên Dấu Ấn</span></div></div><div class="sample-card" style="border-left:4px solid #FB7185"><div class="sc-top"><strong>Chúa Tể Rừng Ngầm</strong><span class="tag">Thăng Hoa B21+</span></div><div class="sc-line"><span class="stat-pill" style="color:#FB7185">+50% Linh Thú + Bẫy Gai</span> <span class="sc-desc">Hợp từ Tiễn Vũ Hồn Thú + Vườn Bẫy Gai Độc</span></div></div></div></div>
+<div class="class-block" data-class="universal"><div class="cb-head"><div><span class="color-dot" style="background:#475569;border-color:#C8AD7F"></span><h3>Di Vật Chung (Universal)</h3><p class="sub">Dùng được cho cả 4 Class | Khung: Bia Đá Phiến Cổ Viền Đồng</p></div><span class="tag">30 Cơ Bản + 10 VFX + 10 Dung Hợp B1 + 5 Thăng Hoa B2 + 5 Di Vật = 60 thẻ</span></div><div class="sample-grid"><div class="sample-card" style="border-left:4px solid #FF6B6B"><div class="sc-top"><strong>Huyết Mạch Thợ Săn</strong><span class="tag">Cơ Bản - Thường</span></div><div class="sc-line"><span class="stat-pill" style="color:#FF6B6B">+1,2% Hút Máu</span> <span class="sc-desc">Hồi máu trực tiếp theo sát thương gây ra trên quái hầm</span></div></div><div class="sample-card" style="border-left:4px solid #FACC15"><div class="sc-top"><strong>La Bàn Vận May</strong><span class="tag">Cơ Bản - Sử Thi</span></div><div class="sc-line"><span class="stat-pill" style="color:#FACC15">+6% Tỉ Lệ Thẻ Hiếm</span> <span class="sc-desc">Tăng xác suất ra thẻ Sử Thi và Huyền Thoại khi lên cấp</span></div></div><div class="sample-card" style="border-left:4px solid #FDE047"><div class="sc-top"><strong>Trái Tim Đá Ngầm</strong><span class="tag">Dung Hợp Bậc 1</span></div><div class="sc-line"><span class="stat-pill" style="color:#FDE047">+40 Máu + Hồi 2%/s</span> <span class="sc-desc">Hợp từ Sinh Lực Cổ + Huyết Mạch Thợ Săn</span></div></div><div class="sample-card" style="border-left:4px solid #FB7185"><div class="sc-top"><strong>Khế Ước Vực Sâu</strong><span class="tag">Khế Ước - Huyền Thoại</span></div><div class="sc-line"><span class="stat-pill" style="color:#FB7185">+35% Sát Thương | -12% Máu</span> <span class="sc-desc">Đổi sức bền lấy sát thương cực đại khi săn Boss B21+</span></div></div></div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="card" id="sec-7">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 07</span>
+          <h2>Nông Trại Thung Lũng Khép Kín (/thunglung, valley-*) &amp; Kinh Tế 0 Oregen</h2>
+        </div>
+        <span class="tag">Skyllia valley-overworld | minecraft:meadow</span>
+      </div>
+      <div class="blueprint-wrap">
+        
+<svg viewBox="0 0 960 340" width="100%" class="blueprint-svg" role="img" aria-label="Mặt cắt Thung Lũng Khép Kín và vòng lặp kinh tế 0 Oregen">
+  <rect x="0" y="0" width="960" height="340" rx="12" fill="#14181F"/>
+  <text x="24" y="26" fill="#6EE7B7" font-size="13" font-weight="700">A. MẶT CẮT THUNG LŨNG KHÉP KÍN (/thunglung, valley-overworld, biome minecraft:meadow)</text>
+  <!-- Sky inside mountain bowl -->
+  <rect x="24" y="38" width="912" height="172" rx="8" fill="#1C2938" stroke="#334155"/>
+  <!-- Left & Right Impassable Cliff Rings (35-45m) -->
+  <path d="M24,210 L24,52 L92,58 L138,118 L178,158 L178,210 Z" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+  <path d="M936,210 L936,48 L866,56 L816,112 L776,158 L776,210 Z" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+  <text x="82" y="102" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="700">Vách Núi 40m</text>
+  <text x="82" y="116" text-anchor="middle" fill="#FCA5A5" font-size="9">Không thể phá</text>
+  <text x="876" y="102" text-anchor="middle" fill="#CBD5E1" font-size="10" font-weight="700">Vách Núi 40m</text>
+  <text x="876" y="116" text-anchor="middle" fill="#FCA5A5" font-size="9">Hốc Hang Nấm</text>
+
+  <!-- Waterfall from Left Cliff -->
+  <path d="M92,62 C112,92 128,136 176,174" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+  <text x="148" y="88" fill="#7DD3FC" font-size="10" font-weight="700">Thác Đầu Nguồn</text>
+
+  <!-- Terraced Valley Floor -->
+  <rect x="178" y="176" width="150" height="34" fill="#1E4D32" stroke="#34D399"/>
+  <rect x="328" y="164" width="205" height="46" fill="#225B3A" stroke="#4ADE80"/>
+  <rect x="533" y="176" width="145" height="34" fill="#1E4D32" stroke="#34D399"/>
+  <rect x="678" y="158" width="98" height="52" fill="#2A1F3D" stroke="#A78BFA"/>
+
+  <!-- Hunter Cabin -->
+  <rect x="210" y="142" width="68" height="34" fill="#5C3A21" stroke="#D97706" stroke-width="1.5"/>
+  <polygon points="202,142 244,116 286,142" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="244" y="196" text-anchor="middle" fill="#ECFDF5" font-size="10" font-weight="700">Chòi Thợ Săn</text>
+
+  <!-- Terraces label -->
+  <text x="430" y="185" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="700">3 Tầng Ruộng Bậc Thang (10 Nông Sản)</text>
+  <text x="430" y="200" text-anchor="middle" fill="#D1FAE5" font-size="9.5">Tưới nước tự nhiên | Cấm 100% Oregen</text>
+
+  <text x="605" y="196" text-anchor="middle" fill="#ECFDF5" font-size="10" font-weight="700">Suối &amp; Kho Bán</text>
+  <text x="727" y="182" text-anchor="middle" fill="#DDD6FE" font-size="10" font-weight="700">Hang Nấm</text>
+  <text x="727" y="197" text-anchor="middle" fill="#C4B5FD" font-size="9">Nấm &amp; Sâm Đá</text>
+
+  <!-- Bottom Economy Loop -->
+  <text x="24" y="238" fill="#FDE68A" font-size="13" font-weight="700">B. VÒNG LẶP KINH TẾ 0 OREGEN (THUNG LŨNG -> RƯƠNG -> VŨ KHÍ / LINH THÚ -> HẦM SÂU)</text>
+  <g transform="translate(24,250)" font-size="10.5" font-weight="700">
+    <rect x="0" y="0" width="166" height="66" rx="8" fill="#183329" stroke="#34D399" stroke-width="1.5"/>
+    <text x="83" y="26" text-anchor="middle" fill="#6EE7B7">1. Trồng Thung Lũng</text>
+    <text x="83" y="45" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Nông sản + Nấm hang</text>
+    <text x="83" y="58" text-anchor="middle" fill="#94A3B8" font-size="9">(0 máy tạo đá)</text>
+
+    <path d="M170,33 L184,33" stroke="#94A3B8" stroke-width="2.5"/>
+    <rect x="188" y="0" width="166" height="66" rx="8" fill="#3B2B14" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="271" y="26" text-anchor="middle" fill="#FDE68A">2. Đổi Xu &amp; Mua Chìa</text>
+    <text x="271" y="45" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Chợ Cánh Tây Spawn</text>
+    <text x="271" y="58" text-anchor="middle" fill="#94A3B8" font-size="9">+ Mua 20 Đạo Cụ 1 Lần</text>
+
+    <path d="M358,33 L372,33" stroke="#94A3B8" stroke-width="2.5"/>
+    <rect x="376" y="0" width="166" height="66" rx="8" fill="#2A1D3D" stroke="#C084FC" stroke-width="1.5"/>
+    <text x="459" y="26" text-anchor="middle" fill="#E9D5FF">3. Quay 4 Hòm Cổ Vật</text>
+    <text x="459" y="45" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Đa số ra Mảnh (4/5 -> 5/5)</text>
+    <text x="459" y="58" text-anchor="middle" fill="#94A3B8" font-size="9">Rất hiếm ra thẳng đồ</text>
+
+    <path d="M546,33 L560,33" stroke="#94A3B8" stroke-width="2.5"/>
+    <rect x="564" y="0" width="166" height="66" rx="8" fill="#172A40" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="647" y="26" text-anchor="middle" fill="#BAE6FD">4. Ghép Ngọc &amp; Linh Thú</text>
+    <text x="647" y="45" text-anchor="middle" fill="#CBD5E1" font-size="9.5">2 Ngọc cùng cấp -> Cấp+1</text>
+    <text x="647" y="58" text-anchor="middle" fill="#94A3B8" font-size="9">Tăng % ra Thẻ Huyền Thoại</text>
+
+    <path d="M734,33 L748,33" stroke="#94A3B8" stroke-width="2.5"/>
+    <rect x="752" y="0" width="160" height="66" rx="8" fill="#3B1418" stroke="#FB7185" stroke-width="1.5"/>
+    <text x="832" y="26" text-anchor="middle" fill="#FECDD3">5. Chinh Phục B1..B40</text>
+    <text x="832" y="45" text-anchor="middle" fill="#CBD5E1" font-size="9.5">Chọn Thẻ Class &amp; Dung Hợp</text>
+    <text x="832" y="58" text-anchor="middle" fill="#94A3B8" font-size="9">Đổi Nguyên Liệu Boss</text>
+  </g>
+</svg>
+
+        <div class="blueprint-cap">Hình 5: Mặt cắt Thung Lũng Riêng bao vách núi 40m không thể phá và vòng lặp kinh tế 0 Oregen nuôi toàn bộ tiến độ đi hầm.</div>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <h3>10 Nông Sản &amp; Thảo Dược Thung Lũng</h3>
+          <p>Lúa Mạch Núi, Cà Rốt Rừng, Khoai Sương, Bí Ngô Đỏ, Dâu Rừng, Ca Cao Thung Lũng, Bướu Địa Ngục, Nấm Huỳnh Quang, Sâm Đá Ngầm, Thảo Dược Hổ Phách (khóa whitelist chống exploit tre/mía).</p>
+        </div>
+        <div class="box">
+          <h3>Bảo Vệ Vách Đá &amp; 0 Oregen</h3>
+          <p>Khóa cứng vòng vách núi đá viền thung lũng chống đào phá hoặc bay ra ngoài; tắt tuyệt đối sinh đá/quặng từ nước + nham thạch.</p>
+        </div>
+        <div class="box">
+          <h3>20 Đạo Cụ Đi Hầm Dùng 1 Lần</h3>
+          <p>Mua bằng Xu nông sản: Đèn Lồng Soi 5 Rương Gần Nhất, Ấn Hồi Sinh Đáy Hầm, Dây Thừng Thoát Hiểm, Pháo Sáng Xua Quái, Đá Mài Tạm Thời, Bình Nấm Hồi Phục...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section class="card" id="sec-8">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 08</span>
+          <h2>4 Hòm Cổ Vật Ngầm, Túi Mảnh (4/5 -&gt; 5/5), Ngọc Khảm &amp; 80 Linh Thú</h2>
+        </div>
+        <span class="tag">SoloDungeonCrateDialogs | 80 Pet Địa Ngầm</span>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <h3>4 Hòm Cổ Vật &amp; Túi Mảnh (/tuimanh)</h3>
+          <ul class="clean">
+            <li><strong>4 Hòm:</strong> Hòm Thợ Mỏ, Quan Tài Cổ Ngữ, Hòm Hồn Thú, Ấn Hòm Vực Thẳm.</li>
+            <li>Tỉ lệ cực thấp ra thẳng trang bị/ngọc/linh thú; đa số rơi <strong>Mảnh Vật Phẩm</strong> có sprite 2D riêng hiện ngay trên băng quay Dialog.</li>
+            <li>Trong Túi Mảnh, lore hiện rõ <code>4/5</code> (chưa đủ) hoặc <code>5/5</code> (sáng nút <strong>Ghép 1 Cái</strong> &amp; <strong>Ghép Tất Cả</strong>).</li>
+            <li><strong>Ngọc Khảm:</strong> Rơi từ Quái Tinh Anh hoặc quay Hòm; <strong>2 viên Ngọc cùng cấp ghép lên Ngọc cấp kế tiếp</strong> (Cấp 1 -&gt; 5).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>80 Linh Thú Thung Lũng - Địa Ngầm (/pet)</h3>
+          <ul class="clean">
+            <li>Thiết kế dạng Head nhỏ gọn bay sát vai, không che tầm nhìn khi đánh hầm.</li>
+            <li>Chủ đề lòng đất &amp; sơn cước: Dơi Tinh Thể, Golem Đá Rêu, Cáo Đèn Lồng, Sói Bóng Đêm, Kỳ Nhông Nham, Cú Cổ Ngữ, Đom Đóm Hang Sâu...</li>
+            <li><strong>5 ô trang bị chính</strong> (mở tới 7 ô tại mốc <code>B25</code> và <code>B35</code>) + Kho Linh Thú + Đài Dung Hợp Linh Thú (trùng loài tăng cấp, ghép 2 loài mở Linh Thú Huyền Thoại).</li>
+            <li>Chia 2 vai trò: <strong>Chủ Động</strong> (tấn công quái, khuếch đại mạnh bởi Class Warden) và <strong>Bị Động</strong> (buff chỉ số &amp; tăng % ra Thẻ Huyền Thoại).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section class="card" id="sec-9">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 09</span>
+          <h2>Chuẩn Hóa UI/UX, HUD, TAB, Thanh Máu Quái &amp; Menu Chơi Nhanh</h2>
+        </div>
+        <span class="tag">Tuân thủ ui_rule.md | Trần &lt;= 34 ký tự</span>
+      </div>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Bảng Màu Địa Ngầm &amp; Font Tiếng Việt</h3>
+          <p>Chuyển sang tông Đá Phiến &amp; Vàng Đồng Cổ (<code>#E5B869</code>), giữ 4 màu ngữ nghĩa chat chuẩn (<code>#55D68A</code>, <code>#FF5A6E</code>, <code>#FFA94D</code>, <code>#BFC7D5</code>) và font tiếng Việt đầy đủ dấu rõ nét.</p>
+        </div>
+        <div class="box">
+          <h3>TAB Gọn, 1 Nhiệm Vụ &amp; Thanh Máu Mới</h3>
+          <p>TAB 3 cột sạch sẽ (Class | Tầng B1..B40 | Thung Lũng). Nhiệm vụ chỉ hiện ở 1 chỗ duy nhất (không lặp trên Bossbar). Thanh máu quái khung thép đinh tán mới có icon phân loại.</p>
+        </div>
+        <div class="box">
+          <h3>Menu Chơi Nhanh (/menu) 4 Hàng Khoa Học</h3>
+          <p>Hàng 1: Hầm &amp; Thẻ &amp; Class | Hàng 2: Vũ Khí, Giáp, Pet, Bùa | Hàng 3: Thung Lũng, Hòm, Túi Mảnh, Đạo Cụ | Hàng 4: Tổ Đội, 1v1, KoTH, Hướng Dẫn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section class="card" id="sec-10">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 10</span>
+          <h2>PvP Hầm Ngục Chống Camp, 1v1 Theo Class, Chiếm Mỏ KoTH &amp; Tổ Đội</h2>
+        </div>
+        <span class="tag">6 Bản Đồ Hang Động KoTH | Hào Quang Đa Class</span>
+      </div>
+      <div class="grid-2">
+        <div class="box">
+          <h3>PvP Hầm Ngục &amp; Đấu Trường 1v1 Theo Class</h3>
+          <ul class="clean">
+            <li>Miễn nhiễm PvP <code>25s</code> tại điểm đáp thang dây và quanh Trại Lửa cuối tầng; chặn spam kill quá 2 lần/10 phút và tự bật khiên bảo hộ tân thủ.</li>
+            <li>Đấu Trường <code>/1v1</code> có bảng xếp hạng riêng cho từng Class để mỗi hệ phái đều có đường đua vinh danh công bằng.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Chiếm Mỏ KoTH (6 Map Hang Động) &amp; Tổ Đội</h3>
+          <ul class="clean">
+            <li>6 bản đồ đấu trường hang động tự sinh (Mỏ Nham Cổ, Hang Pha Lê Tím, Giếng Nước Ngầm, Thành Cổ Sculk, Hầm Xương Cổ Long, Đấu Trường Xích Sắt).</li>
+            <li>Tổ Đội <code>/todoi</code> tối đa 4 người: <strong>Hào Quang Tổ Đội tăng thưởng mạnh khi đủ 4 Class khác nhau</strong>, chia thưởng KoTH an toàn qua Quỹ &amp; Hòm Thư SQLite.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11 -->
+    <section class="card" id="sec-11">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 11</span>
+          <h2>Hành Trình Tutorial Tân Thủ Mới (DungeonTutorial - Nhìn Là Hiểu Ngay)</h2>
+        </div>
+        <span class="tag">5 Bước Liền Mạch | 0 Lỗi TAB Race</span>
+      </div>
+      <div class="grid-3">
+        <div class="box"><h3>Bước 1 - Chọn Class</h3><p>Vào Đại Sảnh mở ngay Dialog chọn 1 trong 4 Class bằng 3 dòng thông số ngắn + icon vũ khí rõ ràng.</p></div>
+        <div class="box"><h3>Bước 2 - Nhận Vũ Khí</h3><p>Khóa Vũ Khí Class vào Ô 1, thử bấm <code>Shift+Click</code> hoặc phím <code>F</code> để lật trang xem ô Ngọc.</p></div>
+        <div class="box"><h3>Bước 3 - Mở Thung Lũng</h3><p>Chạy theo vệt sáng sang Cánh Tây, mở <code>/thunglung</code>, thu hoạch lứa nông sản đầu tiên và bán lấy Xu.</p></div>
+        <div class="box"><h3>Bước 4 - Hòm &amp; Túi Mảnh</h3><p>Mua 1 Chìa Hòm Thợ Mỏ, quay trên Dialog, ghép mảnh đầu tiên tại <code>/tuimanh</code> và đeo Linh Thú.</p></div>
+        <div class="box"><h3>Bước 5 - Xuống Hầm B1</h3><p>Bước xuống Miệng Giếng Vực Thẳm trung tâm, diệt quái B1, lên Cấp 2 và chọn lá thẻ Class đầu tiên.</p></div>
+        <div class="box"><h3>An Toàn Tân Thủ</h3><p>Bảo vệ không chết oan khi đang học thao tác, đường dẫn sáng giới hạn 42m, vòng tròn tô đúng ô cần bấm.</p></div>
+      </div>
+    </section>
+
+    <!-- SECTION 12 -->
+    <section class="card" id="sec-12">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">CHƯƠNG 12</span>
+          <h2>Kiến Trúc Cụm Độc Lập &amp; Lộ Trình 6 Giai Đoạn Thực Thi - Kiểm Chứng QA</h2>
+        </div>
+        <span class="tag">Port 25610 / 25611 / 25612 | vn.solodungeon.*</span>
+      </div>
+      <p class="sub">
+        Mã nguồn sạch đã chuẩn bị sẵn tại <code>/home/saly/SoloDungeon-src</code> (8,8 MB) và cụm runtime độc lập tại <code>/home/saly/SoloDungeon</code> (đã cấu hình sẵn <code>server-port=25610</code>, <code>rcon.port=25611</code>, <code>http-port=25612</code>, <code>Skyllia valley-*</code>).
+      </p>
+      <div class="phase-list" style="margin-top:14px">
+        <div class="phase-item">
+          <span class="p-badge">GIAI ĐOẠN 1</span>
+          <h3>Rebrand Lõi &amp; Hệ Thống 4 Class</h3>
+          <p class="sub">Đổi toàn bộ package sang <code>vn.solodungeon.*</code>, xây <code>PlayerClassService</code>, <code>classes.yml</code>, bảng <code>player_class_decks</code> và Dialog/Chest chọn Class. <strong>QA:</strong> 100% unit test đạt, 0 chuỗi <code>skytower</code>.</p>
+        </div>
+        <div class="phase-item">
+          <span class="p-badge">GIAI ĐOẠN 2</span>
+          <h3>40 Vũ Khí Định Mệnh &amp; Kho 320 Thẻ</h3>
+          <p class="sub">Hoàn thiện <code>weapons.yml</code> (4x10 bậc), 5 file thẻ bài (320 thẻ, 0 trùng chỉ số), cơ chế bắn phép Arcanist &amp; dấu ấn Warden. <strong>QA:</strong> Monte Carlo 50.000 lượt quay 0 lỗi, 95 công thức dung hợp hợp lệ.</p>
+        </div>
+        <div class="phase-item">
+          <span class="p-badge">GIAI ĐOẠN 3</span>
+          <h3>Thung Lũng Khép Kín &amp; Kinh Tế 0 Oregen</h3>
+          <p class="sub">Dựng schematic <code>valley_default.schem</code> có vòng vách đá 40m + thác nước + hang nấm, 10 cây trồng/thảo dược và 20 Đạo Cụ 1 Lần. <strong>QA:</strong> Chặn 100% phá vách núi, tre exploit và oregen.</p>
+        </div>
+        <div class="phase-item">
+          <span class="p-badge">GIAI ĐOẠN 4</span>
+          <h3>Spawn Lòng Chảo &amp; 40 Tầng Hầm B1..B40</h3>
+          <p class="sub">Xây Spawn 240x240 mới hoàn toàn và 40 tầng hầm kín trần luân phiên 5 Topo + 6 map hang động KoTH. <strong>QA:</strong> Audit <code>.mca</code> xác nhận 40/40 trần kín, 40/40 BFS thông suốt, 0/40 nhìn xuyên cửa.</p>
+        </div>
+        <div class="phase-item">
+          <span class="p-badge">GIAI ĐOẠN 5</span>
+          <h3>Resource Pack 2D Mới, Dialogs &amp; Tutorial</h3>
+          <p class="sub">Dựng 5 khung thẻ mới, 4 Huy Hiệu Class, 320 icon thẻ pixel-art sắc nét, 40 model vũ khí, mảnh rương, thanh máu thép, font tiếng Việt &amp; <code>DungeonTutorial</code>. <strong>QA:</strong> 5 bộ kiểm toán tĩnh đạt 0 lỗi.</p>
+        </div>
+        <div class="phase-item">
+          <span class="p-badge">GIAI ĐOẠN 6</span>
+          <h3>Khởi Động Sống, Bot QA Xvfb &amp; Soak 20.0 TPS</h3>
+          <p class="sub">Chạy thực tế Purpur 1.21.11 cổng 25610, kiểm thử đủ 4 Class từ Chương 1 đến Boss B40, chụp ảnh/quay gameplay Xvfb thật. <strong>QA:</strong> 20.0 TPS, 0 lỗi console, <code>TAB/errors.log</code> 0 byte.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      SoloDungeon Master Plan - Tài liệu kiến trúc nội bộ cụm Purpur 1.21.11+ | Cập nhật trực tiếp trước khi triển khai Giai Đoạn 1.
+    </footer>
+  </main>
+</div>
+
+<script>
+(function() {
+  // Floor Atlas filter
+  var fBtns = document.querySelectorAll('#floor-filters .filter-btn');
+  var fRows = document.querySelectorAll('#floor-table tbody tr');
+  fBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      fBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      fRows.forEach(function(tr) {
+        var sec = tr.getAttribute('data-sector');
+        var topo = tr.getAttribute('data-topo');
+        var show = (f === 'ALL') ||
+                   (f === 'SEC-I' && sec === 'I') ||
+                   (f === 'SEC-II' && sec === 'II') ||
+                   (f === 'TOPO-' + topo);
+        tr.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Class Deck Explorer filter
+  var cBtns = document.querySelectorAll('#class-filters .filter-btn');
+  var cBlocks = document.querySelectorAll('#class-deck-list .class-block');
+  cBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      cBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-cfilter');
+      cBlocks.forEach(function(el) {
+        el.style.display = (f === 'ALL' || el.getAttribute('data-class') === f) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
