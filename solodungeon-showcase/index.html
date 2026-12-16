@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SoloDungeon V4 - Showcase Thực Tế Trong Game (Tiến Trình 1/3)</title>
+<style>
+  :root {
+    --bg: #F4F4F6; --card: #FFFFFF; --ink: #111111; --muted: #52525B; --border: #E4E4E7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14.5px; line-height: 1.55;
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 22px 20px 44px 20px; display: flex; flex-direction: column; gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; }
+  .muted-box { background: #FAFAFA; color: var(--muted); }
+  .top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-btn {
+    text-decoration: none; font-size: 12.5px; font-weight: 700; padding: 7px 12px;
+    border-radius: 8px; border: 1px solid #D4D4D8; background: #FFFFFF; color: #111111;
+  }
+  .nav-btn.primary { background: #111111; color: #FFFFFF; border-color: #111111; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px 0; }
+  .badge { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: #FAFAFA; color: #3F3F46; }
+  .badge.done { background: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+  .badge.pending { background: #FEFCE8; border-color: #FDE047; color: #854D0E; }
+  h1 { margin: 0; font-size: 25px; letter-spacing: -0.02em; }
+  h2 { margin: 0 0 10px 0; font-size: 19px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  h3 { margin: 0 0 5px 0; font-size: 14.5px; color: #111111; }
+  p { margin: 0 0 12px 0; color: #3F3F46; }
+  .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .anim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .shot-card {
+    background: #FFFFFF; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .shot-card img { width: 100%; height: auto; display: block; background: #18181B; }
+  .shot-body { padding: 12px 14px; }
+  .shot-body p { margin: 0; font-size: 12.8px; color: var(--muted); }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 8px; }
+  @media (max-width: 720px) { .shot-grid, .anim-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="card">
+    <div class="top-row">
+      <div>
+        <h1>SoloDungeon V4 - Showcase Thực Tế Trong Game (Stage 1/3)</h1>
+        <p style="margin:4px 0 0 0;">100% ảnh và clip động chụp trực tiếp từ Minecraft Client 1.21.11 kết nối Purpur 1.21.11 (không dùng ảnh dựng giả lập).</p>
+      </div>
+      <div class="nav-links">
+        <a class="nav-btn primary" href="#stage-1">Tiến Trình 1: Vũ Khí &amp; VFX</a>
+        <a class="nav-btn" href="#stage-2">Tiến Trình 2: Map &amp; 40 Hầm</a>
+        <a class="nav-btn" href="#stage-3">Tiến Trình 3: Full Hệ Thống V4</a>
+        <a class="nav-btn" href="https://omnisamp.github.io/solodungeon-plan/">Xem Full Plan V4</a>
+      </div>
+    </div>
+    <div class="badge-row"><span class="badge done">Tiến Trình 1: 4 Vũ Khí 3D + VFX Đánh Thực Tế [ĐÃ HOÀN THÀNH]</span><span class="badge pending">Tiến Trình 2: Spawn Solo Leveling, KoTH &amp; 40 Hầm Ngục [ĐANG TRIỂN KHAI TIẾP]</span><span class="badge pending">Tiến Trình 3: Full Hệ Thống V4 (180 Thẻ, Quặng, x999, Rank, Auto, /ah) [CHỜ TIẾN TRÌNH 2]</span></div>
+  </header>
+
+  <section class="card" id="stage-1">
+    <h2>Tiến Trình 1 - Model 3D Vũ Khí 4 Class &amp; Hiệu Ứng Đòn Đánh Thực Tế (Đã Xác Nhận)</h2>
+    <p>Hiển thị đầy đủ 4 Class vũ khí 3D tự sinh + đòn đánh thường thực tế: Chiến Binh (Đại Kiếm Bạc quét ngang Trái -&gt; Phải + Khiên 3 Đòn), Sát Thủ (Song Đao Tím khóa 2 tay + Combo 3 nhịp Tím Nhạt / Tím Đậm / Chữ X bay 2.4m), Pháp Sư (Trượng Lam Ngọc Xoay -&gt; ngọc biến mất nạp hiện dần + Đạn Nảy), Xạ Thủ (Cung Lục kéo 3 tên + Click Đúp Ngang/Dọc + công thức vận tốc tức thì ||v(t)||) và kiểm chứng Fallback Vanilla 0 lỗi khi không cài Pack.</p>
+    <div class="anim-grid"><article class="shot-card"><a href="assets/s1_anim_vanguard.webp" target="_blank" rel="noopener"><img src="assets/s1_anim_vanguard.webp" alt="Clip Thực Tế: Chiến Binh Quét Bán Nguyệt Bạc Trái -&gt; Phải" loading="lazy"/></a><div class="shot-body"><h3>Clip Thực Tế: Chiến Binh Quét Bán Nguyệt Bạc Trái -&gt; Phải</h3><p>Chuỗi khung hình thực tế trong game Purpur 1.21.11.</p></div></article><article class="shot-card"><a href="assets/s1_anim_shadowblade.webp" target="_blank" rel="noopener"><img src="assets/s1_anim_shadowblade.webp" alt="Clip Thực Tế: Sát Thủ Combo 3 Nhịp Song Đao Chữ X" loading="lazy"/></a><div class="shot-body"><h3>Clip Thực Tế: Sát Thủ Combo 3 Nhịp Song Đao Chữ X</h3><p>Chuyển nhịp tay phải -&gt; tay trái -&gt; chữ X bay thẳng.</p></div></article><article class="shot-card"><a href="assets/s1_anim_arcanist.webp" target="_blank" rel="noopener"><img src="assets/s1_anim_arcanist.webp" alt="Clip Thực Tế: Pháp Sư Phóng Ngọc -&gt; Nạp Lại &amp; Đạn Nảy" loading="lazy"/></a><div class="shot-body"><h3>Clip Thực Tế: Pháp Sư Phóng Ngọc -&gt; Nạp Lại &amp; Đạn Nảy</h3><p>Ngọc trên trượng biến mất lúc bắn rồi hiện dần trở lại.</p></div></article><article class="shot-card"><a href="assets/s1_anim_marksman.webp" target="_blank" rel="noopener"><img src="assets/s1_anim_marksman.webp" alt="Clip Thực Tế: Xạ Thủ Cung Lục 3 Mũi Tên Xuyên" loading="lazy"/></a><div class="shot-body"><h3>Clip Thực Tế: Xạ Thủ Cung Lục 3 Mũi Tên Xuyên</h3><p>3 mũi tên xanh lục bay xuyên kèm vệt gió ngọc lục bảo.</p></div></article></div>
+    <div class="shot-grid"><article class="shot-card"><a href="assets/s1_01_class_gui.webp" target="_blank" rel="noopener"><img src="assets/s1_01_class_gui.webp" alt="Menu Chọn 4 Hệ Phái Thợ Săn (/chonclass)" loading="lazy"/></a><div class="shot-body"><h3>Menu Chọn 4 Hệ Phái Thợ Săn (/chonclass)</h3><p>Chest GUI chọn 4 Class hiển thị trực tiếp 4 model vũ khí 3D: Đại Kiếm Bạc, Song Đao Tím, Trượng Lam Ngọc Xoay và Cung Xanh Lục.</p></div></article><article class="shot-card"><a href="assets/s1_02_vanguard_model_fp.webp" target="_blank" rel="noopener"><img src="assets/s1_02_vanguard_model_fp.webp" alt="1A. Chiến Binh - Model 3D Đại Kiếm Bạc Khổng Lồ" loading="lazy"/></a><div class="shot-body"><h3>1A. Chiến Binh - Model 3D Đại Kiếm Bạc Khổng Lồ</h3><p>Đại Kiếm Bạc kích thước lớn với rãnh thép tối, mũi kiếm vát sáng và lõi lam trên chắn kiếm khi cầm thực tế trong game.</p></div></article><article class="shot-card"><a href="assets/s1_03_vanguard_crescent_vfx.webp" target="_blank" rel="noopener"><img src="assets/s1_03_vanguard_crescent_vfx.webp" alt="1B. Chiến Binh - Vệt Bán Nguyệt Bạc Quét Trái -&gt; Phải" loading="lazy"/></a><div class="shot-body"><h3>1B. Chiến Binh - Vệt Bán Nguyệt Bạc Quét Trái -&gt; Phải</h3><p>Đòn đánh thường vung ngang từ Trái sang Phải tạo cung Bán Nguyệt Bạc rộng 130 độ càn quét toàn bộ mục tiêu trước mặt.</p></div></article><article class="shot-card"><a href="assets/s1_04_vanguard_shield3.webp" target="_blank" rel="noopener"><img src="assets/s1_04_vanguard_shield3.webp" alt="1C. Chiến Binh - Kích Hoạt Khiên Hấp Thụ Mỗi 3 Đòn" loading="lazy"/></a><div class="shot-body"><h3>1C. Chiến Binh - Kích Hoạt Khiên Hấp Thụ Mỗi 3 Đòn</h3><p>Nhát đánh thứ 3 bật vòng Khiên Hấp Thụ vàng-bạc quanh người và cộng thanh Khiên Hấp Thụ trực tiếp lên HUD.</p></div></article><article class="shot-card"><a href="assets/s1_05_shadowblade_dual_hand.webp" target="_blank" rel="noopener"><img src="assets/s1_05_shadowblade_dual_hand.webp" alt="2A. Sát Thủ - Song Đao Dao Găm Tím Khóa Cả 2 Tay" loading="lazy"/></a><div class="shot-body"><h3>2A. Sát Thủ - Song Đao Dao Găm Tím Khóa Cả 2 Tay</h3><p>Song Đao tím dáng dao găm cong khóa cố định đồng thời Tay Phải (Slot 0) và Tay Trái (OffHand), không thể đổi tay hay rơi.</p></div></article><article class="shot-card"><a href="assets/s1_06_shadowblade_hit1_light.webp" target="_blank" rel="noopener"><img src="assets/s1_06_shadowblade_hit1_light.webp" alt="2B. Sát Thủ - Đòn 1 Tay Phải Tím Nhạt (Trên Trái -&gt; Dưới Phải)" loading="lazy"/></a><div class="shot-body"><h3>2B. Sát Thủ - Đòn 1 Tay Phải Tím Nhạt (Trên Trái -&gt; Dưới Phải)</h3><p>Click chuột đánh thường nhát 1 tự chém tay phải phóng vệt tím nhạt chéo từ Trên Bên Trái xuống Dưới Bên Phải.</p></div></article><article class="shot-card"><a href="assets/s1_07_shadowblade_hit2_dark.webp" target="_blank" rel="noopener"><img src="assets/s1_07_shadowblade_hit2_dark.webp" alt="2C. Sát Thủ - Đòn 2 Tay Trái Tím Đậm (Trên Phải -&gt; Dưới Trái)" loading="lazy"/></a><div class="shot-body"><h3>2C. Sát Thủ - Đòn 2 Tay Trái Tím Đậm (Trên Phải -&gt; Dưới Trái)</h3><p>Nhát 2 tự động vung Tay Trái (OffHand) chém vệt tím đậm từ Trên Bên Phải chéo xuống Dưới Bên Trái.</p></div></article><article class="shot-card"><a href="assets/s1_08_shadowblade_hit3_xwave.webp" target="_blank" rel="noopener"><img src="assets/s1_08_shadowblade_hit3_xwave.webp" alt="2D. Sát Thủ - Đòn 3 Song Kiếm Chữ X Bay Xa ~2.4 Block" loading="lazy"/></a><div class="shot-body"><h3>2D. Sát Thủ - Đòn 3 Song Kiếm Chữ X Bay Xa ~2.4 Block</h3><p>Nhát 3 vung đồng thời cả 2 kiếm tạo chữ X tím rực phóng tia chém 3D bay về phía trước, gây Xuất Huyết (BLEED_DPS) &amp; Backstab Crit.</p></div></article><article class="shot-card"><a href="assets/s1_09_arcanist_staff_full.webp" target="_blank" rel="noopener"><img src="assets/s1_09_arcanist_staff_full.webp" alt="3A. Pháp Sư - Trượng Lam Ngọc Xoay &amp; Hạt Tinh Linh" loading="lazy"/></a><div class="shot-body"><h3>3A. Pháp Sư - Trượng Lam Ngọc Xoay &amp; Hạt Tinh Linh</h3><p>Trượng xanh dương với viên ngọc xanh dương hoạt ảnh xoay ở tâm cùng 3 hạt tinh linh bay lượn quanh đỉnh trượng.</p></div></article><article class="shot-card"><a href="assets/s1_10_arcanist_empty_and_orb.webp" target="_blank" rel="noopener"><img src="assets/s1_10_arcanist_empty_and_orb.webp" alt="3B. Pháp Sư - Phóng Ngọc -&gt; Khung Trượng Rỗng &amp; Nạp Lại" loading="lazy"/></a><div class="shot-body"><h3>3B. Pháp Sư - Phóng Ngọc -&gt; Khung Trượng Rỗng &amp; Nạp Lại</h3><p>Ngay khi bắn ra viên ngọc đang xoay, ngọc trong đầu trượng biến mất hoàn toàn (CMD 7300) và chạy hiệu ứng nạp hiện dần 4 bước.</p></div></article><article class="shot-card"><a href="assets/s1_11_arcanist_bounce_and_recharge.webp" target="_blank" rel="noopener"><img src="assets/s1_11_arcanist_bounce_and_recharge.webp" alt="3C. Pháp Sư - Đạn Ngọc Xoay Bật Nảy Giữa Mục Tiêu" loading="lazy"/></a><div class="shot-body"><h3>3C. Pháp Sư - Đạn Ngọc Xoay Bật Nảy Giữa Mục Tiêu</h3><p>Viên ngọc xanh bay trúng mục tiêu gốc (100% ST) rồi bật nảy sang mục tiêu kế tiếp (mặc định 1 nảy 25%; nâng thẻ 75% -&gt; 50% -&gt; 25%).</p></div></article><article class="shot-card"><a href="assets/s1_12_marksman_draw3_horizontal.webp" target="_blank" rel="noopener"><img src="assets/s1_12_marksman_draw3_horizontal.webp" alt="4A. Xạ Thủ - Cung Xanh Lục Kéo 3 Mũi Tên (Chế Độ Ngang)" loading="lazy"/></a><div class="shot-body"><h3>4A. Xạ Thủ - Cung Xanh Lục Kéo 3 Mũi Tên (Chế Độ Ngang)</h3><p>Hiệu ứng kéo đồng thời 3 mũi tên xanh lục xòe ngang trên dây cung khi giữ chuột bắn.</p></div></article><article class="shot-card"><a href="assets/s1_13_marksman_horizontal_velocity.webp" target="_blank" rel="noopener"><img src="assets/s1_13_marksman_horizontal_velocity.webp" alt="4B. Xạ Thủ - Bắn Quạt Ngang 3 Tên Xuyên &amp; Đo ||v(t)||" loading="lazy"/></a><div class="shot-body"><h3>4B. Xạ Thủ - Bắn Quạt Ngang 3 Tên Xuyên &amp; Đo ||v(t)||</h3><p>3 mũi tên xuyên mục tiêu với ActionBar đo trực tiếp vận tốc tức thì ||v(t)|| (m/s), cự ly và sát thương suy hao theo số lần xuyên.</p></div></article><article class="shot-card"><a href="assets/s1_14_marksman_draw3_vertical.webp" target="_blank" rel="noopener"><img src="assets/s1_14_marksman_draw3_vertical.webp" alt="4C. Xạ Thủ - Click Đúp Đổi Sang Cột Dọc 3 Mũi Tên" loading="lazy"/></a><div class="shot-body"><h3>4C. Xạ Thủ - Click Đúp Đổi Sang Cột Dọc 3 Mũi Tên</h3><p>Click đúp 2 lần nút bắn đổi tức thì sang mô hình kéo 3 mũi tên xếp hàng dọc chuyên dồn Boss.</p></div></article><article class="shot-card"><a href="assets/s1_15_marksman_vertical_velocity.webp" target="_blank" rel="noopener"><img src="assets/s1_15_marksman_vertical_velocity.webp" alt="4D. Xạ Thủ - Bắn Cột Dọc 3 Tên Xuyên Đo Vận Tốc Tức Thì" loading="lazy"/></a><div class="shot-body"><h3>4D. Xạ Thủ - Bắn Cột Dọc 3 Tên Xuyên Đo Vận Tốc Tức Thì</h3><p>Loạt 3 tên xếp dọc lao thẳng cùng trục, giữ kéo càng lâu tên bay càng xa và sát thương động năng tăng mạnh.</p></div></article><article class="shot-card"><a href="assets/s1_16_nopack_vanilla_fallback.webp" target="_blank" rel="noopener"><img src="assets/s1_16_nopack_vanilla_fallback.webp" alt="5. Kiểm Chứng Không Cài Pack (Fallback Vanilla + Đủ 100% VFX)" loading="lazy"/></a><div class="shot-body"><h3>5. Kiểm Chứng Không Cài Pack (Fallback Vanilla + Đủ 100% VFX)</h3><p>Client từ chối tải Pack vẫn hiển thị vũ khí Vanilla sạch sẽ (0 ô tím-đen lỗi texture) và nhận trọn vẹn hiệu ứng đòn đánh thường.</p></div></article></div>
+  </section>
+
+  <section class="card muted-box" id="stage-2"><h2>Tiến Trình 2 - Bản Đồ Spawn Solo Leveling &amp; 40 Hầm Ngục</h2><p>Đang tiến hành dựng map và chụp showcase thực tế ngay sau Tiến Trình 1...</p></section>
+  <section class="card muted-box" id="stage-3"><h2>Tiến Trình 3 - Toàn Bộ Hệ Thống V4 Còn Lại</h2><p>Sẽ cập nhật ảnh chụp thực tế ngay sau khi hoàn tất Tiến Trình 2...</p></section>
+
+  <footer>SoloDungeon V4 Live Showcase (Stage 1/3) - Purpur 1.21.11 | Built &amp; Verified In-Game.</footer>
+</div>
+</body>
+</html>
